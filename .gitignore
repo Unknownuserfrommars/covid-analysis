@@ -1,0 +1,44 @@
+# Large or reproducible project inputs
+THEPROJECT.txt
+papers/
+data/
+datasets/
+
+# Generated outputs
+outputs/
+models/
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Local/editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Logs and temp files
+*.log
+tmp/
+temp/
+
