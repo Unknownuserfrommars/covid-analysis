@@ -1,0 +1,49 @@
+# COVID Pharma Stock Return Research
+
+This repository studies whether COVID-related external shock variables improve pharmaceutical stock return prediction beyond historical price-based models.
+
+This is an academic research project. It is not financial advice and not a trading bot.
+
+## Current Pipeline
+
+Raw local inputs are expected under `Datasets/`, which is ignored by git.
+
+Build the first modeling dataset:
+
+```powershell
+python -m src.build_dataset
+```
+
+Expected generated outputs:
+
+- `data/external/company_exposure.csv`
+- `data/external/covid_events.csv`
+- `data/processed/covid_us_features.csv`
+- `data/processed/price_market_features.csv`
+- `data/processed/modeling_dataset.csv`
+- `outputs/tables/dataset_summary.csv`
+
+Generated data and outputs are ignored by git.
+
+## Price Data
+
+If price data is missing or needs rebuilding:
+
+```powershell
+python .\tools\download_prices_yahoo_chart.py
+```
+
+This uses Yahoo Finance's chart JSON API and writes to:
+
+- `Datasets/yfinance/vaccine_stocks_2018_2023.csv`
+
+## Panel Design
+
+The modeling dataset intentionally uses an unbalanced panel. `MRNA` and `BNTX` start later than the other tickers because their public trading histories begin later.
+
+## Study Split
+
+- Train: `2018-01-01` to `2020-12-31`
+- Validation: `2021-01-01` to `2021-12-31`
+- Test: `2022-01-01` to `2023-12-31`
+
