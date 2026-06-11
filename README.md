@@ -35,6 +35,20 @@ Interactive HTML figures are written to:
 
 - `outputs/figures/interactive/`
 
+Run the event study:
+
+```powershell
+python -m src.event_study
+```
+
+This writes abnormal-return tables under `data/processed/`, statistical summaries under `outputs/tables/`, and event-study figures under `outputs/figures/`.
+
+To also attempt static PNG export:
+
+```powershell
+python -m src.event_study --png
+```
+
 ## Price Data
 
 If price data is missing or needs rebuilding:

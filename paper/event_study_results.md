@@ -1,0 +1,71 @@
+# Event Study Results Notes
+
+## Purpose
+
+The event study complements the baseline ML results. The ML models ask whether future short-horizon returns are predictable. The event study asks whether known COVID/vaccine events generated abnormal returns around the event date.
+
+## Method
+
+For each ticker-event pair:
+
+1. Identify the first trading day on or after the event date.
+2. Estimate a market model over pre-event trading days `[-120,-10]`:
+
+```text
+R_stock = alpha + beta * R_SPY
+```
+
+3. Compute abnormal returns in the event window:
+
+```text
+AR = actual_stock_return - (alpha + beta * SPY_return)
+```
+
+4. Sum AR into CAR over:
+
+- `[-1,+1]`
+- `[-2,+2]`
+- `[-5,+5]`
+
+5. Test whether mean CAR differs from zero by event type and company group.
+
+The estimation window is strictly before the event window, so event and post-event observations do not enter the market-model fit.
+
+## Outputs
+
+Generated tables:
+
+- `data/processed/event_study_daily_ar.csv`
+- `data/processed/event_study_car.csv`
+- `outputs/tables/event_study_summary.csv`
+- `outputs/tables/event_study_market_model_params.csv`
+
+Generated interactive figures:
+
+- `outputs/figures/interactive/event_study_car_curves.html`
+- `outputs/figures/interactive/event_study_car_by_type.html`
+- `outputs/figures/interactive/event_study_timeline_car.html`
+- `outputs/figures/interactive/event_study_car_heatmap.html`
+- `outputs/figures/interactive/event_study_summary_by_type.html`
+
+## Preliminary Findings
+
+The current run produced:
+
+- 30 ticker-event market-model estimates.
+- 330 daily abnormal-return observations.
+- 90 CAR observations across three event windows.
+
+Notable preliminary results:
+
+- Pandemic events show significantly negative CAR over `[-1,+1]`.
+- Pandemic effects are especially negative for vaccine-exposed firms in the current grouping.
+- Vaccine authorization and approval groups also show negative CAR in some windows, but sample sizes are small.
+
+## Paper Interpretation
+
+The event-study result should be framed as evidence of immediate market reaction, not future predictability. Together with the ML baseline results, the story is:
+
+- COVID/vaccine shocks had measurable event-window effects.
+- Those effects do not necessarily translate into stable out-of-sample prediction of 5-day returns.
+- This is consistent with noisy financial returns and rapid incorporation of public information into prices.

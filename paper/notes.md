@@ -60,3 +60,39 @@ Preliminary interpretation:
 - Random Forest does not yet beat the naive baseline on test RMSE, but its Group D importances rank several COVID/exposure variables alongside volatility and market-return features.
 - This is a valid research outcome: adding COVID/event variables may help interpretation without necessarily improving out-of-sample short-horizon return prediction.
 - The paper should frame these results cautiously in terms of market noise, public information being rapidly priced in, and the difficulty of predicting 5-day stock returns.
+
+## Event Study Plan
+
+The baseline ML result motivates a standard event-study design. The key distinction is:
+
+- ML asks whether future 5-day returns can be predicted out of sample.
+- Event study asks whether abnormal returns occurred around known COVID/vaccine event dates.
+
+Event-study implementation:
+
+- Estimate a market model for each ticker-event pair using only pre-event trading days `[-120,-10]`.
+- Use SPY as the market proxy.
+- Compute abnormal return as actual stock return minus expected return from the market model.
+- Compute CAR over `[-1,+1]`, `[-2,+2]`, and `[-5,+5]` trading-day windows.
+- Test whether mean CAR differs from zero by event type and company exposure group.
+
+Generated event-study outputs:
+
+- `data/processed/event_study_daily_ar.csv`
+- `data/processed/event_study_car.csv`
+- `outputs/tables/event_study_summary.csv`
+- `outputs/tables/event_study_market_model_params.csv`
+- `outputs/figures/interactive/event_study_car_curves.html`
+- `outputs/figures/interactive/event_study_car_by_type.html`
+- `outputs/figures/interactive/event_study_timeline_car.html`
+- `outputs/figures/interactive/event_study_car_heatmap.html`
+- `outputs/figures/interactive/event_study_summary_by_type.html`
+
+This gives the paper two complementary findings: weak short-horizon predictability, but measurable abnormal-return response around major COVID/vaccine events.
+
+Preliminary event-study result:
+
+- The event study produced 30 ticker-event market-model estimates, 330 daily abnormal-return rows, and 90 ticker-event-window CAR rows.
+- Pandemic events show significantly negative CAR in the `[-1,+1]` window in the current run.
+- Vaccine authorization and approval windows also show negative mean CAR in some grouped tests, but small group sizes mean these results should be interpreted cautiously.
+- These findings support the distinction between prediction and impact: short-horizon returns remain difficult to forecast, but known COVID/vaccine events can still coincide with abnormal returns.
