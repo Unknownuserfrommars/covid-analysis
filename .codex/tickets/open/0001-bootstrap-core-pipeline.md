@@ -31,10 +31,11 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-11: Added `tools/download_prices_yahoo_chart.py` as a yfinance fallback using Yahoo's chart JSON API. Generated `Datasets/yfinance/vaccine_stocks_2018_2023.csv` with 23,463 rows for 16 tickers. The generated dataset remains ignored by git.
 - 2026-06-11: Added the first reproducible dataset build pipeline under `src/`. Generated company exposure labels, curated COVID/vaccine events, U.S. COVID features, stock/market price features, event-window features, and the first unbalanced-panel modeling dataset.
 - 2026-06-11: Added baseline model experiments for naive zero, naive train mean, Lasso, and Random Forest across feature groups A-D. Saved results, Lasso coefficients, Random Forest importances, and baseline figures under ignored `outputs/`.
+- 2026-06-11: Added interactive Plotly visualizations for feature correlations, target correlations, cumulative returns, COVID severity/vaccination, baseline RMSE, Random Forest importances, and event timeline.
 
 ## Remaining Work
 
 - Review whether to add richer target diagnostics or alternative Random Forest tuning before final interpretation.
 - Implement event-study calculations and event-study figures.
-- Generate the remaining required descriptive figures.
+- Generate any remaining static paper figures that are needed in addition to the interactive Plotly outputs.
 - Decide whether LSTM is worth adding after baseline and event-study results are interpreted.

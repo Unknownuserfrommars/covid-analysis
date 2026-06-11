@@ -20,6 +20,27 @@
 - Events: manually curated COVID/vaccine milestones.
 - Company exposure: manually curated labels.
 
+## Interactive Visualizations
+
+Interactive Plotly figures can be regenerated with:
+
+```powershell
+python -m src.plot_interactive
+```
+
+Generated HTML files are saved under `outputs/figures/interactive/`.
+
+Key interactive figures:
+
+- Feature correlation heatmap.
+- Top absolute correlations with `target_next_5d_return`.
+- Cumulative returns by company.
+- Average cumulative returns by company group.
+- COVID severity and vaccination feature time series.
+- Baseline model test RMSE.
+- Random Forest Group D feature importances.
+- Curated COVID/vaccine event timeline.
+
 ## Preliminary Baseline Results
 
 Baseline experiment outputs:
@@ -39,4 +60,3 @@ Preliminary interpretation:
 - Random Forest does not yet beat the naive baseline on test RMSE, but its Group D importances rank several COVID/exposure variables alongside volatility and market-return features.
 - This is a valid research outcome: adding COVID/event variables may help interpretation without necessarily improving out-of-sample short-horizon return prediction.
 - The paper should frame these results cautiously in terms of market noise, public information being rapidly priced in, and the difficulty of predicting 5-day stock returns.
-

@@ -25,6 +25,16 @@ Expected generated outputs:
 
 Generated data and outputs are ignored by git.
 
+Generate interactive Plotly figures:
+
+```powershell
+python -m src.plot_interactive
+```
+
+Interactive HTML figures are written to:
+
+- `outputs/figures/interactive/`
+
 ## Price Data
 
 If price data is missing or needs rebuilding:
@@ -46,4 +56,3 @@ The modeling dataset intentionally uses an unbalanced panel. `MRNA` and `BNTX` s
 - Train: `2018-01-01` to `2020-12-31`
 - Validation: `2021-01-01` to `2021-12-31`
 - Test: `2022-01-01` to `2023-12-31`
-
