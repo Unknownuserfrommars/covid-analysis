@@ -26,3 +26,6 @@ Create the initial reproducible project structure and implement the required dat
 - Outputs are generated under `outputs/`.
 - Large data and generated artifacts remain ignored by git.
 
+## Progress
+
+- 2026-06-11: Added `tools/download_prices_yahoo_chart.py` as a yfinance fallback using Yahoo's chart JSON API. Generated `Datasets/yfinance/vaccine_stocks_2018_2023.csv` with 23,463 rows for 16 tickers. The generated dataset remains ignored by git.
