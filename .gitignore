@@ -1,6 +1,7 @@
 # Large or reproducible project inputs
 THEPROJECT.txt
 papers/
+ref-papers/
 data/
 datasets/
 
@@ -41,4 +42,3 @@ Desktop.ini
 *.log
 tmp/
 temp/
-
