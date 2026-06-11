@@ -96,3 +96,40 @@ Preliminary event-study result:
 - Pandemic events show significantly negative CAR in the `[-1,+1]` window in the current run.
 - Vaccine authorization and approval windows also show negative mean CAR in some grouped tests, but small group sizes mean these results should be interpreted cautiously.
 - These findings support the distinction between prediction and impact: short-horizon returns remain difficult to forecast, but known COVID/vaccine events can still coincide with abnormal returns.
+
+## LSTM Results
+
+LSTM sequence models can be regenerated with:
+
+```powershell
+python -m src.models_lstm
+```
+
+Implementation notes:
+
+- Input shape is 30 trading days by feature count.
+- Sequences are created within ticker only and never cross tickers.
+- The target is `target_next_5d_return` at the final date of the 30-day sequence.
+- Feature scaling is fit on training rows only.
+- Early stopping uses validation loss.
+- The default run uses CPU for stable local execution.
+
+Generated outputs:
+
+- `outputs/tables/lstm_results.csv`
+- `outputs/tables/lstm_training_history.csv`
+- `data/processed/lstm_predictions.csv`
+- `outputs/figures/interactive/lstm_loss_curves.html`
+- `outputs/figures/interactive/lstm_actual_vs_predicted.html`
+- `outputs/figures/interactive/lstm_baseline_rmse_comparison.html`
+- `outputs/figures/lstm_loss_curves.png`
+- `outputs/figures/lstm_actual_vs_predicted.png`
+- `outputs/figures/lstm_baseline_rmse_comparison.png`
+
+Preliminary interpretation:
+
+- LSTM does not materially overturn the baseline-model conclusion.
+- The best LSTM result in the current CPU run is Feature Group C, with test RMSE around `0.06047`, very close to but still slightly worse than the zero-return naive baseline around `0.06036`.
+- Directional accuracy remains close to random, around `0.49-0.51`.
+- Feature Group D performs worse in the current run, suggesting that adding event/exposure variables to the sequence model may increase instability or overfitting.
+- The paper should present LSTM as a robustness/extension model, not the main evidence.

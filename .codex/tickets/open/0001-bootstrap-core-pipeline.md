@@ -33,9 +33,10 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-11: Added baseline model experiments for naive zero, naive train mean, Lasso, and Random Forest across feature groups A-D. Saved results, Lasso coefficients, Random Forest importances, and baseline figures under ignored `outputs/`.
 - 2026-06-11: Added interactive Plotly visualizations for feature correlations, target correlations, cumulative returns, COVID severity/vaccination, baseline RMSE, Random Forest importances, and event timeline.
 - 2026-06-12: Added event-study pipeline using pre-event market-model estimation, AR/CAR calculations, grouped t-tests, and Plotly event-study figures.
+- 2026-06-12: Added PyTorch LSTM sequence models for feature groups A-D, with 30-day ticker-level windows, early stopping, result tables, and HTML/PNG figures.
 
 ## Remaining Work
 
 - Review whether to add richer target diagnostics or alternative Random Forest tuning before final interpretation.
 - Generate any remaining static paper figures that are needed in addition to the interactive Plotly outputs.
-- Decide whether LSTM is worth adding after baseline and event-study results are interpreted.
+- Decide which ML/event-study/LSTM results belong in the final paper narrative and draft the final essay sections.
