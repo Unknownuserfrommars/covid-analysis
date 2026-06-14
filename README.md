@@ -93,6 +93,15 @@ python -m src.neural_tuning --device cuda --full
 
 These scripts test tree ensembles including Gradient Boosting, a small Transformer, tuned recurrent networks, direction classification, event-window CAR prediction, and cross-sectional ranking.
 
+Run paper robustness checks:
+
+```powershell
+python -m src.event_study_robustness
+python -m src.target_horizon_robustness
+```
+
+These check whether event-study results are stable across market benchmarks/estimation windows and whether predictive results change for 1/5/10/20-day return horizons.
+
 ## Price Data
 
 If price data is missing or needs rebuilding:

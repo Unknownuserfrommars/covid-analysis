@@ -242,3 +242,33 @@ Preliminary interpretation:
 - Cross-sectional ranking was not promising in the current setup; mean test Spearman IC values were near zero or negative.
 
 Overall, increasing model complexity and changing the objective produces only tiny gains, not a robust predictive breakthrough. This strengthens the paper's central distinction: COVID/vaccine events affected prices around event dates, but short-horizon return prediction remains weak.
+
+## Robustness Checks
+
+Robustness checks can be regenerated with:
+
+```powershell
+python -m src.event_study_robustness
+python -m src.target_horizon_robustness
+```
+
+Event-study robustness:
+
+- Benchmarks: SPY and XLV.
+- Estimation windows: `[-120,-10]`, `[-90,-10]`, and `[-60,-5]`.
+- Event windows: `[-1,+1]`, `[-2,+2]`, and `[-5,+5]`.
+- Pandemic CAR remains negative in the short windows across benchmark/window choices.
+- Vaccine authorization CAR is also consistently negative in `[-2,+2]`, though sample size is small.
+
+Target-horizon robustness:
+
+- Horizons: 1, 5, 10, and 20 trading days.
+- Models: naive zero, train mean, Lasso, and ExtraTrees.
+- The zero-return naive baseline remains the lowest-RMSE model at all tested horizons.
+- Directional accuracy for zero-return predictions is not substantively meaningful because `sign(0)` rarely equals realized nonzero return; use RMSE/MAE for that baseline.
+
+Interpretation:
+
+- The 5-day target choice is not the reason prediction is weak.
+- The event-study result is more stable than the predictive-model result.
+- This supports the final paper story: impact is observable around event dates, but prediction remains weak across horizons.
