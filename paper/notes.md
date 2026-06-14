@@ -302,3 +302,33 @@ Interpretation:
 - The original negative prediction result should be framed as the result of a specific conservative split, not as universal proof that COVID variables can never help.
 - However, the subperiod gains are small and unstable. During the most acute COVID windows, COVID/event features do not robustly dominate price-only or market-control models.
 - The event-study evidence remains the cleaner evidence of COVID shock impact.
+
+## All-Model Subperiod Scoring
+
+Every saved model prediction file can now be scored by 2020-2023 subperiod with:
+
+```powershell
+python -m src.neural_tuning
+python -m src.subperiod_all_models
+```
+
+`src.neural_tuning` was updated to save row-level predictions so tuned LSTM/GRU runs are included.
+
+Coverage:
+
+- Regression prediction files: baseline, tree ensembles, LSTM, GRU, Transformer, tuned neural, hybrid LSTM, and ranking scores.
+- Direction classification predictions.
+- Cross-sectional ranking metrics.
+- Event-window CAR prediction models.
+
+Strict original test-period findings:
+
+- 2022: zero-return naive remains best, RMSE around `0.06975`.
+- 2023: tuned GRU slightly beats zero-return naive, RMSE around `0.04882` vs naive around `0.04890`.
+- Full 2022-2023: tuned GRU slightly beats zero-return naive, RMSE around `0.060342` vs naive around `0.060360`.
+
+Interpretation:
+
+- Yes, every saved model family is now scored across 2020-2023 subperiods.
+- The tiny tuned-GRU edge is not strong enough to reverse the paper's main conclusion.
+- 2020/2021 subperiod scores are diagnostic for many advanced models because they overlap the original train/validation periods.

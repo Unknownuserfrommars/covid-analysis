@@ -74,3 +74,13 @@ The result is nuanced:
 The subperiod check should soften the wording but not reverse the main conclusion. A better final claim is:
 
 > COVID/event features do not produce a stable, robust forecasting advantage across regimes. Some rolling-origin specifications show tiny improvements, especially after adding 2021 training data, but the strongest and most interpretable evidence of COVID impact remains the event-study abnormal-return analysis.
+
+## All-Model Extension
+
+`src.subperiod_all_models` extends this by scoring every saved row-level prediction file across 2020-2023 subperiods, including LSTM, GRU, Transformer, tuned neural runs, hybrid LSTM runs, direction classifiers, ranking models, and event-window CAR predictors.
+
+The all-model result is consistent with the rolling-origin result:
+
+- Calendar 2022: naive zero remains best.
+- Calendar 2023 and full 2022-2023: tuned GRU slightly beats naive zero by a tiny margin.
+- 2020 and 2021 advanced-model results are diagnostic because they use original train/validation rows, not strict final-test rows.

@@ -116,7 +116,7 @@ def train_config(
     device: torch.device,
     max_epochs: int,
     patience: int,
-) -> tuple[dict[str, object], pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     features = FEATURE_GROUPS[cfg.feature_group]
     scaled = fit_train_scaler(data, features)
     sequences = build_sequences(scaled, features, sequence_length=cfg.sequence_length)
@@ -184,23 +184,35 @@ def train_config(
     if best_state is not None:
         model.load_state_dict(best_state)
 
-    test_pred = predict(model, x_test, device)
-    row = {
-        "model": f"{cfg.architecture}_tuned",
-        "run_id": run_id,
-        "feature_group": cfg.feature_group,
-        "split": "test",
-        **regression_metrics(y_test, test_pred),
-        "sequence_length": cfg.sequence_length,
-        "hidden_size": cfg.hidden_size,
-        "num_layers": cfg.num_layers,
-        "dropout": cfg.dropout,
-        "loss": cfg.loss,
-        "best_epoch": best_epoch,
-        "best_validation_loss": best_val,
-        "n_sequences": int(len(y_test)),
-    }
-    return row, pd.DataFrame(history)
+    result_rows = []
+    prediction_rows = []
+    for split, (split_x, split_y, split_meta) in splits.items():
+        split_pred = predict(model, split_x, device)
+        prediction = split_meta[["Date", "Ticker", "actual"]].copy()
+        prediction["prediction"] = split_pred
+        prediction["model"] = f"{cfg.architecture}_tuned"
+        prediction["run_id"] = run_id
+        prediction["feature_group"] = cfg.feature_group
+        prediction["split"] = split
+        prediction_rows.append(prediction)
+        result_rows.append(
+            {
+                "model": f"{cfg.architecture}_tuned",
+                "run_id": run_id,
+                "feature_group": cfg.feature_group,
+                "split": split,
+                **regression_metrics(split_y, split_pred),
+                "sequence_length": cfg.sequence_length,
+                "hidden_size": cfg.hidden_size,
+                "num_layers": cfg.num_layers,
+                "dropout": cfg.dropout,
+                "loss": cfg.loss,
+                "best_epoch": best_epoch,
+                "best_validation_loss": best_val,
+                "n_sequences": int(len(split_y)),
+            }
+        )
+    return pd.DataFrame(result_rows), pd.DataFrame(history), pd.concat(prediction_rows, ignore_index=True)
 
 
 def write_html(fig, filename: str) -> None:
@@ -210,8 +222,9 @@ def write_html(fig, filename: str) -> None:
 
 
 def save_plots(results: pd.DataFrame, history: pd.DataFrame) -> None:
+    test_results = results[results["split"].eq("test")].copy()
     fig = px.bar(
-        results.sort_values("rmse"),
+        test_results.sort_values("rmse"),
         x="run_id",
         y="rmse",
         color="model",
@@ -221,7 +234,7 @@ def save_plots(results: pd.DataFrame, history: pd.DataFrame) -> None:
     fig.update_layout(width=1250, height=650, xaxis_tickangle=-30)
     write_html(fig, "neural_tuning_rmse.html")
 
-    best_ids = results.sort_values("rmse").head(6)["run_id"].tolist()
+    best_ids = test_results.sort_values("rmse").head(6)["run_id"].tolist()
     plot_history = history[history["run_id"].isin(best_ids)].copy()
     long = plot_history.melt(
         id_vars=["run_id", "epoch"],
@@ -241,7 +254,7 @@ def save_plots(results: pd.DataFrame, history: pd.DataFrame) -> None:
     write_html(fig, "neural_tuning_loss_curves.html")
 
     fig_static, ax = plt.subplots(figsize=(12, 5))
-    plot = results.sort_values("rmse")
+    plot = test_results.sort_values("rmse")
     ax.bar(plot["run_id"], plot["rmse"])
     ax.set_title("Neural Tuning Sweep: Test RMSE")
     ax.set_ylabel("RMSE")
@@ -263,26 +276,39 @@ def main() -> None:
     data = load_modeling_dataset()
     rows = []
     histories = []
+    predictions = []
     configs = default_configs(args.full)
     for index, cfg in enumerate(configs, start=1):
         print(f"[{index}/{len(configs)}] {cfg}")
-        row, history = train_config(cfg, data, device, max_epochs=args.epochs, patience=args.patience)
-        rows.append(row)
+        result, history, prediction = train_config(cfg, data, device, max_epochs=args.epochs, patience=args.patience)
+        rows.append(result)
         histories.append(history)
-        print(f"  test rmse={row['rmse']:.6f}, directional_accuracy={row['directional_accuracy']:.4f}")
+        predictions.append(prediction)
+        test_row = result[result["split"].eq("test")].iloc[0]
+        print(f"  test rmse={test_row['rmse']:.6f}, directional_accuracy={test_row['directional_accuracy']:.4f}")
 
-    results = pd.DataFrame(rows).sort_values("rmse").reset_index(drop=True)
+    results = pd.concat(rows, ignore_index=True).sort_values(["split", "rmse"]).reset_index(drop=True)
     history = pd.concat(histories, ignore_index=True)
+    predictions_df = pd.concat(predictions, ignore_index=True)
     results_path = config.TABLES_DIR / "neural_tuning_results.csv"
     history_path = config.TABLES_DIR / "neural_tuning_history.csv"
+    predictions_path = config.PROCESSED_DIR / "neural_tuning_predictions.csv"
     results.to_csv(results_path, index=False)
     history.to_csv(history_path, index=False)
+    predictions_df.to_csv(predictions_path, index=False)
     save_plots(results, history)
 
     print("Neural tuning complete")
     print(f"Results: {results_path}")
     print(f"History: {history_path}")
-    print(results[["model", "run_id", "rmse", "mae", "r2", "directional_accuracy", "best_epoch"]].round(6).to_string(index=False))
+    print(f"Predictions: {predictions_path}")
+    print(
+        results[results["split"].eq("test")][
+            ["model", "run_id", "rmse", "mae", "r2", "directional_accuracy", "best_epoch"]
+        ]
+        .round(6)
+        .to_string(index=False)
+    )
 
 
 if __name__ == "__main__":

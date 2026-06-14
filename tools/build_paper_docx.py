@@ -605,6 +605,20 @@ def selected_subperiod_table() -> pd.DataFrame:
     return best[["regime_label", "model", "feature_group", "rmse", "mae", "r2", "directional_accuracy", "n_obs"]]
 
 
+def selected_all_model_test_subperiod_table() -> pd.DataFrame:
+    all_models = read_table("subperiod_all_models_regression_results.csv")
+    focus = all_models[
+        all_models["strict_original_oos"].eq(True)
+        & all_models["regime"].isin(["year_2022", "year_2023", "post_acute_2022_2023"])
+    ].copy()
+    best = focus.sort_values("rmse").groupby("regime", as_index=False).head(1)
+    order = {"year_2022": 0, "year_2023": 1, "post_acute_2022_2023": 2}
+    best["sort"] = best["regime"].map(order)
+    best = best.sort_values("sort")
+    best["model_family"] = best["prediction_source"].astype(str) + " / " + best["model_detail"].astype(str)
+    return best[["regime_label", "model_family", "feature_group", "rmse", "mae", "r2", "directional_accuracy", "n_obs"]]
+
+
 def add_abstract(doc: Document) -> None:
     add_heading(doc, "Abstract", 1)
     add_paragraph(
@@ -614,7 +628,7 @@ def add_abstract(doc: Document) -> None:
         "The main prediction target is the future 5-trading-day adjusted-close return, evaluated with time-based train, validation, and test splits. "
         "Naive, Lasso, Random Forest, tree ensemble, recurrent neural network, Transformer, direction-classification, ranking, and hybrid LSTM variants do not produce a stable RMSE improvement over a zero-return baseline. "
         "In contrast, an event study using pre-event market models finds abnormal returns around major COVID and vaccine events, especially negative short-window CAR around the WHO pandemic declaration and negative vaccine authorization CAR in the current sample. "
-        "The combined evidence supports a cautious interpretation: public COVID and vaccine shocks mattered for market prices around event dates, but those shocks did not translate into stable daily return predictability in this project. Subperiod checks add nuance but do not overturn that interpretation."
+        "The combined evidence supports a cautious interpretation: public COVID and vaccine shocks mattered for market prices around event dates, but those shocks did not translate into stable daily return predictability in this project. All-model subperiod checks add nuance but do not overturn that interpretation."
     )
     add_paragraph(
         doc,
@@ -774,8 +788,9 @@ def add_results(doc: Document, fig_paths: dict[str, Path]) -> None:
     add_heading(doc, "5. Robustness Checks", 1)
     add_paragraph(
         doc,
-        "Three robustness checks address the most likely objections. First, the event study is rerun with SPY and XLV benchmarks and three estimation windows: [-120,-10], [-90,-10], and [-60,-5]. "
-        "Second, prediction targets are recomputed for 1, 5, 10, and 20 trading-day horizons. Third, the prediction models are re-evaluated by COVID market regime using rolling-origin splits so each regime is evaluated after training only on earlier dates."
+        "Four robustness checks address the most likely objections. First, the event study is rerun with SPY and XLV benchmarks and three estimation windows: [-120,-10], [-90,-10], and [-60,-5]. "
+        "Second, prediction targets are recomputed for 1, 5, 10, and 20 trading-day horizons. Third, selected prediction models are re-evaluated by COVID market regime using rolling-origin splits so each regime is evaluated after training only on earlier dates. "
+        "Fourth, every saved row-level prediction file is scored across 2020-2023 subperiods, including neural, hybrid, ranking, and classification models."
     )
     horizons = selected_horizon_table()
     add_dataframe_table(
@@ -811,6 +826,21 @@ def add_results(doc: Document, fig_paths: dict[str, Path]) -> None:
         doc,
         FIGURES_DIR / "subperiod_rolling_origin_best_rmse.png",
         "Figure 6. Best rolling-origin RMSE by COVID market regime.",
+    )
+    all_model_subperiod = selected_all_model_test_subperiod_table()
+    add_dataframe_table(
+        doc,
+        all_model_subperiod,
+        ["regime_label", "model_family", "feature_group", "rmse", "mae", "r2", "directional_accuracy", "n_obs"],
+        ["Test subperiod", "Best model", "Feature group", "RMSE", "MAE", "R2", "Dir. acc.", "n"],
+        [1450, 2600, 1600, 780, 780, 700, 780, 670],
+        title="Table 8. Best strict original-test RMSE from all saved model families.",
+        note="Only original test rows are used here. 2020/2021 all-model scores are diagnostic because they overlap original train/validation periods.",
+    )
+    add_figure(
+        doc,
+        FIGURES_DIR / "subperiod_all_models_best_rmse.png",
+        "Figure 7. Best all-model regression RMSE by strict test subperiod.",
     )
 
 
@@ -850,7 +880,7 @@ def add_discussion(doc: Document) -> None:
     add_paragraph(
         doc,
         "As of June 14, 2026, the best interpretation is that COVID-related external shocks affected pharmaceutical stock returns around event dates but did not improve stable out-of-sample short-horizon return prediction. "
-        "The ML baseline, neural extensions, tree ensembles, target-horizon robustness, and subperiod evaluation all point to weak or unstable predictability. "
+        "The ML baseline, neural extensions, tree ensembles, target-horizon robustness, and all-model subperiod evaluation all point to weak or unstable predictability. "
         "The event study supplies the more convincing empirical evidence: major public health and vaccine events coincide with abnormal returns in short event windows. "
         "For the final essay, the clean thesis is therefore not that COVID variables predict stocks, but that event-study methods reveal immediate market impact where forecasting models fail."
     )
@@ -861,7 +891,7 @@ def add_reproducibility_appendix(doc: Document) -> None:
     add_heading(doc, "Appendix A. Reproducibility Notes", 1)
     add_paragraph(
         doc,
-        "Core commands used by the project include python -m src.build_dataset, python -m src.run_baselines, python -m src.event_study, python -m src.models_lstm, python -m src.models_gru, python -m src.models_tree_ensembles, python -m src.models_hybrid_lstm, python -m src.event_study_robustness, python -m src.target_horizon_robustness, and python -m src.subperiod_evaluation."
+        "Core commands used by the project include python -m src.build_dataset, python -m src.run_baselines, python -m src.event_study, python -m src.models_lstm, python -m src.models_gru, python -m src.models_tree_ensembles, python -m src.models_hybrid_lstm, python -m src.neural_tuning, python -m src.event_study_robustness, python -m src.target_horizon_robustness, python -m src.subperiod_evaluation, and python -m src.subperiod_all_models."
     )
     add_paragraph(
         doc,

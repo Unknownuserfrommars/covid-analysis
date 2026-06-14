@@ -99,9 +99,10 @@ Run paper robustness checks:
 python -m src.event_study_robustness
 python -m src.target_horizon_robustness
 python -m src.subperiod_evaluation
+python -m src.subperiod_all_models
 ```
 
-These check whether event-study results are stable across market benchmarks/estimation windows, whether predictive results change for 1/5/10/20-day return horizons, and whether model performance differs across COVID market regimes.
+These check whether event-study results are stable across market benchmarks/estimation windows, whether predictive results change for 1/5/10/20-day return horizons, whether selected models differ across COVID market regimes, and whether every saved model prediction file changes by 2020-2023 subperiod.
 
 Build the DOCX paper draft:
 

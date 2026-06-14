@@ -102,3 +102,29 @@ Paper interpretation:
 - The original test-period concern is valid and should be acknowledged.
 - Subperiod evaluation gives nuance, not a reliable forecasting claim.
 - The paper should still lead with the event-study evidence for market impact.
+
+## All-Model Subperiod Scoring
+
+To answer whether every model family was checked by subperiod, run:
+
+```powershell
+python -m src.neural_tuning
+python -m src.subperiod_all_models
+```
+
+This scores all saved row-level prediction files across 2020-2023 subperiods.
+
+Outputs:
+
+- `outputs/tables/subperiod_all_models_regression_results.csv`
+- `outputs/tables/subperiod_all_models_classification_results.csv`
+- `outputs/tables/subperiod_all_models_ranking_results.csv`
+- `outputs/tables/subperiod_all_models_event_window_results.csv`
+- `outputs/tables/subperiod_all_models_coverage.csv`
+
+Finding:
+
+- The exhaustive saved-prediction scoreboard includes hybrids and naive zero.
+- Calendar 2022 still favors naive zero.
+- Calendar 2023 and full 2022-2023 slightly favor a tuned GRU, but the improvement over naive zero is extremely small.
+- 2020/2021 results are diagnostic because they are original train/validation rows for most advanced models.
