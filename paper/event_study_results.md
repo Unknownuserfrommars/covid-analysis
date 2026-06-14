@@ -70,8 +70,8 @@ The event-study result should be framed as evidence of immediate market reaction
 - Those effects do not necessarily translate into stable out-of-sample prediction of 5-day returns.
 - This is consistent with noisy financial returns and rapid incorporation of public information into prices.
 
-## LSTM Extension Note
+## Neural Sequence Extension Note
 
-The LSTM extension reinforces the same distinction. It uses 30-day ticker-level sequences to predict `target_next_5d_return`, but it does not clearly beat the naive zero-return benchmark. The current best LSTM run is Feature Group C, with test RMSE around `0.06047`, while directional accuracy remains close to random.
+The LSTM and GRU extensions reinforce the same distinction. They use 30-day ticker-level sequences to predict `target_next_5d_return`, but they do not clearly beat the naive zero-return benchmark. The current best LSTM run is Feature Group C, with test RMSE around `0.06047`; the current best GRU run is also Feature Group C, with test RMSE around `0.06123`. Directional accuracy remains close to random.
 
-For the final paper, LSTM should be described as a robustness check: even a sequential neural model does not convert COVID/event information into stable short-horizon predictability. That strengthens the event-study framing, where the evidence is about immediate abnormal returns around known shock dates rather than forecasting future returns.
+For the final paper, these neural models should be described as robustness checks: even sequential neural models do not convert COVID/event information into stable short-horizon predictability. That strengthens the event-study framing, where the evidence is about immediate abnormal returns around known shock dates rather than forecasting future returns.

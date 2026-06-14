@@ -57,6 +57,14 @@ python -m src.models_lstm
 
 This trains 30-trading-day sequence models for feature groups A-D and writes `outputs/tables/lstm_results.csv`, LSTM predictions/training history, and LSTM figures under `outputs/figures/`.
 
+Run GRU sequence models:
+
+```powershell
+python -m src.models_gru
+```
+
+This uses the same 30-trading-day sequence setup as LSTM and writes `outputs/tables/gru_results.csv`, GRU predictions/training history, and GRU figures under `outputs/figures/`.
+
 ## Price Data
 
 If price data is missing or needs rebuilding:

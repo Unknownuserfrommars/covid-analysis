@@ -133,3 +133,36 @@ Preliminary interpretation:
 - Directional accuracy remains close to random, around `0.49-0.51`.
 - Feature Group D performs worse in the current run, suggesting that adding event/exposure variables to the sequence model may increase instability or overfitting.
 - The paper should present LSTM as a robustness/extension model, not the main evidence.
+
+## GRU Results
+
+GRU sequence models can be regenerated with:
+
+```powershell
+python -m src.models_gru
+```
+
+Implementation notes:
+
+- The GRU uses the same 30-trading-day ticker-level sequences as the LSTM.
+- Architecture is a 2-layer GRU, hidden size 64, dropout 0.3, and a final linear head.
+- Scaling, splits, early stopping, and metrics match the LSTM setup.
+
+Generated outputs:
+
+- `outputs/tables/gru_results.csv`
+- `outputs/tables/gru_training_history.csv`
+- `data/processed/gru_predictions.csv`
+- `outputs/figures/interactive/gru_loss_curves.html`
+- `outputs/figures/interactive/gru_actual_vs_predicted.html`
+- `outputs/figures/interactive/gru_model_rmse_comparison.html`
+- `outputs/figures/gru_loss_curves.png`
+- `outputs/figures/gru_actual_vs_predicted.png`
+- `outputs/figures/gru_model_rmse_comparison.png`
+
+Preliminary interpretation:
+
+- The best GRU result is Feature Group C, with test RMSE around `0.06123`.
+- This is worse than the best LSTM result and worse than the zero-return naive baseline.
+- GRU therefore reinforces the same conclusion: sequential neural networks can be trained, but they do not create stable short-horizon predictability in this dataset.
+- This supports using neural models as robustness checks while keeping the paper's main impact evidence in the event study.
