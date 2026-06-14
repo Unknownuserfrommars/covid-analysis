@@ -5,6 +5,7 @@
 These experiments test whether the weak baseline prediction result is merely due to model simplicity. They add:
 
 - Transformer sequence regression.
+- Tree ensembles including Decision Tree, ExtraTrees, Gradient Boosting, and HistGradientBoosting.
 - Tuned LSTM/GRU variants.
 - Direction classification.
 - Event-window CAR prediction.
@@ -13,6 +14,7 @@ These experiments test whether the weak baseline prediction result is merely due
 ## Commands
 
 ```powershell
+python -m src.models_tree_ensembles
 python -m src.models_transformer
 python -m src.neural_tuning
 python -m src.models_direction
@@ -38,6 +40,8 @@ Best observed RMSE values in the current run:
 - Best LSTM run: about `0.060466`.
 - Best Transformer run: about `0.060694`.
 - Best GRU run: about `0.061234`.
+- Best tree ensemble run: ExtraTrees with price plus market features, about `0.061220`.
+- Best Gradient Boosting run: Feature Group C, about `0.062497`.
 
 Direction classification is slightly more encouraging:
 
@@ -52,7 +56,7 @@ Other target reframings:
 
 ## Interpretation
 
-Compute and model complexity are not the binding constraint in the current setup. The stronger explanation is that 5-day stock returns are noisy and public COVID/vaccine information is incorporated quickly.
+Compute and model complexity are not the binding constraint in the current setup. This now holds across linear models, tree ensembles, recurrent neural models, and a small Transformer. The stronger explanation is that 5-day stock returns are noisy and public COVID/vaccine information is incorporated quickly.
 
 For the final paper, these experiments should be framed as robustness checks that support the same story:
 

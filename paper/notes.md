@@ -172,6 +172,7 @@ Preliminary interpretation:
 Additional experiments can be regenerated with:
 
 ```powershell
+python -m src.models_tree_ensembles
 python -m src.models_transformer
 python -m src.neural_tuning
 python -m src.models_direction
@@ -189,6 +190,7 @@ python -m src.neural_tuning --device cuda --full
 Generated outputs:
 
 - `outputs/tables/transformer_results.csv`
+- `outputs/tables/tree_ensemble_results.csv`
 - `outputs/tables/neural_tuning_results.csv`
 - `outputs/tables/direction_classification_results.csv`
 - `outputs/tables/event_window_prediction_results.csv`
@@ -197,6 +199,7 @@ Generated outputs:
 Preliminary interpretation:
 
 - Transformer Group C reached test RMSE around `0.06069`, close to but still worse than the zero-return baseline.
+- Tree ensembles did not beat the naive baseline. ExtraTrees with price plus market features was the best tree-family model, with test RMSE around `0.06122`. Gradient Boosting Group C reached test RMSE around `0.06250`.
 - The compact neural sweep got extremely close: the best tuned GRU run reached test RMSE around `0.060366`, compared with the zero-return baseline around `0.060360`.
 - Direction classification produced a small improvement over majority guessing; the best test accuracy was about `0.515` from a Random Forest classifier using price plus market features.
 - Event-window CAR prediction using event metadata did not beat a simple event-mean baseline in leave-one-event-out validation.

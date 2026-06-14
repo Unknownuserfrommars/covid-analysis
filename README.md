@@ -68,6 +68,7 @@ This uses the same 30-trading-day sequence setup as LSTM and writes `outputs/tab
 Run advanced prediction robustness experiments:
 
 ```powershell
+python -m src.models_tree_ensembles
 python -m src.models_transformer
 python -m src.neural_tuning
 python -m src.models_direction
@@ -82,7 +83,7 @@ python -m src.models_transformer --device cuda
 python -m src.neural_tuning --device cuda --full
 ```
 
-These scripts test a small Transformer, tuned recurrent networks, direction classification, event-window CAR prediction, and cross-sectional ranking.
+These scripts test tree ensembles including Gradient Boosting, a small Transformer, tuned recurrent networks, direction classification, event-window CAR prediction, and cross-sectional ranking.
 
 ## Price Data
 
