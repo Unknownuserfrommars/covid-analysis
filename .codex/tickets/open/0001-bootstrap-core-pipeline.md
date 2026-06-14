@@ -37,6 +37,7 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-14: Added PyTorch GRU sequence models using the same 30-day ticker-level setup as LSTM. The best GRU run still did not beat the zero-return naive baseline.
 - 2026-06-14: Added advanced prediction robustness experiments: Transformer, neural hyperparameter sweep, direction classification, event-window CAR prediction, and cross-sectional ranking.
 - 2026-06-14: Added tree ensemble experiments including Decision Tree, ExtraTrees, Gradient Boosting, and HistGradientBoosting. ExtraTrees performed best among this family but still did not beat zero-return naive RMSE.
+- 2026-06-14: Added five sequential hybrid LSTM experiments: residual boosting, embedding+tree, CNN-LSTM, attention LSTM, and mixture-of-experts LSTM. CNN-LSTM came closest among hybrids but still did not beat zero-return naive RMSE.
 
 ## Remaining Work
 

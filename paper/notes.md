@@ -167,6 +167,42 @@ Preliminary interpretation:
 - GRU therefore reinforces the same conclusion: sequential neural networks can be trained, but they do not create stable short-horizon predictability in this dataset.
 - This supports using neural models as robustness checks while keeping the paper's main impact evidence in the event study.
 
+## Hybrid LSTM Results
+
+Hybrid LSTM experiments can be regenerated with:
+
+```powershell
+python -m src.models_hybrid_lstm
+```
+
+The script runs five methods sequentially:
+
+1. LSTM plus residual boosting.
+2. LSTM embeddings plus tree model.
+3. CNN-LSTM.
+4. Attention LSTM.
+5. Mixture-of-experts LSTM.
+
+Generated outputs:
+
+- `outputs/tables/hybrid_lstm_results.csv`
+- `outputs/tables/hybrid_lstm_training_history.csv`
+- `data/processed/hybrid_lstm_predictions.csv`
+- `outputs/figures/interactive/hybrid_lstm_rmse_comparison.html`
+- `outputs/figures/interactive/hybrid_lstm_rmse.html`
+- `outputs/figures/interactive/hybrid_lstm_actual_vs_predicted.html`
+- `outputs/figures/interactive/hybrid_lstm_loss_curves.html`
+- `outputs/figures/hybrid_lstm_rmse.png`
+
+Preliminary interpretation:
+
+- The best hybrid result is CNN-LSTM with Feature Group D, with test RMSE around `0.060405`.
+- This is very close to, but still slightly worse than, the zero-return naive baseline around `0.060360`.
+- The best residual-boosted LSTM result is Feature Group C, with test RMSE around `0.060847`.
+- The best LSTM-embedding tree result is Feature Group C, with test RMSE around `0.060637`.
+- Attention and mixture-of-experts variants are less stable in the current run.
+- The paper should frame these hybrid models as a strong robustness attempt: even combining sequence models with convolution, attention, tree residuals, and expert gating does not produce a reliable predictive win.
+
 ## Advanced Prediction Robustness Experiments
 
 Additional experiments can be regenerated with:

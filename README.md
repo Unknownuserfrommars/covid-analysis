@@ -65,6 +65,14 @@ python -m src.models_gru
 
 This uses the same 30-trading-day sequence setup as LSTM and writes `outputs/tables/gru_results.csv`, GRU predictions/training history, and GRU figures under `outputs/figures/`.
 
+Run hybrid LSTM experiments:
+
+```powershell
+python -m src.models_hybrid_lstm
+```
+
+This runs five hybrid approaches in order: LSTM residual boosting, LSTM embeddings plus tree model, CNN-LSTM, attention LSTM, and mixture-of-experts LSTM. Outputs are written to `outputs/tables/hybrid_lstm_results.csv`, `data/processed/hybrid_lstm_predictions.csv`, and hybrid figures under `outputs/figures/`.
+
 Run advanced prediction robustness experiments:
 
 ```powershell
