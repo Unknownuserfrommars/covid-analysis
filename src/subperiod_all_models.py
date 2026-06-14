@@ -425,9 +425,20 @@ def write_html(fig, filename: str) -> None:
     print(f"Wrote {path}")
 
 
+def model_plot_label(row: pd.Series) -> str:
+    detail = str(row["model_detail"])
+    feature_group = str(row["feature_group"])
+    source = str(row["prediction_source"])
+    if len(detail) > 44:
+        detail = detail[:41] + "..."
+    return f"{source} | {detail} | {feature_group}"
+
+
 def save_plots(regression: pd.DataFrame, classification: pd.DataFrame, ranking: pd.DataFrame) -> None:
     if not regression.empty:
-        focus = regression[regression["regime"].isin(["year_2020", "year_2021", "year_2022", "year_2023", "post_acute_2022_2023"])].copy()
+        core_regimes = ["year_2020", "year_2021", "year_2022", "year_2023", "post_acute_2022_2023"]
+        focus = regression[regression["regime"].isin(core_regimes)].copy()
+        focus["model_label"] = focus.apply(model_plot_label, axis=1)
         best = focus.sort_values("rmse").groupby("regime", as_index=False).head(12)
         fig = px.bar(
             best,
@@ -441,6 +452,65 @@ def save_plots(regression: pd.DataFrame, classification: pd.DataFrame, ranking: 
         )
         fig.update_layout(width=1500, height=760, xaxis_title="Subperiod")
         write_html(fig, "subperiod_all_models_regression_best_rmse.html")
+
+        every_model = focus.sort_values(["regime", "rmse"]).copy()
+        every_model["facet_label"] = every_model["regime_label"] + np.where(
+            every_model["strict_original_oos"],
+            " (strict OOS)",
+            " (diagnostic)",
+        )
+        fig = px.bar(
+            every_model,
+            x="rmse",
+            y="model_label",
+            color="prediction_source",
+            orientation="h",
+            facet_col="facet_label",
+            facet_col_wrap=2,
+            title="Every Saved Regression Model by Subperiod RMSE",
+            hover_data=[
+                "model",
+                "model_detail",
+                "feature_group",
+                "mae",
+                "r2",
+                "directional_accuracy",
+                "n_obs",
+                "source_split_mix",
+                "strict_original_oos",
+            ],
+        )
+        fig.update_yaxes(matches=None, title="")
+        fig.update_xaxes(matches=None, title="RMSE")
+        fig.update_layout(width=1850, height=2600, showlegend=True)
+        write_html(fig, "subperiod_all_models_regression_facet_rmse.html")
+
+        strict_focus = every_model[every_model["strict_original_oos"].eq(True)].copy()
+        if not strict_focus.empty:
+            fig = px.bar(
+                strict_focus,
+                x="rmse",
+                y="model_label",
+                color="prediction_source",
+                orientation="h",
+                facet_col="regime_label",
+                facet_col_wrap=1,
+                title="Every Saved Regression Model by Strict Test Subperiod RMSE",
+                hover_data=[
+                    "model",
+                    "model_detail",
+                    "feature_group",
+                    "mae",
+                    "r2",
+                    "directional_accuracy",
+                    "n_obs",
+                    "source_split_mix",
+                ],
+            )
+            fig.update_yaxes(matches=None, title="")
+            fig.update_xaxes(matches=None, title="RMSE")
+            fig.update_layout(width=1650, height=2100, showlegend=True)
+            write_html(fig, "subperiod_all_models_regression_facet_rmse_strict_oos.html")
 
         top = focus.sort_values("rmse").groupby("regime", as_index=False).head(1)
         fig_static, ax = plt.subplots(figsize=(10, 5))

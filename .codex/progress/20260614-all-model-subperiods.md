@@ -37,6 +37,8 @@ Generated ignored outputs:
 - `outputs/tables/subperiod_all_models_coverage.csv`
 - `outputs/tables/subperiod_all_models_definitions.csv`
 - `outputs/figures/interactive/subperiod_all_models_regression_best_rmse.html`
+- `outputs/figures/interactive/subperiod_all_models_regression_facet_rmse.html`
+- `outputs/figures/interactive/subperiod_all_models_regression_facet_rmse_strict_oos.html`
 - `outputs/figures/interactive/subperiod_all_models_direction_accuracy.html`
 - `outputs/figures/interactive/subperiod_all_models_ranking_ic.html`
 - `outputs/figures/subperiod_all_models_best_rmse.png`
@@ -68,3 +70,10 @@ Scored:
 ## Caveat
 
 This is exhaustive scoring of saved predictions, not exhaustive rolling-origin retraining of every neural and hybrid model. 2020/2021 saved-prediction scores overlap the original train/validation periods and should be labeled diagnostic.
+
+## Plot Update
+
+Added faceted bar charts after the user asked for every model within each period:
+
+- Full diagnostic + strict test periods: `outputs/figures/interactive/subperiod_all_models_regression_facet_rmse.html`
+- Strict original test periods only: `outputs/figures/interactive/subperiod_all_models_regression_facet_rmse_strict_oos.html`

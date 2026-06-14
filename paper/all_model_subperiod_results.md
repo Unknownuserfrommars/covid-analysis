@@ -38,6 +38,8 @@ Generated ignored outputs:
 - `outputs/tables/subperiod_all_models_coverage.csv`
 - `outputs/tables/subperiod_all_models_definitions.csv`
 - `outputs/figures/interactive/subperiod_all_models_regression_best_rmse.html`
+- `outputs/figures/interactive/subperiod_all_models_regression_facet_rmse.html`
+- `outputs/figures/interactive/subperiod_all_models_regression_facet_rmse_strict_oos.html`
 - `outputs/figures/interactive/subperiod_all_models_direction_accuracy.html`
 - `outputs/figures/interactive/subperiod_all_models_ranking_ic.html`
 - `outputs/figures/subperiod_all_models_best_rmse.png`
@@ -78,6 +80,14 @@ Event-window prediction:
 
 - Event-mean remains the best event-window CAR predictor in most event subperiods.
 - Metadata models do not beat the simple event-mean baseline reliably.
+
+## Figure Notes
+
+`subperiod_all_models_regression_facet_rmse.html` is the broad comparison plot. It facets by evaluation period and shows every saved regression model variant as a horizontal RMSE bar.
+
+`subperiod_all_models_regression_facet_rmse_strict_oos.html` is the cleaner evidence plot. It includes only original test rows, so it focuses on Calendar 2022, Calendar 2023, and full post-acute 2022-2023.
+
+This distinction matters because the 2020 and 2021 facets are diagnostic for many advanced models, while the 2022/2023 facets are true original test-period comparisons.
 
 ## Paper Interpretation
 
