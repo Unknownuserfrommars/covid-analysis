@@ -8,6 +8,8 @@ datasets/
 # Generated outputs
 outputs/
 models/
+paper/*.docx
+paper/*.pdf
 *.pkl
 *.pickle
 *.joblib

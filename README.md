@@ -102,6 +102,14 @@ python -m src.target_horizon_robustness
 
 These check whether event-study results are stable across market benchmarks/estimation windows and whether predictive results change for 1/5/10/20-day return horizons.
 
+Build the DOCX paper draft:
+
+```powershell
+python .\tools\build_paper_docx.py
+```
+
+This writes `paper/covid_pharma_stock_study_20260614.docx`. The DOCX is treated as a generated paper deliverable and is ignored by git; the builder script is versioned.
+
 ## Price Data
 
 If price data is missing or needs rebuilding:

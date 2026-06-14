@@ -39,9 +39,10 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-14: Added tree ensemble experiments including Decision Tree, ExtraTrees, Gradient Boosting, and HistGradientBoosting. ExtraTrees performed best among this family but still did not beat zero-return naive RMSE.
 - 2026-06-14: Added five sequential hybrid LSTM experiments: residual boosting, embedding+tree, CNN-LSTM, attention LSTM, and mixture-of-experts LSTM. CNN-LSTM came closest among hybrids but still did not beat zero-return naive RMSE.
 - 2026-06-14: Added event-study robustness and target-horizon robustness checks. Event-study short-window signs are stable; zero-return naive remains lowest-RMSE across 1/5/10/20-day horizons.
+- 2026-06-14: Added a reproducible DOCX paper builder and generated `paper/covid_pharma_stock_study_20260614.docx` as an ignored deliverable. Accessibility/structural checks passed; visual render QA was blocked because LibreOffice is unavailable in this environment.
 
 ## Remaining Work
 
 - Review whether to add richer target diagnostics or alternative Random Forest tuning before final interpretation.
-- Generate any remaining static paper figures that are needed in addition to the interactive Plotly outputs.
-- Decide which ML/event-study/LSTM results belong in the final paper narrative and draft the final essay sections.
+- Review the generated DOCX manually in Word or LibreOffice and polish wording/formatting for final submission.
+- Decide whether to close this broad bootstrap ticket after manual paper review.
