@@ -166,3 +166,40 @@ Preliminary interpretation:
 - This is worse than the best LSTM result and worse than the zero-return naive baseline.
 - GRU therefore reinforces the same conclusion: sequential neural networks can be trained, but they do not create stable short-horizon predictability in this dataset.
 - This supports using neural models as robustness checks while keeping the paper's main impact evidence in the event study.
+
+## Advanced Prediction Robustness Experiments
+
+Additional experiments can be regenerated with:
+
+```powershell
+python -m src.models_transformer
+python -m src.neural_tuning
+python -m src.models_direction
+python -m src.event_window_prediction
+python -m src.cross_sectional_ranking
+```
+
+GPU-capable versions:
+
+```powershell
+python -m src.models_transformer --device cuda
+python -m src.neural_tuning --device cuda --full
+```
+
+Generated outputs:
+
+- `outputs/tables/transformer_results.csv`
+- `outputs/tables/neural_tuning_results.csv`
+- `outputs/tables/direction_classification_results.csv`
+- `outputs/tables/event_window_prediction_results.csv`
+- `outputs/tables/cross_sectional_ranking_results.csv`
+
+Preliminary interpretation:
+
+- Transformer Group C reached test RMSE around `0.06069`, close to but still worse than the zero-return baseline.
+- The compact neural sweep got extremely close: the best tuned GRU run reached test RMSE around `0.060366`, compared with the zero-return baseline around `0.060360`.
+- Direction classification produced a small improvement over majority guessing; the best test accuracy was about `0.515` from a Random Forest classifier using price plus market features.
+- Event-window CAR prediction using event metadata did not beat a simple event-mean baseline in leave-one-event-out validation.
+- Cross-sectional ranking was not promising in the current setup; mean test Spearman IC values were near zero or negative.
+
+Overall, increasing model complexity and changing the objective produces only tiny gains, not a robust predictive breakthrough. This strengthens the paper's central distinction: COVID/vaccine events affected prices around event dates, but short-horizon return prediction remains weak.

@@ -75,3 +75,15 @@ The event-study result should be framed as evidence of immediate market reaction
 The LSTM and GRU extensions reinforce the same distinction. They use 30-day ticker-level sequences to predict `target_next_5d_return`, but they do not clearly beat the naive zero-return benchmark. The current best LSTM run is Feature Group C, with test RMSE around `0.06047`; the current best GRU run is also Feature Group C, with test RMSE around `0.06123`. Directional accuracy remains close to random.
 
 For the final paper, these neural models should be described as robustness checks: even sequential neural models do not convert COVID/event information into stable short-horizon predictability. That strengthens the event-study framing, where the evidence is about immediate abnormal returns around known shock dates rather than forecasting future returns.
+
+## Event-Conditioned Prediction Note
+
+An additional event-window prediction experiment uses the event-study CAR table and leave-one-event-out validation. The aim is to test whether event metadata and company exposure can predict event-window CAR directly.
+
+Current result:
+
+- A simple event-mean baseline has lower RMSE than Ridge or Random Forest models using event metadata.
+- This result is unsurprising because there are only 90 CAR observations across seven events and three windows.
+- The event-study evidence should therefore remain descriptive/inferential rather than be reframed as a reliable event-CAR prediction model.
+
+This reinforces the final interpretation: event study is the right tool for measuring realized impact, while prediction remains weak even when the target is narrowed to event windows.
