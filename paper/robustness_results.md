@@ -72,3 +72,33 @@ These robustness checks strengthen the final argument:
 - The event-study evidence is reasonably robust in short event windows.
 - The predictive-model weakness is robust across return horizons.
 - COVID/vaccine events can have measurable immediate impact without producing stable out-of-sample return predictability.
+
+## Subperiod Robustness
+
+The subperiod script evaluates whether the original 2022-2023 test period hides COVID-period predictability:
+
+```powershell
+python -m src.subperiod_evaluation
+```
+
+Generated outputs:
+
+- `outputs/tables/subperiod_existing_prediction_results.csv`
+- `outputs/tables/subperiod_rolling_origin_results.csv`
+- `outputs/tables/subperiod_feature_deltas.csv`
+- `outputs/figures/interactive/subperiod_rolling_origin_rmse.html`
+- `outputs/figures/interactive/subperiod_feature_deltas.html`
+- `outputs/figures/subperiod_rolling_origin_best_rmse.png`
+
+Preliminary finding:
+
+- Rolling-origin evaluation slightly changes the story but does not overturn it.
+- COVID crash and acute 2020 remain hard to predict; the best models are price-only or price+market tree models.
+- Vaccine/reopening and post-acute windows show tiny gains from all-feature specifications in some models.
+- The most notable rolling-origin result is post-acute 2022-2023 Random Forest with all features, RMSE around `0.06011` versus zero-return naive around `0.06036`.
+
+Paper interpretation:
+
+- The original test-period concern is valid and should be acknowledged.
+- Subperiod evaluation gives nuance, not a reliable forecasting claim.
+- The paper should still lead with the event-study evidence for market impact.

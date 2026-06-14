@@ -272,3 +272,33 @@ Interpretation:
 - The 5-day target choice is not the reason prediction is weak.
 - The event-study result is more stable than the predictive-model result.
 - This supports the final paper story: impact is observable around event dates, but prediction remains weak across horizons.
+
+## Subperiod Evaluation
+
+Regime/subperiod checks can be regenerated with:
+
+```powershell
+python -m src.subperiod_evaluation
+```
+
+This script answers the concern that the original 2022-2023 test period may be too late relative to the main COVID shock.
+
+It produces two layers:
+
+- Existing prediction diagnostics by regime. These are useful but not always strict out-of-sample because some regimes overlap the original train/validation windows.
+- Rolling-origin regime tests. For each regime, train/validation data end before the evaluation window begins.
+
+Rolling-origin results:
+
+- COVID crash: best model is Random Forest with price-only features, RMSE around `0.16277`.
+- Acute COVID 2020: best model is ExtraTrees with price+market features, RMSE around `0.12201`.
+- Vaccine/reopening: best model is Lasso with all features, RMSE around `0.08743`, only a tiny improvement.
+- Omicron wave: zero-return naive remains best, RMSE around `0.07723`.
+- Post-acute 2022-2023: Random Forest with all features reaches RMSE around `0.06011`, slightly below zero-return naive around `0.06036` when training is allowed to roll forward through 2021.
+
+Interpretation:
+
+- Test-window choice matters.
+- The original negative prediction result should be framed as the result of a specific conservative split, not as universal proof that COVID variables can never help.
+- However, the subperiod gains are small and unstable. During the most acute COVID windows, COVID/event features do not robustly dominate price-only or market-control models.
+- The event-study evidence remains the cleaner evidence of COVID shock impact.

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
+
 import pandas as pd
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -587,6 +589,22 @@ def selected_horizon_table() -> pd.DataFrame:
     return best[["horizon", "model", "feature_group", "rmse", "mae", "r2", "n_obs"]]
 
 
+def selected_subperiod_table() -> pd.DataFrame:
+    subperiod = read_table("subperiod_rolling_origin_results.csv")
+    best = subperiod.sort_values("rmse").groupby("regime", as_index=False).head(1)
+    order = {
+        "pre_covid_2019": 0,
+        "covid_crash_2020": 1,
+        "acute_covid_2020": 2,
+        "vaccine_rollout_2020_2021": 3,
+        "omicron_wave_2021_2022": 4,
+        "post_acute_2022_2023": 5,
+    }
+    best["sort"] = best["regime"].map(order)
+    best = best.sort_values("sort")
+    return best[["regime_label", "model", "feature_group", "rmse", "mae", "r2", "directional_accuracy", "n_obs"]]
+
+
 def add_abstract(doc: Document) -> None:
     add_heading(doc, "Abstract", 1)
     add_paragraph(
@@ -594,9 +612,9 @@ def add_abstract(doc: Document) -> None:
         "This study asks whether COVID-19 external shock variables improve out-of-sample pharmaceutical stock return prediction beyond price-based models. "
         "Using an unbalanced daily panel of 11 U.S.-listed pharmaceutical and biotech firms from 2018 through 2023, the pipeline constructs price, market, COVID severity, event-window, and company exposure features. "
         "The main prediction target is the future 5-trading-day adjusted-close return, evaluated with time-based train, validation, and test splits. "
-        "Naive, Lasso, Random Forest, tree ensemble, recurrent neural network, Transformer, direction-classification, ranking, and hybrid LSTM variants do not produce a robust RMSE improvement over a zero-return baseline. "
+        "Naive, Lasso, Random Forest, tree ensemble, recurrent neural network, Transformer, direction-classification, ranking, and hybrid LSTM variants do not produce a stable RMSE improvement over a zero-return baseline. "
         "In contrast, an event study using pre-event market models finds abnormal returns around major COVID and vaccine events, especially negative short-window CAR around the WHO pandemic declaration and negative vaccine authorization CAR in the current sample. "
-        "The combined evidence supports a cautious interpretation: public COVID and vaccine shocks mattered for market prices around event dates, but those shocks did not translate into stable daily return predictability in this project."
+        "The combined evidence supports a cautious interpretation: public COVID and vaccine shocks mattered for market prices around event dates, but those shocks did not translate into stable daily return predictability in this project. Subperiod checks add nuance but do not overturn that interpretation."
     )
     add_paragraph(
         doc,
@@ -613,7 +631,7 @@ def add_introduction(doc: Document) -> None:
     )
     add_paragraph(
         doc,
-        "The answer from this repository through June 14, 2026 is deliberately cautious. The predictive models do not reliably beat a zero-return benchmark on out-of-sample RMSE. "
+        "The answer from this repository through June 14, 2026 is deliberately cautious. The predictive models do not reliably beat a zero-return benchmark on out-of-sample RMSE, though rolling-origin subperiod tests show a few tiny improvements in selected regimes. "
         "That result is not a project failure. It is consistent with the empirical difficulty of predicting short-horizon stock returns and with the idea that public information is rapidly incorporated into prices. "
         "The more persuasive evidence appears in the event-study layer, which asks a different question: did major COVID and vaccine events coincide with abnormal returns around the event date?"
     )
@@ -756,8 +774,8 @@ def add_results(doc: Document, fig_paths: dict[str, Path]) -> None:
     add_heading(doc, "5. Robustness Checks", 1)
     add_paragraph(
         doc,
-        "Two robustness checks address the most likely objections. First, the event study is rerun with SPY and XLV benchmarks and three estimation windows: [-120,-10], [-90,-10], and [-60,-5]. "
-        "Second, prediction targets are recomputed for 1, 5, 10, and 20 trading-day horizons."
+        "Three robustness checks address the most likely objections. First, the event study is rerun with SPY and XLV benchmarks and three estimation windows: [-120,-10], [-90,-10], and [-60,-5]. "
+        "Second, prediction targets are recomputed for 1, 5, 10, and 20 trading-day horizons. Third, the prediction models are re-evaluated by COVID market regime using rolling-origin splits so each regime is evaluated after training only on earlier dates."
     )
     horizons = selected_horizon_table()
     add_dataframe_table(
@@ -779,13 +797,28 @@ def add_results(doc: Document, fig_paths: dict[str, Path]) -> None:
         fig_paths["robust"],
         "Figure 5. Event-study robustness across benchmarks and estimation windows.",
     )
+    subperiod = selected_subperiod_table()
+    add_dataframe_table(
+        doc,
+        subperiod,
+        ["regime_label", "model", "feature_group", "rmse", "mae", "r2", "directional_accuracy", "n_obs"],
+        ["Regime", "Best model", "Feature group", "RMSE", "MAE", "R2", "Dir. acc.", "n"],
+        [1800, 1550, 2050, 800, 800, 750, 860, 750],
+        title="Table 7. Best rolling-origin test RMSE by COVID market regime.",
+        note="Training and validation windows end before each evaluated regime. The post-acute all-feature Random Forest improvement is real but very small.",
+    )
+    add_figure(
+        doc,
+        FIGURES_DIR / "subperiod_rolling_origin_best_rmse.png",
+        "Figure 6. Best rolling-origin RMSE by COVID market regime.",
+    )
 
 
 def add_discussion(doc: Document) -> None:
     add_heading(doc, "6. Discussion", 1)
     add_paragraph(
         doc,
-        "The findings are not contradictory. Prediction and event impact are different empirical claims. The prediction models ask whether features available at date t can forecast future 5-day returns in 2022-2023. "
+        "The findings are not contradictory. Prediction and event impact are different empirical claims. The prediction models ask whether features available at date t can forecast future 5-day returns in broad or regime-specific out-of-sample windows. "
         "The event study asks whether realized returns around major information dates were abnormal relative to a pre-event market model. A market can show event-day abnormal returns while still being hard to predict out of sample."
     )
     add_paragraph(
@@ -817,7 +850,7 @@ def add_discussion(doc: Document) -> None:
     add_paragraph(
         doc,
         "As of June 14, 2026, the best interpretation is that COVID-related external shocks affected pharmaceutical stock returns around event dates but did not improve stable out-of-sample short-horizon return prediction. "
-        "The ML baseline, neural extensions, tree ensembles, and target-horizon robustness all point to weak predictability. "
+        "The ML baseline, neural extensions, tree ensembles, target-horizon robustness, and subperiod evaluation all point to weak or unstable predictability. "
         "The event study supplies the more convincing empirical evidence: major public health and vaccine events coincide with abnormal returns in short event windows. "
         "For the final essay, the clean thesis is therefore not that COVID variables predict stocks, but that event-study methods reveal immediate market impact where forecasting models fail."
     )
@@ -828,7 +861,7 @@ def add_reproducibility_appendix(doc: Document) -> None:
     add_heading(doc, "Appendix A. Reproducibility Notes", 1)
     add_paragraph(
         doc,
-        "Core commands used by the project include python -m src.build_dataset, python -m src.run_baselines, python -m src.event_study, python -m src.models_lstm, python -m src.models_gru, python -m src.models_tree_ensembles, python -m src.models_hybrid_lstm, python -m src.event_study_robustness, and python -m src.target_horizon_robustness."
+        "Core commands used by the project include python -m src.build_dataset, python -m src.run_baselines, python -m src.event_study, python -m src.models_lstm, python -m src.models_gru, python -m src.models_tree_ensembles, python -m src.models_hybrid_lstm, python -m src.event_study_robustness, python -m src.target_horizon_robustness, and python -m src.subperiod_evaluation."
     )
     add_paragraph(
         doc,
@@ -843,7 +876,7 @@ def add_reproducibility_appendix(doc: Document) -> None:
     )
 
 
-def build_docx() -> Path:
+def build_docx(output_path: Path = OUT_PATH) -> Path:
     PAPER_DIR.mkdir(parents=True, exist_ok=True)
     fig_paths = create_event_figures()
     doc = Document()
@@ -855,10 +888,14 @@ def build_docx() -> Path:
     add_results(doc, fig_paths)
     add_discussion(doc)
     add_reproducibility_appendix(doc)
-    doc.save(OUT_PATH)
-    return OUT_PATH
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(output_path)
+    return output_path
 
 
 if __name__ == "__main__":
-    path = build_docx()
+    parser = argparse.ArgumentParser(description="Build the COVID pharma stock study DOCX draft.")
+    parser.add_argument("--out", type=Path, default=OUT_PATH, help="Output DOCX path.")
+    args = parser.parse_args()
+    path = build_docx(args.out)
     print(path)

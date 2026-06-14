@@ -98,9 +98,10 @@ Run paper robustness checks:
 ```powershell
 python -m src.event_study_robustness
 python -m src.target_horizon_robustness
+python -m src.subperiod_evaluation
 ```
 
-These check whether event-study results are stable across market benchmarks/estimation windows and whether predictive results change for 1/5/10/20-day return horizons.
+These check whether event-study results are stable across market benchmarks/estimation windows, whether predictive results change for 1/5/10/20-day return horizons, and whether model performance differs across COVID market regimes.
 
 Build the DOCX paper draft:
 
@@ -108,7 +109,13 @@ Build the DOCX paper draft:
 python .\tools\build_paper_docx.py
 ```
 
-This writes `paper/covid_pharma_stock_study_20260614.docx`. The DOCX is treated as a generated paper deliverable and is ignored by git; the builder script is versioned.
+This writes `paper/covid_pharma_stock_study_20260614.docx`. To write a separate copy, use:
+
+```powershell
+python .\tools\build_paper_docx.py --out paper\covid_pharma_stock_study_20260614_subperiod.docx
+```
+
+The DOCX is treated as a generated paper deliverable and is ignored by git; the builder script is versioned.
 
 ## Price Data
 

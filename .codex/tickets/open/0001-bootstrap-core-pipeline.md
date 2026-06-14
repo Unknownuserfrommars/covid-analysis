@@ -40,6 +40,7 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-14: Added five sequential hybrid LSTM experiments: residual boosting, embedding+tree, CNN-LSTM, attention LSTM, and mixture-of-experts LSTM. CNN-LSTM came closest among hybrids but still did not beat zero-return naive RMSE.
 - 2026-06-14: Added event-study robustness and target-horizon robustness checks. Event-study short-window signs are stable; zero-return naive remains lowest-RMSE across 1/5/10/20-day horizons.
 - 2026-06-14: Added a reproducible DOCX paper builder and generated `paper/covid_pharma_stock_study_20260614.docx` as an ignored deliverable. Accessibility/structural checks passed; visual render QA was blocked because LibreOffice is unavailable in this environment.
+- 2026-06-14: Added subperiod and rolling-origin regime evaluation to test whether the 2022-2023 post-acute test period hides COVID-period predictability. Results are nuanced: some tiny rolling-origin gains appear, but COVID/all-feature groups do not robustly dominate during acute COVID windows.
 
 ## Remaining Work
 
