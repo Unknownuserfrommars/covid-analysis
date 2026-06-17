@@ -93,6 +93,14 @@ python -m src.neural_tuning --device cuda --full
 
 These scripts test tree ensembles including Gradient Boosting, a small Transformer, tuned recurrent networks, direction classification, event-window CAR prediction, and cross-sectional ranking.
 
+Run the one-stock raw-price debug experiment:
+
+```powershell
+python -m src.debug_single_stock_raw_price --ticker PFE
+```
+
+This isolates a single ticker and uses only raw OHLCV model inputs: `Open`, `High`, `Low`, `Close`, `Adjusted Close`, and `Volume`. `Date` and `Ticker` are kept as identifiers, not predictors. The default horizon is the project-standard 5-trading-day future return.
+
 Run paper robustness checks:
 
 ```powershell
