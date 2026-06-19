@@ -29,3 +29,30 @@ The raw-price-only debug result is deliberately simple and honest. Naive zero re
 The Lasso model has the highest directional accuracy in this run, but that does not overturn the RMSE result. It means the model sometimes predicts the sign better while still making return-size errors that are too large for the main regression objective.
 
 This result strengthens the paper's interpretation: daily pharmaceutical stock returns are hard to forecast from lagged observable information, while event-study evidence remains the cleaner way to measure COVID shock effects around known event dates.
+
+## Raw Sequence LSTM/GRU Follow-Up
+
+Command:
+
+```powershell
+python -m src.debug_single_stock_raw_sequence --ticker PFE
+```
+
+This follow-up keeps the same single-stock raw-OHLCV boundary, but feeds 30-trading-day sequences into LSTM and GRU models. The only sequence inputs are `Open`, `High`, `Low`, `Close`, `Adjusted Close`, and `Volume`. Scaling is fit on the training period only.
+
+Sequence counts:
+
+- Train: 727.
+- Validation: 252.
+- Test: 496.
+
+Test results:
+
+| Model | RMSE | MAE | R2 | Directional accuracy | Best epoch |
+|---|---:|---:|---:|---:|---:|
+| sequence_naive_zero | 0.035648 | 0.028411 | -0.022323 | 0.000000 |  |
+| sequence_naive_train_mean | 0.035983 | 0.028725 | -0.041608 | 0.427419 |  |
+| gru | 0.036440 | 0.028653 | -0.068200 | 0.526210 | 14 |
+| lstm | 0.037936 | 0.029838 | -0.157709 | 0.530242 | 10 |
+
+GRU is the better recurrent model in this raw diagnostic, but it still does not beat the zero-return RMSE benchmark. This reinforces the interpretation that the main issue is not merely feature construction or panel complexity; even a one-stock raw sequence model struggles to improve return-magnitude prediction.

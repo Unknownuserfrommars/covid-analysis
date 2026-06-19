@@ -101,6 +101,14 @@ python -m src.debug_single_stock_raw_price --ticker PFE
 
 This isolates a single ticker and uses only raw OHLCV model inputs: `Open`, `High`, `Low`, `Close`, `Adjusted Close`, and `Volume`. `Date` and `Ticker` are kept as identifiers, not predictors. The default horizon is the project-standard 5-trading-day future return.
 
+Run LSTM and GRU on that same one-stock raw-OHLCV setup:
+
+```powershell
+python -m src.debug_single_stock_raw_sequence --ticker PFE
+```
+
+This uses 30-trading-day sequences of the same six raw OHLCV inputs and writes raw-sequence neural results, predictions, training history, and Plotly figures under ignored `data/processed/` and `outputs/`.
+
 Run paper robustness checks:
 
 ```powershell

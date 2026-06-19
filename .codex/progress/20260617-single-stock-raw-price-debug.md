@@ -93,3 +93,53 @@ Generated outputs are ignored by git:
 - `outputs/figures/interactive/debug_single_stock_raw_price_rmse_PFE.html`
 - `outputs/figures/interactive/debug_single_stock_raw_price_actual_vs_predicted_PFE.html`
 - `outputs/figures/debug_single_stock_raw_price_rmse_PFE.png`
+
+## 2026-06-19 Raw Sequence Follow-Up
+
+Added `src/debug_single_stock_raw_sequence.py` to run LSTM and GRU on the same one-stock raw-OHLCV setup.
+
+Command:
+
+```powershell
+python -m src.debug_single_stock_raw_sequence --ticker PFE
+```
+
+The neural debug uses 30-trading-day sequences of only:
+
+- `Open`
+- `High`
+- `Low`
+- `Close`
+- `Adjusted Close`
+- `Volume`
+
+`Date` and `Ticker` remain identifiers only. Scaling is fit on the training split only, and early stopping uses validation loss only.
+
+Sequence counts:
+
+- Train: 727.
+- Validation: 252.
+- Test: 496.
+
+Test RMSE ranking:
+
+| Model | RMSE | MAE | R2 | Directional accuracy | Best epoch |
+|---|---:|---:|---:|---:|---:|
+| sequence_naive_zero | 0.035648 | 0.028411 | -0.022323 | 0.000000 |  |
+| sequence_naive_train_mean | 0.035983 | 0.028725 | -0.041608 | 0.427419 |  |
+| gru | 0.036440 | 0.028653 | -0.068200 | 0.526210 | 14 |
+| lstm | 0.037936 | 0.029838 | -0.157709 | 0.530242 | 10 |
+
+Lesson: raw OHLCV sequences do not solve the RMSE problem. GRU comes closer than LSTM and gets directional accuracy above 52%, but it still does not beat zero-return RMSE.
+
+Additional ignored outputs:
+
+- `data/processed/debug_single_stock_raw_sequence_predictions_PFE.csv`
+- `outputs/tables/debug_single_stock_raw_sequence_results_PFE.csv`
+- `outputs/tables/debug_single_stock_raw_sequence_training_history_PFE.csv`
+- `outputs/tables/debug_single_stock_raw_all_model_results_PFE.csv`
+- `outputs/figures/interactive/debug_single_stock_raw_sequence_rmse_PFE.html`
+- `outputs/figures/interactive/debug_single_stock_raw_sequence_actual_vs_predicted_PFE.html`
+- `outputs/figures/interactive/debug_single_stock_raw_sequence_loss_PFE.html`
+- `outputs/figures/interactive/debug_single_stock_raw_all_model_rmse_PFE.html`
+- `outputs/figures/debug_single_stock_raw_sequence_rmse_PFE.png`

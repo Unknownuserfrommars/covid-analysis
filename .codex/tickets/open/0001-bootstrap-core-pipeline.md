@@ -43,6 +43,7 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-14: Added subperiod and rolling-origin regime evaluation to test whether the 2022-2023 post-acute test period hides COVID-period predictability. Results are nuanced: some tiny rolling-origin gains appear, but COVID/all-feature groups do not robustly dominate during acute COVID windows.
 - 2026-06-14: Added all-model subperiod scoring across saved prediction files, including hybrids, tuned neural runs, direction classifiers, ranking models, event-window predictors, and naive zero. Calendar 2022 still favors naive zero; Calendar 2023/full 2022-2023 show only a microscopic tuned-GRU RMSE edge.
 - 2026-06-17: Added a single-stock raw OHLCV debug experiment for PFE. Using only `Open`, `High`, `Low`, `Close`, `Adjusted Close`, and `Volume`, naive zero still had the lowest test RMSE, which confirms that raw price levels alone are not enough to explain the prediction failure.
+- 2026-06-19: Added LSTM and GRU to the single-stock raw OHLCV debug. On PFE 30-day raw sequences, GRU had test RMSE 0.036440 and LSTM had 0.037936, both worse than zero-return RMSE 0.035648.
 
 ## Remaining Work
 
