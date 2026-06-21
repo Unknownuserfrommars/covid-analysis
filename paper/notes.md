@@ -332,3 +332,26 @@ Interpretation:
 - Yes, every saved model family is now scored across 2020-2023 subperiods.
 - The tiny tuned-GRU edge is not strong enough to reverse the paper's main conclusion.
 - 2020/2021 subperiod scores are diagnostic for many advanced models because they overlap the original train/validation periods.
+
+## Lookback-Window Sensitivity
+
+The multi-range experiment can be regenerated with:
+
+```powershell
+python -m src.lookback_window_experiments --lookbacks 10,20,40,50,60 --device cuda
+```
+
+It evaluates 10, 20, 40, 50, and 60 trading-day input windows across feature groups A-D and the full core model set: naive zero, naive train mean, Lasso, Random Forest, Decision Tree, ExtraTrees, Gradient Boosting, HistGradientBoosting, LSTM, GRU, and Transformer.
+
+Main result:
+
+- The best observed test RMSE is `0.060341` from the 10-day Transformer with price+market+COVID features.
+- The zero-return benchmark is `0.060360`, so the best improvement is extremely small.
+- No tabular ML model clearly breaks away from the naive-zero benchmark.
+- Larger windows do not monotonically improve performance; several neural runs with COVID/all-feature inputs become unstable.
+
+Interpretation:
+
+- Input-window length matters slightly, but it does not create a robust forecasting breakthrough.
+- The result strengthens the current paper framing: some flexible sequence models can barely edge the zero-return baseline, but the gain is too small to support a strong stock-prediction claim.
+- The generated `paper/lookback_window_results.md` includes a feasibility note for future `hidden_size=128` and possible `128+64` neural architectures. Those should be treated as separate robustness experiments, not changes to the baseline.

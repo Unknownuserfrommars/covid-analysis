@@ -93,6 +93,14 @@ python -m src.neural_tuning --device cuda --full
 
 These scripts test tree ensembles including Gradient Boosting, a small Transformer, tuned recurrent networks, direction classification, event-window CAR prediction, and cross-sectional ranking.
 
+Run lookback-window sensitivity experiments:
+
+```powershell
+python -m src.lookback_window_experiments --lookbacks 10,20,40,50,60 --device cuda
+```
+
+This compares 10/20/40/50/60-trading-day windows across feature groups A-D and all core model families: naive baselines, Lasso, Random Forest, Decision Tree, ExtraTrees, Gradient Boosting, HistGradientBoosting, LSTM, GRU, and Transformer. It writes the comprehensive RMSE table to `outputs/tables/lookback_window_test_rmse_comprehensive.csv`, per-lookback RMSE tables to `outputs/tables/lookback_*d_test_rmse_by_model_feature_group.csv`, and Plotly figures under `outputs/figures/interactive/`.
+
 Run the one-stock raw-price debug experiment:
 
 ```powershell
