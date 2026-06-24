@@ -109,6 +109,14 @@ python -m src.neural_hidden_size_robustness --device cuda
 
 This compares controlled `64+64`, `128+128`, and tapered `128+64` LSTM/GRU architectures on four winner-focused scenarios. The script supports multi-seed follow-ups through `--seeds` and exact scenario/architecture selection through `--run-pairs`. Results are written to `outputs/tables/neural_hidden_size_*`, with Plotly figures under `outputs/figures/interactive/`.
 
+Run every core model on the existing Group A engineered price features:
+
+```powershell
+python -m src.group_a_all_models --device cuda
+```
+
+This uses a 10-trading-day window and compares naive baselines, all tabular ML models, standalone LSTM/GRU/Transformer models, and LSTM-to-Transformer/GRU-to-Transformer hybrids. Neural and hybrid results are aggregated across seeds 42-46. Outputs use the `group_a_all_models` prefix under `outputs/tables/`, `data/processed/`, and `outputs/figures/`.
+
 Run the one-stock raw-price debug experiment:
 
 ```powershell

@@ -46,6 +46,7 @@ Create the initial reproducible project structure and implement the required dat
 - 2026-06-19: Added LSTM and GRU to the single-stock raw OHLCV debug. On PFE 30-day raw sequences, GRU had test RMSE 0.036440 and LSTM had 0.037936, both worse than zero-return RMSE 0.035648.
 - 2026-06-22: Added a lookback-window sensitivity pipeline for 10/20/40/50/60-day inputs across naive, tabular ML, and sequence neural models. The best test RMSE was 0.060341 from a 10-day Transformer with price+market+COVID features, only slightly below naive zero at 0.060360.
 - 2026-06-24: Completed targeted hidden-size robustness for 64+64, 128+128, and 128+64 recurrent architectures plus a five-seed follow-up. Larger GRUs often beat 64-unit GRUs, but no recurrent configuration beat naive zero in any follow-up seed.
+- 2026-06-24: Ran all core models on the existing 10-day Group A price-only feature set, including LSTM-to-Transformer and GRU-to-Transformer hybrids across five seeds. GRU-to-Transformer was the strongest neural/hybrid model at mean RMSE 0.061376, but naive zero remained best at 0.060360.
 
 ## Remaining Work
 

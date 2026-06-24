@@ -385,3 +385,29 @@ Interpretation:
 - That relative improvement does not translate into a robust victory over the meaningful zero-return benchmark.
 - Seed sensitivity and occasional large-error runs are stronger evidence against further capacity scaling than for it.
 - The hidden-size result therefore reinforces the paper's cautious conclusion rather than creating a new predictive claim.
+
+## Group A All-Model Comparison
+
+The existing engineered `A_price_only` group was evaluated with a 10-day window across every core model, including new recurrent-to-Transformer hybrids:
+
+```powershell
+python -m src.group_a_all_models --device cuda
+```
+
+Key test RMSE results:
+
+- Naive zero: `0.060360`.
+- Lasso / train mean: `0.061087`.
+- GRU-to-Transformer: `0.061376 ± 0.000039` across seeds 42-46.
+- LSTM-to-Transformer: `0.061474 ± 0.000305`.
+- Standalone Transformer: `0.061555 ± 0.000311`.
+- ExtraTrees: `0.061974`.
+- Standalone GRU: `0.062399 ± 0.000561`.
+- Standalone LSTM: `0.062520 ± 0.000496`.
+
+Interpretation:
+
+- Passing the full recurrent output sequence into a Transformer improves on the standalone LSTM/GRU models and slightly improves on the standalone Transformer.
+- GRU-to-Transformer is the strongest neural/hybrid candidate and is unusually stable across the five tested seeds.
+- Nevertheless, no neural or hybrid seed beats naive zero, and the hybrid mean RMSE remains about `0.001016` higher.
+- The hybrid result is therefore technically interesting but does not change the paper's main conclusion about weak return predictability.
