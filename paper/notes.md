@@ -355,3 +355,33 @@ Interpretation:
 - Input-window length matters slightly, but it does not create a robust forecasting breakthrough.
 - The result strengthens the current paper framing: some flexible sequence models can barely edge the zero-return baseline, but the gain is too small to support a strong stock-prediction claim.
 - The generated `paper/lookback_window_results.md` includes a feasibility note for future `hidden_size=128` and possible `128+64` neural architectures. Those should be treated as separate robustness experiments, not changes to the baseline.
+
+## Hidden-Size Robustness
+
+The targeted architecture experiment can be regenerated with:
+
+```powershell
+python -m src.neural_hidden_size_robustness --device cuda
+```
+
+Architecture definitions:
+
+- `64+64`: the controlled two-layer recurrent baseline.
+- `128+128`: two recurrent layers with 128 hidden units each.
+- `128+64`: an explicit 128-unit recurrent layer followed by a 64-unit recurrent layer.
+
+The initial 12-run pass found that larger GRUs could outperform their controlled 64-unit reruns, so promising pairs were repeated across seeds 42-46.
+
+Multi-seed findings:
+
+- GRU 10d-A: `128+128` mean RMSE `0.061807` versus `0.062399` for `64+64`; the larger model won 4 of 5 paired seeds.
+- GRU 50d-D: `128+128` reduced the median RMSE to `0.060766` versus `0.061665`, but both architectures had severe outlier runs and unstable means.
+- LSTM 10d-C: `128+64` was worse on mean RMSE (`0.064858`) than `64+64` (`0.062600`) despite winning 3 of 5 paired seeds.
+- No recurrent configuration beat same-lookback naive zero in any of the five seeds.
+
+Interpretation:
+
+- More capacity can improve a recurrent model relative to a smaller recurrent baseline, especially for GRU.
+- That relative improvement does not translate into a robust victory over the meaningful zero-return benchmark.
+- Seed sensitivity and occasional large-error runs are stronger evidence against further capacity scaling than for it.
+- The hidden-size result therefore reinforces the paper's cautious conclusion rather than creating a new predictive claim.

@@ -101,6 +101,14 @@ python -m src.lookback_window_experiments --lookbacks 10,20,40,50,60 --device cu
 
 This compares 10/20/40/50/60-trading-day windows across feature groups A-D and all core model families: naive baselines, Lasso, Random Forest, Decision Tree, ExtraTrees, Gradient Boosting, HistGradientBoosting, LSTM, GRU, and Transformer. It writes the comprehensive RMSE table to `outputs/tables/lookback_window_test_rmse_comprehensive.csv`, per-lookback RMSE tables to `outputs/tables/lookback_*d_test_rmse_by_model_feature_group.csv`, and Plotly figures under `outputs/figures/interactive/`.
 
+Run targeted recurrent hidden-size robustness:
+
+```powershell
+python -m src.neural_hidden_size_robustness --device cuda
+```
+
+This compares controlled `64+64`, `128+128`, and tapered `128+64` LSTM/GRU architectures on four winner-focused scenarios. The script supports multi-seed follow-ups through `--seeds` and exact scenario/architecture selection through `--run-pairs`. Results are written to `outputs/tables/neural_hidden_size_*`, with Plotly figures under `outputs/figures/interactive/`.
+
 Run the one-stock raw-price debug experiment:
 
 ```powershell
