@@ -1,0 +1,4 @@
+pid=14440
+stdout=G:\GenAI\outputs\logs\neural_hidden_size_20260624_173854.out.log
+stderr=G:\GenAI\outputs\logs\neural_hidden_size_20260624_173854.err.log
+started=2026-06-24T17:38:54.2126816+08:00

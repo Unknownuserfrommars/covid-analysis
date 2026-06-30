@@ -1,0 +1,13 @@
+regime,regime_label,start,end,note
+year_2020,Calendar 2020,2020-01-01,2020-12-31,Full first pandemic year.
+year_2021,Calendar 2021,2021-01-01,2021-12-31,Vaccine rollout and reopening year.
+year_2022,Calendar 2022,2022-01-01,2022-12-31,First post-acute COVID test year.
+year_2023,Calendar 2023,2023-01-01,2023-12-31,Second post-acute COVID test year.
+covid_crash,COVID crash,2020-02-15,2020-04-30,Immediate pandemic market crash.
+acute_covid,Acute COVID,2020-01-01,2020-12-31,First pandemic year.
+vaccine_result_authorization,Vaccine results/auth.,2020-11-01,2021-03-31,Vaccine efficacy result and early emergency authorization window.
+vaccine_rollout,Vaccine rollout,2021-01-01,2021-12-31,"Vaccine rollout, reopening, and full approval year."
+delta_wave,Delta wave,2021-06-01,2021-10-31,Delta wave approximation.
+omicron_wave,Omicron wave,2021-11-01,2022-03-31,Omicron classification and early wave.
+post_acute_2022_2023,Post-acute 2022-2023,2022-01-01,2023-12-31,Original final test period.
+full_2020_2023,Full 2020-2023,2020-01-01,2023-12-31,All COVID-era rows in the dataset.

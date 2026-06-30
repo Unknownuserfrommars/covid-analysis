@@ -1,0 +1,6 @@
+model,feature_group,split,mse,rmse,mae,r2,directional_accuracy,lookback,n_sequences,alpha,n_estimators,max_depth,min_samples_leaf,max_features,validation_rmse_for_selection,learning_rate,subsample,max_iter,max_leaf_nodes,l2_regularization,best_epoch,best_validation_loss,loss,hidden_size,num_layers,dropout,d_model,n_heads,model_family
+transformer,C_price_market_covid,test,0.003641015738967024,0.06034082978354726,0.03795133489185962,-2.9735783405593352e-05,0.5054985337243402,10,5456,,,,,,,,,,,,52.0,0.0010848365173759785,huber,,2.0,0.2,64.0,4.0,deep_learning
+transformer,A_price_only,test,0.0036423831420447257,0.06035215938178787,0.038284903533158714,-0.0004053023386030308,0.4963343108504399,20,5456,,,,,,,,,,,,7.0,0.0011037778564390135,huber,,2.0,0.2,64.0,4.0,deep_learning
+naive_zero,A_price_only,test,0.0036433762990251647,0.06036038683627835,0.03794745012709283,-0.0006780796578853554,0.0016495601173020528,40,5456,,,,,,,,,,,,,,,,,,,,naive
+naive_zero,A_price_only,test,0.0036433762990251647,0.06036038683627835,0.03794745012709283,-0.0006780796578853554,0.0016495601173020528,50,5456,,,,,,,,,,,,,,,,,,,,naive
+naive_zero,A_price_only,test,0.0036433762990251647,0.06036038683627835,0.03794745012709283,-0.0006780796578853554,0.0016495601173020528,60,5456,,,,,,,,,,,,,,,,,,,,naive

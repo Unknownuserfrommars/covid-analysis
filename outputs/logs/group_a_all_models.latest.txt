@@ -1,0 +1,4 @@
+pid=19328
+stdout=G:\GenAI\outputs\logs\group_a_all_models_20260624_205431.out.log
+stderr=G:\GenAI\outputs\logs\group_a_all_models_20260624_205431.err.log
+started=2026-06-24T20:54:31.7000536+08:00

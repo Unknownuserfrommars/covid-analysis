@@ -1,0 +1,37 @@
+Using device: cuda
+Lookbacks: [20, 40, 50, 60]
+Models: ['decision_tree', 'extra_trees', 'gradient_boosting', 'gru', 'hist_gradient_boosting', 'lasso', 'lstm', 'naive_train_mean', 'naive_zero', 'random_forest', 'transformer']
+[1/16] Building 20d windows for A_price_only
+  sequences: train=7206, validation=2772, test=5456
+  Training lstm / A_price_only / 20d
+    test rmse=0.064011, directional_accuracy=0.4973, best_epoch=5
+  Training gru / A_price_only / 20d
+    test rmse=0.062171, directional_accuracy=0.4938, best_epoch=5
+  Training transformer / A_price_only / 20d
+    test rmse=0.061504, directional_accuracy=0.4943, best_epoch=17
+[2/16] Building 20d windows for B_price_market
+  sequences: train=7206, validation=2772, test=5456
+  Training lstm / B_price_market / 20d
+    test rmse=0.063068, directional_accuracy=0.4883, best_epoch=3
+  Training gru / B_price_market / 20d
+    test rmse=0.063506, directional_accuracy=0.4841, best_epoch=5
+  Training transformer / B_price_market / 20d
+    test rmse=0.061752, directional_accuracy=0.4967, best_epoch=9
+[3/16] Building 20d windows for C_price_market_covid
+  sequences: train=7206, validation=2772, test=5456
+  Training lstm / C_price_market_covid / 20d
+    test rmse=0.061594, directional_accuracy=0.4929, best_epoch=2
+  Training gru / C_price_market_covid / 20d
+    test rmse=0.068763, directional_accuracy=0.4929, best_epoch=8
+  Training transformer / C_price_market_covid / 20d
+    test rmse=0.095244, directional_accuracy=0.5055, best_epoch=42
+[4/16] Building 20d windows for D_all_features
+  sequences: train=7206, validation=2772, test=5456
+  Training lstm / D_all_features / 20d
+    test rmse=0.061834, directional_accuracy=0.4929, best_epoch=3
+  Training gru / D_all_features / 20d
+    test rmse=0.064471, directional_accuracy=0.4929, best_epoch=5
+  Training transformer / D_all_features / 20d
+    test rmse=0.127886, directional_accuracy=0.4929, best_epoch=13
+[5/16] Building 40d windows for A_price_only
+  sequences: train=6986, validation=2772, test=5456

@@ -1,0 +1,4 @@
+pid=7240
+stdout=G:\GenAI\outputs\logs\neural_hidden_size_multiseed_20260624_174335.out.log
+stderr=G:\GenAI\outputs\logs\neural_hidden_size_multiseed_20260624_174335.err.log
+started=2026-06-24T17:43:35.2573823+08:00

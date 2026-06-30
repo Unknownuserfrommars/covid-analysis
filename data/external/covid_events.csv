@@ -1,0 +1,8 @@
+event_date,event_name,event_type,affected_company,event_direction,event_importance
+2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,all,negative_or_uncertain,3
+2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,"PFE,BNTX",positive,3
+2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,"PFE,BNTX",positive,3
+2020-12-18,FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,MRNA,positive,3
+2021-02-27,FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,JNJ,positive,2
+2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,"PFE,BNTX",positive,2
+2021-11-26,WHO classifies Omicron as a variant of concern,variant,all,negative_or_uncertain,2

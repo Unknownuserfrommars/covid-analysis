@@ -1,0 +1,197 @@
+Using device: cuda
+Lookbacks: [20, 40, 50, 60]
+Models: ['decision_tree', 'extra_trees', 'gradient_boosting', 'gru', 'hist_gradient_boosting', 'lasso', 'lstm', 'naive_train_mean', 'naive_zero', 'random_forest', 'transformer']
+[1/16] Building 20d windows for A_price_only
+  sequences: train=7206, validation=2772, test=5456
+  Scoring naive_zero / A_price_only / 20d
+  Scoring naive_train_mean / A_price_only / 20d
+  Fitting lasso / A_price_only / 20d
+  Tuning random_forest / A_price_only / 20d
+    selected validation rmse=0.088550
+  Tuning decision_tree / A_price_only / 20d
+    selected validation rmse=0.090424
+  Tuning extra_trees / A_price_only / 20d
+    selected validation rmse=0.087211
+  Tuning gradient_boosting / A_price_only / 20d
+    selected validation rmse=0.089906
+  Tuning hist_gradient_boosting / A_price_only / 20d
+    selected validation rmse=0.092929
+  Training lstm / A_price_only / 20d
+    test rmse=0.064011, directional_accuracy=0.4973, best_epoch=5
+  Training gru / A_price_only / 20d
+    test rmse=0.062171, directional_accuracy=0.4938, best_epoch=5
+  Training transformer / A_price_only / 20d
+    test rmse=0.061504, directional_accuracy=0.4943, best_epoch=17
+[2/16] Building 20d windows for B_price_market
+  sequences: train=7206, validation=2772, test=5456
+  Scoring naive_zero / B_price_market / 20d
+  Scoring naive_train_mean / B_price_market / 20d
+  Fitting lasso / B_price_market / 20d
+  Tuning random_forest / B_price_market / 20d
+    selected validation rmse=0.087829
+  Tuning decision_tree / B_price_market / 20d
+    selected validation rmse=0.090424
+  Tuning extra_trees / B_price_market / 20d
+    selected validation rmse=0.087101
+  Tuning gradient_boosting / B_price_market / 20d
+    selected validation rmse=0.088919
+  Tuning hist_gradient_boosting / B_price_market / 20d
+    selected validation rmse=0.090704
+  Training lstm / B_price_market / 20d
+    test rmse=0.063068, directional_accuracy=0.4883, best_epoch=3
+  Training gru / B_price_market / 20d
+    test rmse=0.063506, directional_accuracy=0.4841, best_epoch=5
+  Training transformer / B_price_market / 20d
+    test rmse=0.061752, directional_accuracy=0.4967, best_epoch=9
+[3/16] Building 20d windows for C_price_market_covid
+  sequences: train=7206, validation=2772, test=5456
+  Scoring naive_zero / C_price_market_covid / 20d
+  Scoring naive_train_mean / C_price_market_covid / 20d
+  Fitting lasso / C_price_market_covid / 20d
+  Tuning random_forest / C_price_market_covid / 20d
+    selected validation rmse=0.086999
+  Tuning decision_tree / C_price_market_covid / 20d
+    selected validation rmse=0.090945
+  Tuning extra_trees / C_price_market_covid / 20d
+    selected validation rmse=0.086400
+  Tuning gradient_boosting / C_price_market_covid / 20d
+    selected validation rmse=0.088889
+  Tuning hist_gradient_boosting / C_price_market_covid / 20d
+    selected validation rmse=0.088785
+  Training lstm / C_price_market_covid / 20d
+    test rmse=0.061594, directional_accuracy=0.4929, best_epoch=2
+  Training gru / C_price_market_covid / 20d
+    test rmse=0.068763, directional_accuracy=0.4929, best_epoch=8
+  Training transformer / C_price_market_covid / 20d
+    test rmse=0.095244, directional_accuracy=0.5055, best_epoch=42
+[4/16] Building 20d windows for D_all_features
+  sequences: train=7206, validation=2772, test=5456
+  Scoring naive_zero / D_all_features / 20d
+  Scoring naive_train_mean / D_all_features / 20d
+  Fitting lasso / D_all_features / 20d
+  Tuning random_forest / D_all_features / 20d
+    selected validation rmse=0.086955
+  Tuning decision_tree / D_all_features / 20d
+    selected validation rmse=0.090945
+  Tuning extra_trees / D_all_features / 20d
+    selected validation rmse=0.086281
+  Tuning gradient_boosting / D_all_features / 20d
+    selected validation rmse=0.088809
+  Tuning hist_gradient_boosting / D_all_features / 20d
+    selected validation rmse=0.088544
+  Training lstm / D_all_features / 20d
+    test rmse=0.061834, directional_accuracy=0.4929, best_epoch=3
+  Training gru / D_all_features / 20d
+    test rmse=0.064471, directional_accuracy=0.4929, best_epoch=5
+  Training transformer / D_all_features / 20d
+    test rmse=0.127886, directional_accuracy=0.4929, best_epoch=13
+[5/16] Building 40d windows for A_price_only
+  sequences: train=6986, validation=2772, test=5456
+  Scoring naive_zero / A_price_only / 40d
+  Scoring naive_train_mean / A_price_only / 40d
+  Fitting lasso / A_price_only / 40d
+  Tuning random_forest / A_price_only / 40d
+    selected validation rmse=0.087926
+  Tuning decision_tree / A_price_only / 40d
+    selected validation rmse=0.089492
+  Tuning extra_trees / A_price_only / 40d
+    selected validation rmse=0.087115
+  Tuning gradient_boosting / A_price_only / 40d
+    selected validation rmse=0.090963
+  Tuning hist_gradient_boosting / A_price_only / 40d
+    selected validation rmse=0.093225
+  Training lstm / A_price_only / 40d
+    test rmse=0.060692, directional_accuracy=0.4899, best_epoch=1
+  Training gru / A_price_only / 40d
+    test rmse=0.063759, directional_accuracy=0.4899, best_epoch=3
+  Training transformer / A_price_only / 40d
+    test rmse=0.060554, directional_accuracy=0.4974, best_epoch=5
+[6/16] Building 40d windows for B_price_market
+  sequences: train=6986, validation=2772, test=5456
+  Scoring naive_zero / B_price_market / 40d
+  Scoring naive_train_mean / B_price_market / 40d
+  Fitting lasso / B_price_market / 40d
+  Tuning random_forest / B_price_market / 40d
+    selected validation rmse=0.087718
+  Tuning decision_tree / B_price_market / 40d
+    selected validation rmse=0.089492
+  Tuning extra_trees / B_price_market / 40d
+    selected validation rmse=0.087044
+  Tuning gradient_boosting / B_price_market / 40d
+    selected validation rmse=0.090798
+  Tuning hist_gradient_boosting / B_price_market / 40d
+    selected validation rmse=0.091770
+  Training lstm / B_price_market / 40d
+    test rmse=0.062044, directional_accuracy=0.5093, best_epoch=2
+  Training gru / B_price_market / 40d
+    test rmse=0.062500, directional_accuracy=0.4877, best_epoch=3
+  Training transformer / B_price_market / 40d
+    test rmse=0.060592, directional_accuracy=0.4855, best_epoch=13
+[7/16] Building 40d windows for C_price_market_covid
+  sequences: train=6986, validation=2772, test=5456
+  Scoring naive_zero / C_price_market_covid / 40d
+  Scoring naive_train_mean / C_price_market_covid / 40d
+  Fitting lasso / C_price_market_covid / 40d
+  Tuning random_forest / C_price_market_covid / 40d
+    selected validation rmse=0.086949
+  Tuning decision_tree / C_price_market_covid / 40d
+    selected validation rmse=0.093579
+  Tuning extra_trees / C_price_market_covid / 40d
+    selected validation rmse=0.086653
+  Tuning gradient_boosting / C_price_market_covid / 40d
+    selected validation rmse=0.090253
+  Tuning hist_gradient_boosting / C_price_market_covid / 40d
+    selected validation rmse=0.090815
+  Training lstm / C_price_market_covid / 40d
+    test rmse=0.060861, directional_accuracy=0.4929, best_epoch=12
+  Training gru / C_price_market_covid / 40d
+    test rmse=0.066090, directional_accuracy=0.5055, best_epoch=1
+  Training transformer / C_price_market_covid / 40d
+    test rmse=0.071141, directional_accuracy=0.4929, best_epoch=19
+[8/16] Building 40d windows for D_all_features
+  sequences: train=6986, validation=2772, test=5456
+  Scoring naive_zero / D_all_features / 40d
+  Scoring naive_train_mean / D_all_features / 40d
+  Fitting lasso / D_all_features / 40d
+  Tuning random_forest / D_all_features / 40d
+    selected validation rmse=0.086541
+  Tuning decision_tree / D_all_features / 40d
+    selected validation rmse=0.093579
+  Tuning extra_trees / D_all_features / 40d
+    selected validation rmse=0.086122
+  Tuning gradient_boosting / D_all_features / 40d
+    selected validation rmse=0.090429
+  Tuning hist_gradient_boosting / D_all_features / 40d
+    selected validation rmse=0.091055
+  Training lstm / D_all_features / 40d
+    test rmse=0.060340, directional_accuracy=0.5055, best_epoch=5
+  Training gru / D_all_features / 40d
+    test rmse=0.061251, directional_accuracy=0.4929, best_epoch=9
+  Training transformer / D_all_features / 40d
+    test rmse=0.060341, directional_accuracy=0.5055, best_epoch=11
+[9/16] Building 50d windows for A_price_only
+  sequences: train=6876, validation=2772, test=5456
+  Scoring naive_zero / A_price_only / 50d
+  Scoring naive_train_mean / A_price_only / 50d
+  Fitting lasso / A_price_only / 50d
+  Tuning random_forest / A_price_only / 50d
+    selected validation rmse=0.087660
+  Tuning decision_tree / A_price_only / 50d
+    selected validation rmse=0.089500
+  Tuning extra_trees / A_price_only / 50d
+    selected validation rmse=0.086868
+  Tuning gradient_boosting / A_price_only / 50d
+    selected validation rmse=0.090761
+  Tuning hist_gradient_boosting / A_price_only / 50d
+    selected validation rmse=0.094284
+  Training lstm / A_price_only / 50d
+    test rmse=0.061516, directional_accuracy=0.4905, best_epoch=2
+  Training gru / A_price_only / 50d
+    test rmse=0.061424, directional_accuracy=0.4839, best_epoch=2
+  Training transformer / A_price_only / 50d
+    test rmse=0.060643, directional_accuracy=0.5009, best_epoch=11
+[10/16] Building 50d windows for B_price_market
+  sequences: train=6876, validation=2772, test=5456
+  Scoring naive_zero / B_price_market / 50d
+  Scoring naive_train_mean / B_price_market / 50d
+  Fitting lasso / B_price_market / 50d

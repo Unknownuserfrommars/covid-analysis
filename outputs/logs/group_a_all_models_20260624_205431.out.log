@@ -1,0 +1,88 @@
+Using device: cuda
+Feature group: A_price_only (13 features)
+Lookback: 10
+Neural seeds: [42, 43, 44, 45, 46]
+  Scoring naive_zero / A_price_only / 10d
+  Scoring naive_train_mean / A_price_only / 10d
+  Fitting lasso / A_price_only / 10d
+  Tuning random_forest / A_price_only / 10d
+    selected validation rmse=0.088156
+  Tuning decision_tree / A_price_only / 10d
+    selected validation rmse=0.090210
+  Tuning extra_trees / A_price_only / 10d
+    selected validation rmse=0.087093
+  Tuning gradient_boosting / A_price_only / 10d
+    selected validation rmse=0.089653
+  Tuning hist_gradient_boosting / A_price_only / 10d
+    selected validation rmse=0.092919
+[1/25] lstm / seed=42
+    test rmse=0.062170, best_epoch=2, parameters=53569
+[2/25] lstm / seed=43
+    test rmse=0.062105, best_epoch=2, parameters=53569
+[3/25] lstm / seed=44
+    test rmse=0.062422, best_epoch=5, parameters=53569
+[4/25] lstm / seed=45
+    test rmse=0.063343, best_epoch=2, parameters=53569
+[5/25] lstm / seed=46
+    test rmse=0.062558, best_epoch=6, parameters=53569
+[6/25] gru / seed=42
+    test rmse=0.062918, best_epoch=2, parameters=40193
+[7/25] gru / seed=43
+    test rmse=0.062024, best_epoch=4, parameters=40193
+[8/25] gru / seed=44
+    test rmse=0.062475, best_epoch=3, parameters=40193
+[9/25] gru / seed=45
+    test rmse=0.061649, best_epoch=5, parameters=40193
+[10/25] gru / seed=46
+    test rmse=0.062927, best_epoch=1, parameters=40193
+[11/25] transformer / seed=42
+    test rmse=0.061373, best_epoch=14, parameters=101697
+[12/25] transformer / seed=43
+    test rmse=0.061813, best_epoch=6, parameters=101697
+[13/25] transformer / seed=44
+    test rmse=0.061196, best_epoch=11, parameters=101697
+[14/25] transformer / seed=45
+    test rmse=0.061940, best_epoch=8, parameters=101697
+[15/25] transformer / seed=46
+    test rmse=0.061455, best_epoch=9, parameters=101697
+[16/25] lstm_transformer / seed=42
+    test rmse=0.061735, best_epoch=6, parameters=121025
+[17/25] lstm_transformer / seed=43
+    test rmse=0.061256, best_epoch=6, parameters=121025
+[18/25] lstm_transformer / seed=44
+    test rmse=0.061817, best_epoch=10, parameters=121025
+[19/25] lstm_transformer / seed=45
+    test rmse=0.061457, best_epoch=8, parameters=121025
+[20/25] lstm_transformer / seed=46
+    test rmse=0.061103, best_epoch=6, parameters=121025
+[21/25] gru_transformer / seed=42
+    test rmse=0.061384, best_epoch=14, parameters=115969
+[22/25] gru_transformer / seed=43
+    test rmse=0.061337, best_epoch=9, parameters=115969
+[23/25] gru_transformer / seed=44
+    test rmse=0.061439, best_epoch=6, parameters=115969
+[24/25] gru_transformer / seed=45
+    test rmse=0.061372, best_epoch=10, parameters=115969
+[25/25] gru_transformer / seed=46
+    test rmse=0.061350, best_epoch=13, parameters=115969
+Wrote G:\GenAI\outputs\figures\interactive\group_a_all_models_test_rmse.html
+Wrote G:\GenAI\outputs\figures\interactive\group_a_all_models_delta_vs_naive.html
+Wrote G:\GenAI\outputs\figures\interactive\group_a_all_models_neural_seed_distribution.html
+Wrote G:\GenAI\outputs\figures\interactive\group_a_all_models_loss_curves.html
+Wrote G:\GenAI\outputs\figures\group_a_all_models_test_rmse.png
+Wrote G:\GenAI\paper\group_a_all_models_results.md
+Group A all-model comparison complete
+ rank                  model model_family  seed_count  rmse_mean  rmse_std  rmse_delta_vs_naive_zero  seed_win_rate_vs_naive
+    1             naive_zero        naive           1   0.060360  0.000000                  0.000000                     0.0
+    2                  lasso           ml           1   0.061087  0.000000                  0.000727                     0.0
+    3       naive_train_mean        naive           1   0.061087  0.000000                  0.000727                     0.0
+    4        gru_transformer       hybrid           5   0.061376  0.000039                  0.001016                     0.0
+    5       lstm_transformer       hybrid           5   0.061474  0.000305                  0.001113                     0.0
+    6            transformer       neural           5   0.061555  0.000311                  0.001195                     0.0
+    7            extra_trees           ml           1   0.061974  0.000000                  0.001614                     0.0
+    8                    gru       neural           5   0.062399  0.000561                  0.002038                     0.0
+    9                   lstm       neural           5   0.062520  0.000496                  0.002159                     0.0
+   10          random_forest           ml           1   0.062777  0.000000                  0.002417                     0.0
+   11      gradient_boosting           ml           1   0.063532  0.000000                  0.003172                     0.0
+   12 hist_gradient_boosting           ml           1   0.065319  0.000000                  0.004959                     0.0
+   13          decision_tree           ml           1   0.065666  0.000000                  0.005306                     0.0

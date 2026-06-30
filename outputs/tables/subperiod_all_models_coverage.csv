@@ -1,0 +1,12 @@
+task_type,prediction_source,prediction_file,file_exists,note,rows,scored_rows,model_variants,status
+regression,baseline,baseline_predictions.csv,True,Main naive/Lasso/RF baseline predictions.,250288,593120,16,scored
+regression,tree_ensemble,tree_ensemble_predictions.csv,True,"Decision Tree, ExtraTrees, Gradient Boosting, HistGradientBoosting.",250288,593120,16,scored
+regression,lstm,lstm_predictions.csv,True,Base LSTM sequence model predictions.,61296,148280,4,scored
+regression,gru,gru_predictions.csv,True,Base GRU sequence model predictions.,61296,148280,4,scored
+regression,transformer,transformer_predictions.csv,True,Transformer sequence model predictions.,61296,148280,4,scored
+regression,neural_tuning,neural_tuning_predictions.csv,True,Tuned LSTM/GRU sweep predictions.,91724,222288,6,scored
+regression,hybrid_lstm,hybrid_lstm_predictions.csv,True,Hybrid LSTM family predictions.,153240,370700,10,scored
+regression,cross_sectional_ranking_scores,cross_sectional_ranking_predictions.csv,True,Ranking model scores also evaluated as return predictions.,187716,444840,12,scored
+classification,direction_classification,direction_classification_predictions.csv,True,Direction classifiers for target_next_5d_return > 0.,187716,444840,12,scored
+ranking,cross_sectional_ranking,cross_sectional_ranking_predictions.csv,True,Cross-sectional ranking scores.,187716,444840,12,scored
+event_window_regression,event_window_prediction,event_window_prediction_predictions.csv,True,Event-window CAR prediction models.,270,1080,3,scored

@@ -1,0 +1,36 @@
+Using device: cuda
+Lookbacks: [20, 40]
+Models: ['decision_tree', 'extra_trees', 'gradient_boosting', 'gru', 'hist_gradient_boosting', 'lasso', 'lstm', 'naive_train_mean', 'naive_zero', 'random_forest', 'transformer']
+[1/8] Building 20d windows for A_price_only
+  sequences: train=7206, validation=2772, test=5456
+  Scoring naive_zero / A_price_only / 20d
+  Scoring naive_train_mean / A_price_only / 20d
+  Fitting lasso / A_price_only / 20d
+  Tuning random_forest / A_price_only / 20d
+    selected validation rmse=0.088550
+  Tuning decision_tree / A_price_only / 20d
+    selected validation rmse=0.090424
+  Tuning extra_trees / A_price_only / 20d
+    selected validation rmse=0.087211
+  Tuning gradient_boosting / A_price_only / 20d
+    selected validation rmse=0.089906
+  Tuning hist_gradient_boosting / A_price_only / 20d
+    selected validation rmse=0.092929
+  Training lstm / A_price_only / 20d
+    test rmse=0.064011, directional_accuracy=0.4973, best_epoch=5
+  Training gru / A_price_only / 20d
+    test rmse=0.062171, directional_accuracy=0.4938, best_epoch=5
+  Training transformer / A_price_only / 20d
+    test rmse=0.061504, directional_accuracy=0.4943, best_epoch=17
+[2/8] Building 20d windows for B_price_market
+  sequences: train=7206, validation=2772, test=5456
+  Scoring naive_zero / B_price_market / 20d
+  Scoring naive_train_mean / B_price_market / 20d
+  Fitting lasso / B_price_market / 20d
+  Tuning random_forest / B_price_market / 20d
+    selected validation rmse=0.087829
+  Tuning decision_tree / B_price_market / 20d
+    selected validation rmse=0.090424
+  Tuning extra_trees / B_price_market / 20d
+    selected validation rmse=0.087101
+  Tuning gradient_boosting / B_price_market / 20d
