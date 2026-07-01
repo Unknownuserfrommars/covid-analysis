@@ -219,6 +219,48 @@ def evaluate_volatility_leg(exposure: pd.DataFrame, scheme_suffix: str) -> pd.Da
     return result
 
 
+def evaluate_neural_volatility_leg(exposure: pd.DataFrame, scheme_suffix: str) -> pd.DataFrame:
+    """Same nested H2 evaluation for the neural robustness leg. Predictions are
+    seed-averaged (per Date/Ticker/model/group) before evaluation."""
+    path = config.PROCESSED_DIR / f"volatility_neural_predictions{scheme_suffix}.csv"
+    if not path.exists():
+        return pd.DataFrame()
+    raw = pd.read_csv(path, parse_dates=["Date"])
+    raw = raw[raw["split"].eq("test")].copy()
+    avg = (
+        raw.groupby(["Date", "Ticker", "model", "feature_group"], as_index=False)
+        .agg(actual=("actual", "first"), prediction=("prediction", "mean"),
+             pred_vol=("pred_vol", "mean"), actual_vol=("actual_vol", "first"),
+             actual_var=("actual_var", "first"))
+    )
+    avg["pred_var"] = avg["pred_vol"] ** 2
+    avg = _tag(avg, exposure)
+    cols = ["Date", "Ticker", "subperiod", "exposure_group", "actual_vol", "pred_vol", "actual_var", "pred_var"]
+
+    def frame_for(model, group):
+        sub = avg[avg["model"].eq(model) & avg["feature_group"].eq(group)][cols].copy()
+        return sub.rename(columns={"actual_vol": "actual", "pred_vol": "prediction"})
+
+    out = []
+    for model in sorted(avg["model"].unique()):
+        base = frame_for(model, "A_price_only")
+        for group in ["C_price_market_covid", "D_all_features"]:
+            aug = frame_for(model, group)
+            if base.empty or aug.empty:
+                continue
+            out.append(
+                evaluate_nested(
+                    base, aug, leg="volatility", label=f"neural_{model}:{group}_vs_A",
+                    actual_col="actual", pred_col="prediction",
+                    var_actual_col="actual_var", var_pred_col="pred_var",
+                )
+            )
+    result = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+    if not result.empty:
+        result.insert(0, "split_scheme", "default" if scheme_suffix == "" else scheme_suffix.lstrip("_"))
+    return result
+
+
 def main() -> None:
     config.ensure_directories()
     exposure = _exposure_map()
@@ -230,6 +272,9 @@ def main() -> None:
     vol_frames = []
     for suffix in ["", "_in_shock"]:
         vol_frames.append(evaluate_volatility_leg(exposure, suffix))
+        # Neural robustness leg: same nested H2 evaluation, concatenated in so it
+        # shares the volatility output table and downstream reporting.
+        vol_frames.append(evaluate_neural_volatility_leg(exposure, suffix))
     vol = pd.concat([f for f in vol_frames if not f.empty], ignore_index=True)
     vol_path = config.TABLES_DIR / "forecast_eval_volatility.csv"
     vol.to_csv(vol_path, index=False)
@@ -246,6 +291,12 @@ def main() -> None:
     print("\n=== VOLATILITY LEG: ML(D) vs HAR benchmark, in-shock by year ===")
     vh = vol[(vol["split_scheme"].eq("in_shock")) & (vol["comparison"].str.contains("D_all_features_vs_HAR")) & (vol["exposure_group"].eq("all"))]
     print(vh[["comparison", "subperiod", "n", "oos_r2_aug_vs_restricted", "cw_tstat", "cw_pvalue_one_sided", "qlike_aug", "qlike_restricted"]].round(4).to_string(index=False))
+
+    neural = vol[vol["comparison"].str.startswith("neural_")]
+    if not neural.empty:
+        print("\n=== NEURAL ROBUSTNESS LEG (H2): COVID(C/D) vs price-only(A), pooled test ===")
+        nv = neural[(neural["subperiod"].eq("all")) & (neural["exposure_group"].eq("all"))]
+        print(nv[["split_scheme", "comparison", "n", "oos_r2_aug_vs_restricted", "cw_tstat", "cw_pvalue_one_sided"]].round(4).to_string(index=False))
 
     print(f"\nReturn-leg eval: {ret_path}")
     print(f"Volatility-leg eval: {vol_path}")
