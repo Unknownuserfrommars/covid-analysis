@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 from . import config
@@ -40,6 +41,91 @@ EVENT_FEATURES = [
     "negative_or_uncertain_event_window",
 ]
 
+# --- Volatility leg (design v2) ---------------------------------------------
+# Range-based realized-volatility target and predictors derived from the daily
+# OHLCV already stored. All names below are strictly forward-looking targets or
+# strictly backward-looking (info available at date t) predictors. See
+# paper/design_v2_volatility_and_evaluation.md sections 2-3.
+
+VOL_HORIZON = 5  # forward realized-vol horizon (matches target_next_5d_return)
+
+# HAR-RV predictors (Corsi 2009): realized vol at daily / weekly / monthly scale.
+# These are the price/return-history-only "Group A" baseline for the vol leg.
+VOL_HAR_FEATURES = ["har_rv_1d", "har_rv_5d", "har_rv_22d"]
+
+# Existing rolling return-volatility features double as extra price-only vol
+# predictors, so Group A for the vol leg = HAR terms + these.
+VOL_PRICE_FEATURES = VOL_HAR_FEATURES + [
+    "volatility_5d",
+    "volatility_10d",
+    "volatility_20d",
+]
+
+# Realized volatility of the market/sector ETFs (Group B add-on for vol leg).
+VOL_MARKET_FEATURES = ["SPY_rv_5d", "QQQ_rv_5d", "XLV_rv_5d"]
+
+# Forward realized-volatility target and its log transform (modeled in log
+# space because realized vol is right-skewed / approximately lognormal).
+VOL_VAR_TARGET = "target_fwd_var_5d"
+VOL_TARGET = "target_fwd_vol_5d"
+LOG_VOL_TARGET = "log_target_fwd_vol_5d"
+
+# Daily realized-variance proxies (per-row) used to build the target + HAR terms.
+REALIZED_VOL_COLUMNS = ["rv_gk", "rv_park", "rv_daily"]
+
+
+def _parkinson_variance(high: pd.Series, low: pd.Series) -> pd.Series:
+    """Parkinson (1980) daily variance proxy from the High/Low range."""
+    log_hl = np.log(high / low)
+    return (1.0 / (4.0 * np.log(2.0))) * log_hl.pow(2)
+
+
+def _garman_klass_variance(
+    open_: pd.Series, high: pd.Series, low: pd.Series, close: pd.Series
+) -> pd.Series:
+    """Garman-Klass (1980) daily variance proxy from OHLC (more efficient)."""
+    log_hl = np.log(high / low)
+    log_co = np.log(close / open_)
+    return 0.5 * log_hl.pow(2) - (2.0 * np.log(2.0) - 1.0) * log_co.pow(2)
+
+
+def add_realized_volatility_features(companies: pd.DataFrame) -> pd.DataFrame:
+    """Add per-ticker realized-volatility proxies, HAR predictors, and the
+    forward realized-volatility target to a per-company price panel.
+
+    Assumes `companies` is already sorted by (Ticker, Date) and holds raw OHLC.
+    All operations are grouped by Ticker so nothing leaks across tickers.
+    """
+    out = companies.copy()
+    group = out.groupby("Ticker", group_keys=False)
+
+    # Daily variance proxies. Garman-Klass can go slightly negative on tiny
+    # ranges; fall back to Parkinson (always >= 0) in that case, then floor.
+    gk = _garman_klass_variance(out["Open"], out["High"], out["Low"], out["Close"])
+    park = _parkinson_variance(out["High"], out["Low"])
+    gk = gk.where(gk > 0, park)
+    floor = 1e-10
+    out["rv_gk"] = gk.clip(lower=floor)
+    out["rv_park"] = park.clip(lower=floor)
+    out["rv_daily"] = np.sqrt(out["rv_gk"])  # daily realized volatility (level)
+
+    rv_daily = out.groupby("Ticker")["rv_daily"]
+    # HAR predictors: info available at date t (current day + trailing means).
+    out["har_rv_1d"] = out["rv_daily"]
+    out["har_rv_5d"] = rv_daily.transform(lambda s: s.rolling(5).mean())
+    out["har_rv_22d"] = rv_daily.transform(lambda s: s.rolling(22).mean())
+
+    # Forward realized variance over the next VOL_HORIZON trading days:
+    # sum of rv_{t+1} .. rv_{t+H}. Strictly forward-looking (no rv_t).
+    rv_gk = out.groupby("Ticker")["rv_gk"]
+    fwd_var = rv_gk.transform(
+        lambda s: s.shift(-1).rolling(VOL_HORIZON).sum().shift(-(VOL_HORIZON - 1))
+    )
+    out[VOL_VAR_TARGET] = fwd_var
+    out[VOL_TARGET] = np.sqrt(fwd_var)
+    out[LOG_VOL_TARGET] = np.log(out[VOL_TARGET])
+    return out
+
 
 def _normalize_price_columns(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
@@ -78,6 +164,10 @@ def build_price_features(raw_prices: pd.DataFrame) -> tuple[pd.DataFrame, pd.Dat
     )
     companies["target_next_5d_return"] = group["Adjusted Close"].shift(-5) / companies["Adjusted Close"] - 1
 
+    # Volatility leg: range-based realized-vol proxies, HAR predictors, and the
+    # forward realized-vol target (all grouped by Ticker; see design v2).
+    companies = add_realized_volatility_features(companies)
+
     companies = companies.merge(market, on="Date", how="left")
     return companies, market
 
@@ -90,7 +180,16 @@ def _build_market_features(prices: pd.DataFrame) -> pd.DataFrame:
             continue
         one[f"{ticker}_return_1d"] = one["Adjusted Close"].pct_change(1)
         one[f"{ticker}_return_5d"] = one["Adjusted Close"].pct_change(5)
-        frames.append(one[["Date", f"{ticker}_return_1d", f"{ticker}_return_5d"]])
+        # Realized volatility of the ETF (Garman-Klass daily proxy, 5-day mean),
+        # the market-level analogue of the pharma HAR terms. Info available at t.
+        gk = _garman_klass_variance(one["Open"], one["High"], one["Low"], one["Close"])
+        park = _parkinson_variance(one["High"], one["Low"])
+        gk = gk.where(gk > 0, park).clip(lower=1e-10)
+        one[f"{ticker}_rv_daily"] = np.sqrt(gk)
+        one[f"{ticker}_rv_5d"] = one[f"{ticker}_rv_daily"].rolling(5).mean()
+        frames.append(
+            one[["Date", f"{ticker}_return_1d", f"{ticker}_return_5d", f"{ticker}_rv_5d"]]
+        )
 
     if not frames:
         raise ValueError("No market ticker data found.")
