@@ -115,6 +115,19 @@ rather than noise.
 **Shock variables improve the volatility forecast, and the improvement is largest
 exactly when the shock is out-of-sample.**
 
+**Attribution caveat (in-shock scheme).** In the `in_shock` scheme the training
+window (2018 to 2019H1) predates COVID, so every COVID-severity and event-window
+feature is constant zero in training and receives an exactly-zero coefficient
+(verified in `volatility_linear_coefficients_in_shock*.csv`; trees likewise cannot
+split on a constant). The in-shock C-vs-A gain is therefore carried by the market
+realized-vol features, and the in-shock D-vs-A gain by market vol plus the static
+company-exposure labels — i.e. by *cross-sectional* COVID information (which firms
+the shock hits), not by the severity time series. The severity series only
+contribute in the `default` scheme, whose 2018-2020 training window contains
+COVID variation (nonzero lasso weights on `case_growth_7d`, `log_new_cases`,
+`pandemic_event_window`). The paper should attribute the two schemes' gains
+accordingly. See the reporting-lag section below, which surfaced this.
+
 ## H3 (specificity): the gain concentrates in vaccine-exposed names
 
 Splitting the nested D-vs-A comparison by exposure group:
@@ -188,6 +201,97 @@ but fragile to model class: it survives convex, regularized estimators and is
 destabilized by unbounded sequence models on the same non-stationary inputs. The
 paper reports the linear/tree result as the H2 headline and the neural result as a
 model-class-sensitivity caveat, exactly as the design intends.
+## COVID Reporting-Lag Sensitivity (design v2, 5.6)
+
+WHO/OWID counts are published with delay and revised afterward, so same-day COVID
+features may overstate what was knowable at the close. `--covid-lag N` re-runs the
+volatility ladder with all COVID features shifted back by 1 or 2 trading days
+within each ticker:
+
+```powershell
+python -m src.models_volatility --split-scheme in_shock --covid-lag 1   # and 2
+python -m src.models_volatility --covid-lag 1                           # and 2
+python -m src.run_forecast_eval
+```
+
+Two findings:
+
+1. **The in-shock results are immune by construction.** Lag-1 predictions are
+   bit-identical to the unlagged run because the severity/event features are
+   inert there (see the attribution caveat under H2); the tiny lag-2 movement
+   comes from sample-composition changes, not information timing. Reporting lag
+   is not a threat to the in-shock headline — but only because that headline is
+   exposure-and-market-vol driven.
+2. **In the default scheme, where severity features are live, the robust cell
+   survives lagging.** Pooled test D-vs-A:
+
+   | model | unlagged | t-1 | t-2 |
+   |-------|----------|-----|-----|
+   | lasso | +0.284 (CW p<1e-4) | +0.279 (<1e-4) | +0.271 (<1e-4) |
+   | gbm   | +0.008 (<1e-4)     | -0.027 (<1e-4) | -0.088 (0.0006) |
+   | ridge | -0.026 (<1e-4)     | +0.185 (<1e-4) | -0.467 (<1e-4) |
+
+   The lasso D-group gain decays only slightly (0.284 to 0.271) under a 2-day
+   reporting lag and stays Clark-West significant. The gbm/ridge cells flip sign
+   across lags — the same model-class fragility already documented in the neural
+   section, now visible under input-timing perturbation. The paper should cite
+   the lasso row as the reporting-lag-robust result and disclose the rest.
+
+## Forecast Rationality (Mincer-Zarnowitz)
+
+`python -m src.plot_volatility_leg` writes
+`outputs/tables/forecast_eval_mz_summary.csv` (pooled MZ slope, R^2, and
+unbiasedness p-value for every comparison) plus the paper figures listed below.
+Key in-shock numbers (D-group forecasts, realized vol on forecast vol):
+
+| model | MZ slope b | MZ R^2 |
+|-------|-----------|--------|
+| lasso | 0.88 | 0.67 |
+| ridge | 0.85 | 0.68 |
+| gbm   | 1.36 | 0.69 |
+| random forest | 1.43 | 0.70 |
+
+MZ R^2 of ~0.7 is the honest "explained variance of realized volatility" number —
+substantially positive, unlike anything on the return leg. The joint a=0, b=1
+rationality hypothesis is rejected in all cells (with n ~ 5.5k almost any bias
+rejects): linear models have slopes slightly below one (mildly over-dispersed
+forecasts), trees slightly above one (under-dispersed). Forecasts are informative
+but not fully efficient, which the paper should state plainly.
+
+Figures (written to `outputs/figures/interactive/`):
+
+- `vol_forecast_vs_realized.html` — cross-sectional mean realized vol vs GBM(D)
+  and HAR forecasts through the 2020-2021 shock window.
+- `vol_mz_scatter.html` — realized vs forecast vol with the 45-degree line and
+  fitted MZ regression.
+- `vol_oos_r2_by_subperiod.html` — OOS-R^2 of C/D vs A by subperiod and exposure
+  group (the H2/H3 headline figure).
+
+## Multiple-Testing Considerations
+
+The return-leg null (H1) is immune to selection concerns: running many model x
+feature-group x lookback x seed combinations and finding nothing inflates no
+false positive. H2/H3, however, are *positive* claims evaluated across many
+cells (model family x feature group x split scheme x subperiod x exposure
+group), so selective reporting could manufacture significance. Three defenses:
+
+1. **Pre-specification.** H1-H3 and their exact tests (Clark-West vs HAR/EWMA,
+   group-stratified OOS-R^2) were written down in
+   `design_v2_volatility_and_evaluation.md` *before* the volatility leg was
+   implemented; the headline cells were not chosen after seeing results.
+2. **Cross-family consistency.** The D-vs-A and D-vs-HAR improvements hold for
+   every convex/tree model family tested (Lasso, Ridge, GBM; Random Forest
+   saturates on price history and is reported as the exception) in the in-shock
+   window, rather than in one cherry-picked estimator; a single-cell fluke does
+   not replicate across estimation strategies with different inductive biases.
+3. **A built-in placebo.** H3 requires the effect to appear in vaccine-exposed
+   names and *not* in the comparison group. A data-mined artifact has no reason
+   to respect that split; the observed pattern does.
+
+The paper should still avoid reporting any single "best cell" in isolation and
+present the full comparison tables (`forecast_eval_volatility.csv`), letting the
+consistent sign/significance pattern carry the claim.
+
 ## Paper Interpretation
 
 The two legs together sharpen, rather than weaken, the thesis:
@@ -213,3 +317,7 @@ The two legs together sharpen, rather than weaken, the thesis:
 - `outputs/tables/volatility_neural_results_agg{,_in_shock}.csv`
 - `outputs/tables/forecast_eval_return.csv`
 - `outputs/tables/forecast_eval_volatility.csv`
+- `data/processed/volatility_predictions{,_in_shock}_covidlag{1,2}.csv`
+- `outputs/tables/volatility_model_results{,_in_shock}_covidlag{1,2}.csv`
+- `outputs/tables/forecast_eval_mz_summary.csv`
+- `outputs/figures/interactive/vol_{forecast_vs_realized,mz_scatter,oos_r2_by_subperiod}.html`

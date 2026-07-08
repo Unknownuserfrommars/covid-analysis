@@ -52,6 +52,15 @@ def _tag(df: pd.DataFrame, exposure: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def _scheme_label(preds: pd.DataFrame, scheme_suffix: str) -> str:
+    """Scheme label for the eval table: prefer the split_scheme column written
+    by the model script (e.g. "default_covidlag1"), fall back to the filename
+    suffix for older prediction files that lack the column."""
+    if "split_scheme" in preds.columns and preds["split_scheme"].notna().any():
+        return str(preds["split_scheme"].dropna().iloc[0])
+    return "default" if scheme_suffix == "" else scheme_suffix.lstrip("_")
+
+
 # ---------------------------------------------------------------------------
 # Core: evaluate one nested comparison over subperiod x exposure cells
 # ---------------------------------------------------------------------------
@@ -170,6 +179,7 @@ def evaluate_volatility_leg(exposure: pd.DataFrame, scheme_suffix: str) -> pd.Da
     if not path.exists():
         return pd.DataFrame()
     preds = pd.read_csv(path, parse_dates=["Date"])
+    scheme_label = _scheme_label(preds, scheme_suffix)
     preds = _tag(preds, exposure)
     test = preds[preds["split"].eq("test")].copy()
 
@@ -215,7 +225,7 @@ def evaluate_volatility_leg(exposure: pd.DataFrame, scheme_suffix: str) -> pd.Da
 
     result = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
     if not result.empty:
-        result.insert(0, "split_scheme", "default" if scheme_suffix == "" else scheme_suffix.lstrip("_"))
+        result.insert(0, "split_scheme", scheme_label)
     return result
 
 
@@ -226,6 +236,7 @@ def evaluate_neural_volatility_leg(exposure: pd.DataFrame, scheme_suffix: str) -
     if not path.exists():
         return pd.DataFrame()
     raw = pd.read_csv(path, parse_dates=["Date"])
+    scheme_label = _scheme_label(raw, scheme_suffix)
     raw = raw[raw["split"].eq("test")].copy()
     avg = (
         raw.groupby(["Date", "Ticker", "model", "feature_group"], as_index=False)
@@ -257,7 +268,7 @@ def evaluate_neural_volatility_leg(exposure: pd.DataFrame, scheme_suffix: str) -
             )
     result = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
     if not result.empty:
-        result.insert(0, "split_scheme", "default" if scheme_suffix == "" else scheme_suffix.lstrip("_"))
+        result.insert(0, "split_scheme", scheme_label)
     return result
 
 
@@ -269,8 +280,14 @@ def main() -> None:
     ret_path = config.TABLES_DIR / "forecast_eval_return.csv"
     ret.to_csv(ret_path, index=False)
 
+    # Discover every saved prediction variant (default, in_shock, covid-lag
+    # sensitivity runs, ...) rather than hardcoding scheme suffixes.
+    suffixes = sorted(
+        p.stem.removeprefix("volatility_predictions")
+        for p in config.PROCESSED_DIR.glob("volatility_predictions*.csv")
+    )
     vol_frames = []
-    for suffix in ["", "_in_shock"]:
+    for suffix in suffixes:
         vol_frames.append(evaluate_volatility_leg(exposure, suffix))
         # Neural robustness leg: same nested H2 evaluation, concatenated in so it
         # shares the volatility output table and downstream reporting.
