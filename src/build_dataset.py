@@ -4,7 +4,12 @@ import pandas as pd
 
 from . import config
 from .covid_data import build_covid_features
-from .feature_engineering import add_event_features, build_price_features
+from .feature_engineering import (
+    VOL_HORIZON,
+    VOL_TARGET,
+    add_event_features,
+    build_price_features,
+)
 from .metadata import company_exposure_table, event_table
 
 
@@ -25,6 +30,30 @@ def assign_split(date_series: pd.Series) -> pd.Series:
         ),
         index=date_series.index,
     )
+
+
+def flag_embargo(panel: pd.DataFrame, horizon: int = VOL_HORIZON) -> pd.Series:
+    """Purge/embargo flag for overlapping forward targets.
+
+    A row at date t carries an overlapping h-day forward label (t+1..t+h). If any
+    of those days fall in a *different* split than row t, the label window bleeds
+    across the boundary and the row must be dropped from nested evaluation. This
+    returns a boolean Series (True = drop) aligned to `panel.index`, computed per
+    ticker on date order, so it removes the last ~h rows of each split segment.
+    See design v2 section 5.2.
+    """
+    flags = pd.Series(False, index=panel.index)
+    ordered = panel.sort_values(["Ticker", "Date"])
+    for _, group_idx in ordered.groupby("Ticker", sort=False).groups.items():
+        idx = list(group_idx)
+        splits = panel.loc[idx, "split"].astype("object").to_numpy()
+        for i in range(len(idx)):
+            for k in range(1, horizon + 1):
+                j = i + k
+                if j < len(idx) and splits[j] != splits[i]:
+                    flags.at[idx[i]] = True
+                    break
+    return flags
 
 
 def main() -> None:
@@ -50,6 +79,7 @@ def main() -> None:
     panel = panel.merge(covid, left_on="Date", right_on="date", how="left").drop(columns=["date"])
     panel = panel.merge(exposure, on="Ticker", how="left")
     panel["split"] = assign_split(panel["Date"])
+    panel["embargo_drop"] = flag_embargo(panel, horizon=VOL_HORIZON)
 
     rename = {
         "Vaccine_Exposure": "vaccine_exposure",
@@ -104,6 +134,9 @@ def main() -> None:
             ("test_rows", int((modeling["split"] == "test").sum())),
             ("missing_covid_rows", int(modeling["new_cases_smoothed"].isna().sum())),
             ("missing_market_rows", int(modeling[["SPY_return_1d", "QQQ_return_1d", "XLV_return_1d"]].isna().any(axis=1).sum())),
+            ("vol_target_rows", int(modeling[VOL_TARGET].notna().sum())),
+            ("vol_rows_after_embargo", int((modeling[VOL_TARGET].notna() & ~modeling["embargo_drop"]).sum())),
+            ("embargo_dropped_rows", int(modeling["embargo_drop"].sum())),
         ],
         columns=["metric", "value"],
     )
