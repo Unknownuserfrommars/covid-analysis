@@ -144,6 +144,31 @@ python -m src.subperiod_all_models
 
 These check whether event-study results are stable across market benchmarks/estimation windows, whether predictive results change for 1/5/10/20-day return horizons, whether selected models differ across COVID market regimes, and whether every saved model prediction file changes by 2020-2023 subperiod.
 
+Run the volatility-forecasting leg and nested forecast evaluation:
+
+```powershell
+python -m src.models_volatility --split-scheme default
+python -m src.models_volatility --split-scheme in_shock
+python -m src.models_volatility_neural --device cuda --split-scheme default
+python -m src.models_volatility_neural --device cuda --split-scheme in_shock
+python -m src.run_forecast_eval
+```
+
+The volatility leg predicts log forward 5-trading-day realized volatility built from Garman-Klass/Parkinson range proxies. `src.models_volatility` runs EWMA, GARCH(1,1), and HAR benchmarks plus Lasso/Ridge/Random Forest/GBM across feature groups A-D; the `in_shock` scheme tests on the 2020-2021 acute COVID window. `src.models_volatility_neural` adds LSTM/GRU/Transformer robustness runs across seeds 42-46. `src.run_forecast_eval` is a bolt-on over saved prediction files: it computes Campbell-Thompson out-of-sample R2 and Clark-West nested tests (Newey-West HAC, clustered by date) for both the return and volatility legs, broken out by subperiod and exposure group, and writes `outputs/tables/forecast_eval_return.csv` and `outputs/tables/forecast_eval_volatility.csv`. Findings are summarized in `paper/volatility_leg_results.md`.
+
+Run the COVID reporting-lag sensitivity check and volatility-leg figures:
+
+```powershell
+python -m src.models_volatility --split-scheme in_shock --covid-lag 1
+python -m src.models_volatility --split-scheme in_shock --covid-lag 2
+python -m src.models_volatility --covid-lag 1
+python -m src.models_volatility --covid-lag 2
+python -m src.run_forecast_eval
+python -m src.plot_volatility_leg
+```
+
+`--covid-lag N` shifts all COVID features back by N trading days within each ticker, testing whether the Group C/D volatility gains survive WHO/OWID reporting delays and revisions. `src.run_forecast_eval` automatically discovers and evaluates every saved prediction variant. `src.plot_volatility_leg` writes the Mincer-Zarnowitz summary table to `outputs/tables/forecast_eval_mz_summary.csv` and paper figures (forecast vs realized volatility, MZ scatter, OOS-R2 by subperiod and exposure) under `outputs/figures/interactive/`.
+
 Build the DOCX paper draft:
 
 ```powershell

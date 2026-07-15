@@ -78,6 +78,7 @@ Build in this order:
 
 - Keep the local repository clean at the end of each session whenever possible.
 - Use small commits with clear messages.
+- **Always land changes via a pull request — never push directly to `master`.** Work on a topic branch (e.g. `docs/...`, `feature/...`), push the branch, and open a PR for the repo owner to review and merge. This holds for external collaborators working through deploy keys as well.
 - Do not commit large raw data, downloaded datasets, papers, model files, cache folders, or `THEPROJECT.txt`.
 - Do not rewrite history or remove user work unless explicitly instructed.
 - If work remains unfinished, write it as open tickets before committing.
