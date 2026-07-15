@@ -1,0 +1,102 @@
+Using device: cuda
+Scenarios: ['lstm_10d_C', 'gru_10d_A', 'gru_50d_D']
+Run pairs: [('gru_10d_A', '64'), ('gru_10d_A', '128'), ('gru_50d_D', '64'), ('gru_50d_D', '128'), ('lstm_10d_C', '64'), ('lstm_10d_C', '128_64')]
+Seeds: [42, 43, 44, 45, 46]
+[1/30] gru_10d_A / 64+64 / seed=42
+    test rmse=0.062918, best_epoch=2, parameters=40193
+[2/30] gru_10d_A / 64+64 / seed=43
+    test rmse=0.062024, best_epoch=4, parameters=40193
+[3/30] gru_10d_A / 64+64 / seed=44
+    test rmse=0.062475, best_epoch=3, parameters=40193
+[4/30] gru_10d_A / 64+64 / seed=45
+    test rmse=0.061649, best_epoch=5, parameters=40193
+[5/30] gru_10d_A / 64+64 / seed=46
+    test rmse=0.062927, best_epoch=1, parameters=40193
+[6/30] gru_10d_A / 128+128 / seed=42
+    test rmse=0.061377, best_epoch=1, parameters=154113
+[7/30] gru_10d_A / 128+128 / seed=43
+    test rmse=0.062114, best_epoch=4, parameters=154113
+[8/30] gru_10d_A / 128+128 / seed=44
+    test rmse=0.061435, best_epoch=8, parameters=154113
+[9/30] gru_10d_A / 128+128 / seed=45
+    test rmse=0.061484, best_epoch=5, parameters=154113
+[10/30] gru_10d_A / 128+128 / seed=46
+    test rmse=0.062622, best_epoch=3, parameters=154113
+[11/30] gru_50d_D / 64+64 / seed=42
+    test rmse=0.061665, best_epoch=1, parameters=45569
+[12/30] gru_50d_D / 64+64 / seed=43
+    test rmse=0.131436, best_epoch=7, parameters=45569
+[13/30] gru_50d_D / 64+64 / seed=44
+    test rmse=0.061096, best_epoch=14, parameters=45569
+[14/30] gru_50d_D / 64+64 / seed=45
+    test rmse=0.063424, best_epoch=1, parameters=45569
+[15/30] gru_50d_D / 64+64 / seed=46
+    test rmse=0.061664, best_epoch=9, parameters=45569
+[16/30] gru_50d_D / 128+128 / seed=42
+    test rmse=0.060766, best_epoch=4, parameters=164865
+[17/30] gru_50d_D / 128+128 / seed=43
+    test rmse=0.061749, best_epoch=9, parameters=164865
+[18/30] gru_50d_D / 128+128 / seed=44
+    test rmse=0.060541, best_epoch=3, parameters=164865
+[19/30] gru_50d_D / 128+128 / seed=45
+    test rmse=0.060472, best_epoch=2, parameters=164865
+[20/30] gru_50d_D / 128+128 / seed=46
+    test rmse=0.075900, best_epoch=2, parameters=164865
+[21/30] lstm_10d_C / 64+64 / seed=42
+    test rmse=0.060796, best_epoch=1, parameters=57921
+[22/30] lstm_10d_C / 64+64 / seed=43
+    test rmse=0.061541, best_epoch=4, parameters=57921
+[23/30] lstm_10d_C / 64+64 / seed=44
+    test rmse=0.068269, best_epoch=2, parameters=57921
+[24/30] lstm_10d_C / 64+64 / seed=45
+    test rmse=0.061990, best_epoch=4, parameters=57921
+[25/30] lstm_10d_C / 64+64 / seed=46
+    test rmse=0.060405, best_epoch=1, parameters=57921
+[26/30] lstm_10d_C / 128+64 / seed=42
+    test rmse=0.060694, best_epoch=1, parameters=131649
+[27/30] lstm_10d_C / 128+64 / seed=43
+    test rmse=0.060609, best_epoch=9, parameters=131649
+[28/30] lstm_10d_C / 128+64 / seed=44
+    test rmse=0.071426, best_epoch=1, parameters=131649
+[29/30] lstm_10d_C / 128+64 / seed=45
+    test rmse=0.071175, best_epoch=10, parameters=131649
+[30/30] lstm_10d_C / 128+64 / seed=46
+    test rmse=0.060386, best_epoch=12, parameters=131649
+Wrote G:\GenAI\outputs\figures\interactive\neural_hidden_size_multiseed_test_rmse.html
+Wrote G:\GenAI\outputs\figures\interactive\neural_hidden_size_multiseed_delta_vs_naive.html
+Wrote G:\GenAI\outputs\figures\interactive\neural_hidden_size_multiseed_parameters_vs_rmse.html
+Wrote G:\GenAI\outputs\figures\interactive\neural_hidden_size_multiseed_loss_curves.html
+Wrote G:\GenAI\outputs\figures\neural_hidden_size_multiseed_test_rmse.png
+Wrote G:\GenAI\paper\neural_hidden_size_multiseed_results.md
+Targeted hidden-size experiment complete
+scenario_id hidden_layout     rmse  naive_zero_rmse  rmse_delta_vs_naive_zero  rmse_delta_vs_64  parameter_count  best_epoch
+  gru_10d_A       128+128 0.061377          0.06036                  0.001017         -0.001541           154113           1
+  gru_10d_A       128+128 0.061435          0.06036                  0.001075         -0.001040           154113           8
+  gru_10d_A       128+128 0.061484          0.06036                  0.001124         -0.000165           154113           5
+  gru_10d_A         64+64 0.061649          0.06036                  0.001289          0.000000            40193           5
+  gru_10d_A         64+64 0.062024          0.06036                  0.001664          0.000000            40193           4
+  gru_10d_A       128+128 0.062114          0.06036                  0.001754          0.000090           154113           4
+  gru_10d_A         64+64 0.062475          0.06036                  0.002115          0.000000            40193           3
+  gru_10d_A       128+128 0.062622          0.06036                  0.002261         -0.000306           154113           3
+  gru_10d_A         64+64 0.062918          0.06036                  0.002558          0.000000            40193           2
+  gru_10d_A         64+64 0.062927          0.06036                  0.002567          0.000000            40193           1
+  gru_50d_D       128+128 0.060472          0.06036                  0.000112         -0.002952           164865           2
+  gru_50d_D       128+128 0.060541          0.06036                  0.000181         -0.000555           164865           3
+  gru_50d_D       128+128 0.060766          0.06036                  0.000406         -0.000899           164865           4
+  gru_50d_D         64+64 0.061096          0.06036                  0.000735          0.000000            45569          14
+  gru_50d_D         64+64 0.061664          0.06036                  0.001304          0.000000            45569           9
+  gru_50d_D         64+64 0.061665          0.06036                  0.001305          0.000000            45569           1
+  gru_50d_D       128+128 0.061749          0.06036                  0.001389         -0.069687           164865           9
+  gru_50d_D         64+64 0.063424          0.06036                  0.003064          0.000000            45569           1
+  gru_50d_D       128+128 0.075900          0.06036                  0.015540          0.014236           164865           2
+  gru_50d_D         64+64 0.131436          0.06036                  0.071076          0.000000            45569           7
+ lstm_10d_C        128+64 0.060386          0.06036                  0.000025         -0.000019           131649          12
+ lstm_10d_C         64+64 0.060405          0.06036                  0.000045          0.000000            57921           1
+ lstm_10d_C        128+64 0.060609          0.06036                  0.000248         -0.000932           131649           9
+ lstm_10d_C        128+64 0.060694          0.06036                  0.000334         -0.000102           131649           1
+ lstm_10d_C         64+64 0.060796          0.06036                  0.000435          0.000000            57921           1
+ lstm_10d_C         64+64 0.061541          0.06036                  0.001180          0.000000            57921           4
+ lstm_10d_C         64+64 0.061990          0.06036                  0.001629          0.000000            57921           4
+ lstm_10d_C         64+64 0.068269          0.06036                  0.007909          0.000000            57921           2
+ lstm_10d_C        128+64 0.071175          0.06036                  0.010814          0.009185           131649          10
+ lstm_10d_C        128+64 0.071426          0.06036                  0.011066          0.003157           131649           1

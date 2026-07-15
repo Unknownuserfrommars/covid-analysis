@@ -117,24 +117,6 @@ def apply_split_scheme(data: pd.DataFrame, scheme: str) -> pd.DataFrame:
     return out.reset_index(drop=True)
 
 
-def apply_covid_lag(data: pd.DataFrame, lag: int) -> pd.DataFrame:
-    """Shift COVID features back by `lag` trading days within each ticker.
-
-    WHO/OWID counts are reported with delay and revised after the fact, so the
-    as-of-date values the models see may be optimistic about what was actually
-    knowable. Re-running with t-1/t-2 COVID features checks that the C/D-group
-    volatility gains do not depend on same-day COVID information (design v2,
-    5.6). Rows whose lagged features are undefined become NaN and are dropped
-    by `prepare_vol_frame`, keeping the check leakage-safe.
-    """
-    if lag <= 0:
-        return data
-    out = data.copy()
-    cols = [c for c in COVID_FEATURES if c in out.columns]
-    out[cols] = out.groupby("Ticker", sort=False)[cols].shift(lag)
-    return out
-
-
 def prepare_vol_frame(data: pd.DataFrame) -> pd.DataFrame:
     """Drop embargoed rows and rows missing the target/HAR warmup, once, so all
     models and all feature groups share exactly the same evaluation sample."""
@@ -434,30 +416,20 @@ def main() -> None:
         help="default = train 2018-2020/val 2021/test 2022-2023; "
         "in_shock = train pre-2019H1/val 2019H2/test 2020-2021 shock.",
     )
-    parser.add_argument(
-        "--covid-lag",
-        type=int,
-        default=0,
-        help="Lag COVID features by N trading days (reporting-lag sensitivity, design v2 5.6).",
-    )
     args = parser.parse_args()
 
     config.ensure_directories()
     data = load_modeling_dataset()
-    data = apply_covid_lag(data, args.covid_lag)
     data = apply_split_scheme(data, args.split_scheme)
     frame = prepare_vol_frame(data)
     suffix = "" if args.split_scheme == "default" else f"_{args.split_scheme}"
-    if args.covid_lag > 0:
-        suffix += f"_covidlag{args.covid_lag}"
-    scheme_label = args.split_scheme + (f"_covidlag{args.covid_lag}" if args.covid_lag > 0 else "")
-    print(f"Volatility leg [{scheme_label}] sample: {len(frame)} rows, {frame['Ticker'].nunique()} tickers")
+    print(f"Volatility leg [{args.split_scheme}] sample: {len(frame)} rows, {frame['Ticker'].nunique()} tickers")
     print("Rows by split:")
     print(frame.groupby("split", observed=True).size().to_string())
 
     results, predictions, coefficients = run_volatility_models(frame)
-    results["split_scheme"] = scheme_label
-    predictions["split_scheme"] = scheme_label
+    results["split_scheme"] = args.split_scheme
+    predictions["split_scheme"] = args.split_scheme
 
     results_path = config.TABLES_DIR / f"volatility_model_results{suffix}.csv"
     predictions_path = config.PROCESSED_DIR / f"volatility_predictions{suffix}.csv"

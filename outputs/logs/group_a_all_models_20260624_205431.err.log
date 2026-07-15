@@ -1,0 +1,58 @@
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0016038764733821154, tolerance: 0.00018211474525742233
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0034612431190907955, tolerance: 0.0007502834778279066
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.005463221576064825, tolerance: 0.0012950707459822297
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0016372555401176214, tolerance: 0.00018211474525742233
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.013748714700341225, tolerance: 0.005069323815405369
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0008543614530935884, tolerance: 0.00018211474525742233
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.003680845955386758, tolerance: 0.0007502834778279066
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.013098008930683136, tolerance: 0.005069323815405369
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.001816773321479559, tolerance: 0.00018211474525742233
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.02485249750316143, tolerance: 0.0022036531008780003
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.011373250745236874, tolerance: 0.0007502834778279066
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0017909997841343284, tolerance: 0.00018211474525742233
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.01105452049523592, tolerance: 0.005069323815405369
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.006456927862018347, tolerance: 0.0007502834778279066
+  model = cd_fast.enet_coordinate_descent_gram(
+G:\GenAI\src\lookback_window_experiments.py:154: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\lookback_window_experiments.py:154: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\lookback_window_experiments.py:154: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\lookback_window_experiments.py:154: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\lookback_window_experiments.py:154: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+G:\GenAI\src\group_a_all_models.py:78: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)

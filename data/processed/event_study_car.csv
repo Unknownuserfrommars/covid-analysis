@@ -1,0 +1,91 @@
+event_date,actual_event_trading_date,event_name,event_type,event_direction,event_importance,ticker,window,window_start,window_end,car,Company_Group,vaccine_group,vaccine_exposure,treatment_exposure
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,ABBV,"[-1,1]",-1,1,0.0032714787229711634,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,ABBV,"[-2,2]",-2,2,0.038681739837834135,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,ABBV,"[-5,5]",-5,5,-0.024802992483908933,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,AZN,"[-1,1]",-1,1,-0.03462297715320626,large pharma vaccine,vaccine_exposed,2,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,AZN,"[-2,2]",-2,2,-0.052091722884977286,large pharma vaccine,vaccine_exposed,2,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,AZN,"[-5,5]",-5,5,0.008363813630952267,large pharma vaccine,vaccine_exposed,2,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,BMY,"[-1,1]",-1,1,-0.01316043501269502,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,BMY,"[-2,2]",-2,2,-0.024592141616192265,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,BMY,"[-5,5]",-5,5,-0.002957993535791917,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,BNTX,"[-1,1]",-1,1,-0.10880968524790255,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,BNTX,"[-2,2]",-2,2,-0.17408800811586428,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,BNTX,"[-5,5]",-5,5,1.18389341664078,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,GILD,"[-1,1]",-1,1,-0.032092100331347344,treatment-related pharma,comparison_or_treatment,0,2
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,GILD,"[-2,2]",-2,2,-0.0886477280961448,treatment-related pharma,comparison_or_treatment,0,2
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,GILD,"[-5,5]",-5,5,0.14126857490103245,treatment-related pharma,comparison_or_treatment,0,2
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,JNJ,"[-1,1]",-1,1,-0.0416430221596307,large diversified pharma,vaccine_exposed,1,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,JNJ,"[-2,2]",-2,2,-0.015280404115806147,large diversified pharma,vaccine_exposed,1,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,JNJ,"[-5,5]",-5,5,0.08676190081937628,large diversified pharma,vaccine_exposed,1,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,LLY,"[-1,1]",-1,1,-0.0048136401045831,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,LLY,"[-2,2]",-2,2,0.05212374575886014,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,LLY,"[-5,5]",-5,5,0.24552817416360317,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,MRK,"[-1,1]",-1,1,-0.007079107544547332,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,MRK,"[-2,2]",-2,2,-0.01011468063672933,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,MRK,"[-5,5]",-5,5,0.02765391301808268,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,MRNA,"[-1,1]",-1,1,-0.25615279953349906,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,MRNA,"[-2,2]",-2,2,-0.4809223877350373,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,MRNA,"[-5,5]",-5,5,-0.2243399181298669,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,NVAX,"[-1,1]",-1,1,-0.15587027400150327,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,NVAX,"[-2,2]",-2,2,-0.45536871349970165,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,NVAX,"[-5,5]",-5,5,-0.10636866915167778,vaccine-focused biotech,vaccine_exposed,3,0
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,PFE,"[-1,1]",-1,1,-0.06064042333007518,large pharma vaccine,vaccine_exposed,2,1
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,PFE,"[-2,2]",-2,2,-0.010140786222373133,large pharma vaccine,vaccine_exposed,2,1
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,3,PFE,"[-5,5]",-5,5,0.07167141729419674,large pharma vaccine,vaccine_exposed,2,1
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,3,PFE,"[-1,1]",-1,1,0.05939839382909341,large pharma vaccine,vaccine_exposed,2,1
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,3,PFE,"[-2,2]",-2,2,0.02509133055368947,large pharma vaccine,vaccine_exposed,2,1
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,3,PFE,"[-5,5]",-5,5,0.011102140733340912,large pharma vaccine,vaccine_exposed,2,1
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,3,BNTX,"[-1,1]",-1,1,0.19474735893542444,vaccine-focused biotech,vaccine_exposed,3,0
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,3,BNTX,"[-2,2]",-2,2,0.15508285725957704,vaccine-focused biotech,vaccine_exposed,3,0
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,3,BNTX,"[-5,5]",-5,5,-0.01532015878456755,vaccine-focused biotech,vaccine_exposed,3,0
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,3,PFE,"[-1,1]",-1,1,-0.06343696919940878,large pharma vaccine,vaccine_exposed,2,1
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,3,PFE,"[-2,2]",-2,2,-0.09743070785780802,large pharma vaccine,vaccine_exposed,2,1
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,3,PFE,"[-5,5]",-5,5,-0.07664477016193699,large pharma vaccine,vaccine_exposed,2,1
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,3,BNTX,"[-1,1]",-1,1,-0.12302466693948297,vaccine-focused biotech,vaccine_exposed,3,0
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,3,BNTX,"[-2,2]",-2,2,-0.15331594796210163,vaccine-focused biotech,vaccine_exposed,3,0
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,3,BNTX,"[-5,5]",-5,5,-0.18563778086651803,vaccine-focused biotech,vaccine_exposed,3,0
+2020-12-18,2020-12-18,FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,3,MRNA,"[-1,1]",-1,1,-0.009065226568176848,vaccine-focused biotech,vaccine_exposed,3,0
+2020-12-18,2020-12-18,FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,3,MRNA,"[-2,2]",-2,2,-0.18277121661890244,vaccine-focused biotech,vaccine_exposed,3,0
+2020-12-18,2020-12-18,FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,3,MRNA,"[-5,5]",-5,5,-0.42086257748710226,vaccine-focused biotech,vaccine_exposed,3,0
+2021-02-27,2021-03-01,FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,2,JNJ,"[-1,1]",-1,1,-0.03050544000098717,large diversified pharma,vaccine_exposed,1,0
+2021-02-27,2021-03-01,FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,2,JNJ,"[-2,2]",-2,2,-0.026003479292203403,large diversified pharma,vaccine_exposed,1,0
+2021-02-27,2021-03-01,FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,2,JNJ,"[-5,5]",-5,5,-0.019457379110364645,large diversified pharma,vaccine_exposed,1,0
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,2,PFE,"[-1,1]",-1,1,-0.022551051788165303,large pharma vaccine,vaccine_exposed,2,1
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,2,PFE,"[-2,2]",-2,2,-0.05744081782533281,large pharma vaccine,vaccine_exposed,2,1
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,2,PFE,"[-5,5]",-5,5,-0.0681308008594789,large pharma vaccine,vaccine_exposed,2,1
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,2,BNTX,"[-1,1]",-1,1,0.045601419938685446,vaccine-focused biotech,vaccine_exposed,3,0
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,2,BNTX,"[-2,2]",-2,2,-0.05175206335210117,vaccine-focused biotech,vaccine_exposed,3,0
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,2,BNTX,"[-5,5]",-5,5,-0.22843617427676116,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,ABBV,"[-1,1]",-1,1,-0.011156134688015764,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,ABBV,"[-2,2]",-2,2,0.01615537212239971,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,ABBV,"[-5,5]",-5,5,0.036936047547138744,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,AZN,"[-1,1]",-1,1,-0.022809012787897525,large pharma vaccine,vaccine_exposed,2,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,AZN,"[-2,2]",-2,2,-0.030994682037648026,large pharma vaccine,vaccine_exposed,2,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,AZN,"[-5,5]",-5,5,-0.06729870518290103,large pharma vaccine,vaccine_exposed,2,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,BMY,"[-1,1]",-1,1,-0.040875247923238364,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,BMY,"[-2,2]",-2,2,-0.037599514138157125,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,BMY,"[-5,5]",-5,5,-0.017850673531935295,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,BNTX,"[-1,1]",-1,1,0.17476072465707743,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,BNTX,"[-2,2]",-2,2,0.11925575358149126,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,BNTX,"[-5,5]",-5,5,0.27503700510985885,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,GILD,"[-1,1]",-1,1,0.004372707387180322,treatment-related pharma,comparison_or_treatment,0,2
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,GILD,"[-2,2]",-2,2,-0.001654203545957099,treatment-related pharma,comparison_or_treatment,0,2
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,GILD,"[-5,5]",-5,5,0.048151413012559575,treatment-related pharma,comparison_or_treatment,0,2
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,JNJ,"[-1,1]",-1,1,-0.0001591493120278397,large diversified pharma,vaccine_exposed,1,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,JNJ,"[-2,2]",-2,2,-0.006747048484262519,large diversified pharma,vaccine_exposed,1,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,JNJ,"[-5,5]",-5,5,0.006159688067337733,large diversified pharma,vaccine_exposed,1,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,LLY,"[-1,1]",-1,1,-0.024521481135874136,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,LLY,"[-2,2]",-2,2,-0.03326430520200427,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,LLY,"[-5,5]",-5,5,-0.04730904443290537,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,MRK,"[-1,1]",-1,1,-0.09815408648407015,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,MRK,"[-2,2]",-2,2,-0.07747915889669364,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,MRK,"[-5,5]",-5,5,-0.11405487223309194,non-vaccine comparison pharma,comparison_or_treatment,0,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,MRNA,"[-1,1]",-1,1,0.3080242827798302,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,MRNA,"[-2,2]",-2,2,0.2388577312246159,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,MRNA,"[-5,5]",-5,5,0.2573253327236039,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,NVAX,"[-1,1]",-1,1,-0.020088350270087013,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,NVAX,"[-2,2]",-2,2,0.030191023278627285,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,NVAX,"[-5,5]",-5,5,-0.08566493721171693,vaccine-focused biotech,vaccine_exposed,3,0
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,PFE,"[-1,1]",-1,1,0.025914053301007572,large pharma vaccine,vaccine_exposed,2,1
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,PFE,"[-2,2]",-2,2,0.055444913624844085,large pharma vaccine,vaccine_exposed,2,1
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,2,PFE,"[-5,5]",-5,5,0.06397025677587033,large pharma vaccine,vaccine_exposed,2,1

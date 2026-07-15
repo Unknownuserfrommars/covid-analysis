@@ -1,0 +1,108 @@
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0001948738790815696, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0005040280520915985, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.010381193831562996, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.005883858539164066, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.013170761056244373, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.00226988410577178, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.005170105490833521, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.008767484687268734, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0010923022637143731, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.003317127237096429, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0015019895508885384, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.003230709582567215, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.016566775739192963, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.009424290619790554, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.00228602671995759, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0050035202875733376, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.01471292320638895, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.033244840800762177, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.007920945063233376, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.011971072293817997, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.06391396373510361, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.09356246143579483, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.01130701508373022, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.11877565085887909, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.031578339636325836, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+G:\GenAI\src\lookback_window_experiments.py:153: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=TRANSFORMER_NUM_LAYERS)
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.00031985747045837343, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0014397273771464825, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.00046309843310154974, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.002881558844819665, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.015058306977152824, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.004077358637005091, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0004757363349199295, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.017379576340317726, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0347449965775013, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0027185569051653147, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0049843983724713326, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.0018488361965864897, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.006112842354923487, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.08695851266384125, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.011429927311837673, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.008561983704566956, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.004155820235610008, tolerance: 0.00017206478514708579
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.004192599095404148, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.08462143689393997, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.012448962777853012, tolerance: 0.0007348813815042377
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.023028187453746796, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.020201094448566437, tolerance: 0.0012752226321026683
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.07204848527908325, tolerance: 0.0022203372791409492
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.020631808787584305, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.03888671100139618, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.021132854744791985, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.07069399207830429, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(
+C:\Users\Kevin\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py:683: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations. Duality gap: 0.09409655630588531, tolerance: 0.004997781477868557
+  model = cd_fast.enet_coordinate_descent_gram(

@@ -1,0 +1,749 @@
+This project is for: A research on the impact of external events on the stock market, using the COVID's impact to pharma companies as an example.
+
+The central research question is:
+
+Do external shock-related variables improve stock return prediction beyond historical price-based models? Evidence from COVID-19 and pharmaceutical companies.
+
+The project should not be treated as a trading bot or financial advice system. It is a research project comparing different feature groups and models. The goal is to test whether adding COVID-related information improves prediction of pharmaceutical stock returns compared with price-only baselines.
+
+## 1. Overall Research Design
+
+The project studies pharmaceutical companies during the COVID-19 period. The key idea is to compare models trained with different feature sets:
+
+1. Price-only baseline
+2. Price + market control features
+3. Price + market + COVID severity features
+4. Price + market + COVID severity + event variables
+5. Optional: LSTM model using sequential data
+
+The target variable should be future stock return, not future raw price.
+
+Use:
+
+next_5d_return = (Adjusted_Close[t+5] - Adjusted_Close[t]) / Adjusted_Close[t]
+
+The model input at date t must only use information available on or before date t. Do not use future information.
+
+## 2. Time Range
+
+Use the main study period:
+
+2018-01-01 to 2023-12-31
+
+This gives:
+
+* 2018–2019: pre-COVID baseline period
+* 2020: COVID shock and vaccine race
+* 2021: vaccine rollout and revenue boom
+* 2022–2023: post-vaccine normalization period
+
+Use time-based train/validation/test split. Do not use random train-test split.
+
+Recommended split:
+
+Train: 2018-01-01 to 2020-12-31
+Validation: 2021-01-01 to 2021-12-31
+Test: 2022-01-01 to 2023-12-31
+
+If data size becomes too small for LSTM, keep LSTM optional and prioritize Lasso and Random Forest.
+
+## 3. Companies / Tickers
+
+Use these as the main Western pharma sample:
+
+Vaccine / COVID-related group:
+
+* MRNA: Moderna
+* BNTX: BioNTech
+* PFE: Pfizer
+* JNJ: Johnson & Johnson
+* AZN: AstraZeneca
+* NVAX: Novavax
+* GILD: Gilead Sciences
+
+Comparison pharma group:
+
+* MRK: Merck
+* ABBV: AbbVie
+* BMY: Bristol Myers Squibb
+* LLY: Eli Lilly
+
+If the project needs to be smaller, use:
+
+* MRNA
+* BNTX
+* PFE
+* JNJ
+* AZN
+* NVAX
+* MRK
+* ABBV
+
+Optional China extension group, only if the main pipeline already works:
+
+* 6185.HK: CanSinoBIO / 康希诺
+* 688185.SS: CanSinoBIO A-share / 康希诺 A股
+* 2196.HK: Fosun Pharma / 复星医药 H股
+* 600196.SS: Fosun Pharma A-share / 复星医药 A股
+* 300122.SZ: Zhifei Biological / 智飞生物
+* 300142.SZ: Walvax Biotechnology / 沃森生物
+
+Do not mix China companies into the main model at first. Treat them as extension or robustness analysis because they have different trading calendars, policies, market indices, and data quality issues.
+
+## 4. Market Control Tickers
+
+For Western companies, use:
+
+* SPY: broad U.S. market
+* QQQ: technology/growth market
+* XLV: U.S. healthcare sector ETF
+* Optional: IBB or XBI for biotech sector
+
+For optional China extension:
+
+* For Hong Kong stocks: use Hang Seng Index if available
+* For A-share stocks: use CSI 300 or another broad Chinese market index if available
+
+## 5. Required Data Sources
+
+The project needs five required datasets:
+
+1. Pharma stock prices
+2. Market / sector index prices
+3. COVID severity data
+4. Major COVID / vaccine event dates
+5. Company exposure labels
+
+Optional datasets:
+6. Google Trends attention data
+7. News sentiment data
+8. Company financial / revenue data
+
+Do not add optional datasets until the required pipeline works.
+
+## 6. Stock Price Data
+
+Use yfinance or another reliable source to download daily OHLCV data.
+
+Required raw columns:
+
+* Date
+* Ticker
+* Open
+* High
+* Low
+* Close
+* Adjusted Close
+* Volume
+
+Use Adjusted Close for return calculations.
+
+Create price-derived features for each company:
+
+* return_1d
+* return_3d
+* return_5d
+* return_10d
+* return_20d
+* volatility_5d
+* volatility_10d
+* volatility_20d
+* ma_ratio_5d
+* ma_ratio_10d
+* ma_ratio_20d
+* volume_change_1d
+* volume_change_5d
+
+Suggested formulas:
+
+return_5d = Adjusted_Close[t] / Adjusted_Close[t-5] - 1
+
+volatility_10d = standard deviation of daily returns over the past 10 trading days
+
+ma_ratio_20d = Adjusted_Close[t] / moving_average_20[t]
+
+volume_change_5d = Volume[t] / average_volume_from_t-5_to_t-1 - 1
+
+Avoid using future prices in any feature.
+
+## 7. Market Features
+
+Download market/index data for SPY, QQQ, XLV, and optionally IBB/XBI.
+
+Create:
+
+* SPY_return_1d
+* SPY_return_5d
+* QQQ_return_1d
+* QQQ_return_5d
+* XLV_return_1d
+* XLV_return_5d
+* Optional: IBB_return_5d or XBI_return_5d
+
+These are used to control for market-wide movements.
+
+## 8. COVID Severity Data
+
+Use Our World in Data COVID dataset if possible.
+
+For the main model, use United States COVID data because the main companies are mostly U.S.-listed or trade heavily in U.S. markets.
+
+Required raw COVID columns:
+
+* date
+* location
+* new_cases
+* new_deaths
+* total_cases
+* total_deaths
+* new_cases_smoothed
+* new_deaths_smoothed
+
+Optional columns:
+
+* people_vaccinated
+* people_fully_vaccinated
+* total_vaccinations
+* new_vaccinations
+* people_vaccinated_per_hundred
+* reproduction_rate
+* hosp_patients
+* icu_patients
+* stringency_index, if available
+
+Create COVID features:
+
+* new_cases_smoothed
+* new_deaths_smoothed
+* case_growth_7d
+* death_growth_7d
+* log_new_cases
+* log_new_deaths
+* vaccination_rate, if available
+* vaccination_growth_7d, if available
+
+Suggested formulas:
+
+case_growth_7d = new_cases_smoothed[t] / new_cases_smoothed[t-7] - 1
+
+death_growth_7d = new_deaths_smoothed[t] / new_deaths_smoothed[t-7] - 1
+
+log_new_cases = log(1 + new_cases_smoothed)
+
+log_new_deaths = log(1 + new_deaths_smoothed)
+
+COVID data includes weekends, while stock data only includes trading days. Merge COVID data onto stock trading days using the latest available COVID value on or before the trading day. Forward-fill carefully.
+
+## 9. Event Data
+
+Create a manually curated event table.
+
+Required columns:
+
+* event_date
+* event_name
+* event_type
+* affected_company
+* event_direction
+* event_importance
+
+Start with these major events:
+
+1. 2020-03-11: WHO declares COVID-19 a global pandemic
+   event_type: pandemic
+   affected_company: all
+   event_direction: negative_or_uncertain
+   event_importance: 3
+
+2. 2020-11-09: Pfizer/BioNTech announce strong vaccine efficacy result
+   event_type: vaccine_result
+   affected_company: PFE,BNTX
+   event_direction: positive
+   event_importance: 3
+
+3. 2020-12-11: FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use
+   event_type: vaccine_authorization
+   affected_company: PFE,BNTX
+   event_direction: positive
+   event_importance: 3
+
+4. 2020-12-18: FDA authorizes Moderna COVID vaccine for emergency use
+   event_type: vaccine_authorization
+   affected_company: MRNA
+   event_direction: positive
+   event_importance: 3
+
+5. 2021-08-23: FDA fully approves Pfizer-BioNTech COVID vaccine
+   event_type: vaccine_approval
+   affected_company: PFE,BNTX
+   event_direction: positive
+   event_importance: 2
+
+Optional events:
+
+* Novavax vaccine trial / authorization events
+* Johnson & Johnson vaccine authorization event
+* AstraZeneca vaccine-related events
+* Major COVID variant events, such as Delta and Omicron
+* Major booster authorization events
+
+Create event-window features:
+
+event_window = 1 if the trading day is within a selected window around an event, otherwise 0
+
+Use event windows such as:
+
+* [-1, +1] trading days
+* [-2, +2] trading days
+* optional: [-5, +5] trading days for event-study charts
+
+Create features:
+
+* pandemic_event_window
+* vaccine_result_event_window
+* vaccine_authorization_event_window
+* vaccine_approval_event_window
+* company_specific_event_window
+* positive_event_window
+* negative_or_uncertain_event_window
+
+Important: Event variables must be created from known event dates only. Do not let target returns influence event selection.
+
+## 10. Company Exposure Labels
+
+Create a small manual table describing each company.
+
+Required columns:
+
+* Ticker
+* Company_Name
+* Company_Group
+* Vaccine_Exposure
+* Treatment_Exposure
+* Diversification_Level
+* Market_Region
+
+Example labels:
+
+MRNA:
+
+* Company_Group: vaccine-focused biotech
+* Vaccine_Exposure: 3
+* Treatment_Exposure: 0
+* Diversification_Level: low
+* Market_Region: US
+
+BNTX:
+
+* Company_Group: vaccine-focused biotech
+* Vaccine_Exposure: 3
+* Treatment_Exposure: 0
+* Diversification_Level: low
+* Market_Region: Europe/US-listed
+
+PFE:
+
+* Company_Group: large pharma vaccine
+* Vaccine_Exposure: 2
+* Treatment_Exposure: 1
+* Diversification_Level: high
+* Market_Region: US
+
+JNJ:
+
+* Company_Group: large diversified pharma
+* Vaccine_Exposure: 1
+* Treatment_Exposure: 0
+* Diversification_Level: high
+* Market_Region: US
+
+NVAX:
+
+* Company_Group: vaccine-focused biotech
+* Vaccine_Exposure: 3
+* Treatment_Exposure: 0
+* Diversification_Level: low
+* Market_Region: US
+
+GILD:
+
+* Company_Group: treatment-related pharma
+* Vaccine_Exposure: 0
+* Treatment_Exposure: 2
+* Diversification_Level: medium
+* Market_Region: US
+
+MRK / ABBV / BMY / LLY:
+
+* Company_Group: non-vaccine comparison pharma
+* Vaccine_Exposure: 0
+* Treatment_Exposure: 0
+* Diversification_Level: high
+* Market_Region: US
+
+These labels support analysis of heterogeneous effects.
+
+## 11. Final Modeling Dataset
+
+The final tabular dataset should have one row per company per trading day.
+
+Required columns:
+
+Identification:
+
+* Date
+* Ticker
+
+Target:
+
+* target_next_5d_return
+
+Price features:
+
+* return_1d
+* return_3d
+* return_5d
+* return_10d
+* return_20d
+* volatility_5d
+* volatility_10d
+* volatility_20d
+* ma_ratio_5d
+* ma_ratio_10d
+* ma_ratio_20d
+* volume_change_1d
+* volume_change_5d
+
+Market features:
+
+* SPY_return_1d
+* SPY_return_5d
+* QQQ_return_1d
+* QQQ_return_5d
+* XLV_return_1d
+* XLV_return_5d
+
+COVID features:
+
+* new_cases_smoothed
+* new_deaths_smoothed
+* case_growth_7d
+* death_growth_7d
+* log_new_cases
+* log_new_deaths
+* vaccination_rate, if available
+
+Event features:
+
+* pandemic_event_window
+* vaccine_result_event_window
+* vaccine_authorization_event_window
+* vaccine_approval_event_window
+* company_specific_event_window
+* positive_event_window
+* negative_or_uncertain_event_window
+
+Company exposure features:
+
+* vaccine_exposure
+* treatment_exposure
+* diversification_level_encoded
+* market_region_encoded, if needed
+
+Do not include raw future prices as features.
+
+## 12. Models
+
+Implement models in increasing complexity.
+
+Required baseline models:
+
+1. Naive baseline
+2. Lasso Regression
+3. Random Forest Regressor
+
+Optional model:
+4. LSTM
+
+The naive baseline should predict:
+
+* either 0 return
+* or the historical mean return from the training set
+
+Lasso:
+
+* Use scaling
+* Fit scaler only on training data
+* Use LassoCV or carefully tune alpha on validation data
+* Use Lasso coefficients for feature selection and interpretation
+
+Random Forest:
+
+* Use RandomForestRegressor
+* Tune basic parameters such as n_estimators, max_depth, min_samples_leaf
+* Use feature_importances_ for interpretation
+* Avoid overfitting by checking validation performance
+
+LSTM:
+
+* Use sequences of past 30 trading days of features
+* Input shape should be: samples × 30 days × number_of_features
+* Output should be next_5d_return
+* Use PyTorch if possible
+* Keep architecture simple:
+
+  * 1 or 2 LSTM layers
+  * hidden size around 32 or 64
+  * dropout if needed
+  * final linear layer
+* Use early stopping based on validation loss
+* If LSTM becomes time-consuming or unstable, treat it as optional and prioritize clean baselines.
+
+## 13. Feature Set Experiments
+
+Run the same model on different feature groups:
+
+Feature Group A: Price-only
+
+* stock price features only
+
+Feature Group B: Price + Market
+
+* stock price features
+* SPY/QQQ/XLV features
+
+Feature Group C: Price + Market + COVID
+
+* previous features
+* COVID severity features
+
+Feature Group D: Price + Market + COVID + Events
+
+* previous features
+* event-window features
+* company exposure features
+
+The key research comparison is:
+
+Does Feature Group C or D improve performance compared with Feature Group A or B?
+
+## 14. Evaluation Metrics
+
+Use regression metrics:
+
+* MSE
+* RMSE
+* MAE
+* R²
+
+Use financial direction metric:
+
+* Directional Accuracy
+
+Directional Accuracy:
+correct if sign(predicted_return) == sign(actual_return)
+
+Optional trading-style metrics:
+
+* cumulative strategy return
+* Sharpe ratio
+* maximum drawdown
+
+If implementing trading metrics, use a simple rule:
+
+* long if predicted_next_5d_return > 0
+* cash otherwise
+
+Keep transaction costs optional. If added, use a small fixed cost per trade and document it.
+
+## 15. Event Study
+
+Also implement a simple event-study component.
+
+For selected major events, compute abnormal return:
+
+abnormal_return = stock_return - market_return
+
+Use SPY or XLV as the market benchmark.
+
+Create event windows:
+
+* [-1, +1]
+* [-2, +2]
+* [-5, +5]
+
+For each event and each company, compute:
+
+* cumulative return
+* cumulative abnormal return
+* average abnormal return by group
+
+Create plots:
+
+* cumulative abnormal return around major events
+* comparison between vaccine-related companies and non-vaccine comparison companies
+
+This event study supports the ML experiment by showing that COVID/vaccine events produced observable stock reactions.
+
+## 16. Required Visualizations
+
+Generate clean plots and save them into an outputs/figures directory.
+
+Required figures:
+
+1. Cumulative stock returns by company
+2. Cumulative returns by company group
+3. COVID cases/deaths over time
+4. Major event timeline
+5. Model performance comparison table/plot
+6. Lasso coefficient plot
+7. Random Forest feature importance plot
+8. Actual vs predicted returns for best model
+9. Event-study cumulative abnormal return plot
+
+Optional:
+10. LSTM training/validation loss curve
+11. Directional accuracy comparison
+12. Feature correlation heatmap
+
+Use matplotlib. Avoid overly fancy styling. Make figures paper-friendly.
+
+## 17. Suggested Project Structure
+
+Create this structure:
+
+project_root/
+README.md
+requirements.txt
+data/
+raw/
+processed/
+external/
+notebooks/
+01_data_download.ipynb
+02_feature_engineering.ipynb
+03_baseline_models.ipynb
+04_lstm_model.ipynb
+05_event_study.ipynb
+06_results_and_figures.ipynb
+src/
+config.py
+data_download.py
+covid_data.py
+feature_engineering.py
+events.py
+datasets.py
+models_baseline.py
+models_lstm.py
+evaluation.py
+event_study.py
+plotting.py
+utils.py
+outputs/
+figures/
+tables/
+models/
+paper/
+outline.md
+notes.md
+
+If notebooks become messy, move reusable logic into src/ files.
+
+## 18. Reproducibility
+
+Set random seeds where possible:
+
+* numpy
+* random
+* sklearn
+* torch, if using PyTorch
+
+Save:
+
+* processed dataset
+* train/validation/test split information
+* model results table
+* feature lists
+* figures
+* trained model artifacts if useful
+
+Do not hard-code absolute paths. Use config.py.
+
+## 19. Data Leakage Rules
+
+This is extremely important.
+
+Never:
+
+* use random train_test_split for time-series data
+* scale features using the full dataset before splitting
+* select features using the full dataset before splitting
+* use future COVID values to predict past returns
+* use future stock price information as an input feature
+* choose event dates based on observed target returns
+
+Always:
+
+* split by time
+* fit scalers only on the training set
+* fit Lasso feature selection only on the training set
+* tune parameters using validation set only
+* evaluate final performance on the test set only
+* use information available on or before date t to predict t to t+5 return
+
+## 20. Expected Final Outputs
+
+The project should produce:
+
+1. A cleaned modeling dataset
+2. A baseline model results table
+3. Feature-set comparison results
+4. Lasso selected features / coefficients
+5. Random Forest feature importance
+6. Optional LSTM results
+7. Event-study results
+8. Paper-ready figures
+9. A concise README explaining how to run the pipeline
+10. Notes for the paper methodology and results section
+
+## 21. Paper Interpretation Guidelines
+
+Do not claim:
+
+* This model can reliably predict stocks.
+* This is financial advice.
+* COVID variables always improve prediction.
+* LSTM must outperform simpler models.
+
+Acceptable conclusions:
+
+* COVID-related variables may provide incremental predictive value if performance improves.
+* If performance does not improve, discuss market efficiency, noise, limited data, and public information being rapidly priced in.
+* Vaccine-related firms may react differently from non-vaccine pharmaceutical firms.
+* LSTM may not outperform simpler models due to limited data and high noise.
+
+## 22. Priority Order
+
+The project should be built in this order:
+
+1. Download stock and market data
+2. Download COVID data
+3. Create company exposure table
+4. Create event table
+5. Build price-only features
+6. Build target_next_5d_return
+7. Merge market and COVID features
+8. Add event-window and exposure features
+9. Train naive, Lasso, and Random Forest baselines
+10. Compare feature groups
+11. Generate plots and tables
+12. Add LSTM only if the baseline pipeline is already working
+13. Add optional China extension, Google Trends, or sentiment only if the main project is complete
+
+Do not start with LSTM, sentiment, or China extension before the core pipeline works.
+
+## 23. Main Research Summary
+
+The main research story should be:
+
+Historical stock prices provide a basic baseline for predicting future returns. However, during major external shocks such as COVID-19, stock movements may also depend on external information, including pandemic severity, vaccine milestones, and company exposure to vaccine or treatment development. This project tests whether adding these external-shock variables improves short-term stock return prediction for pharmaceutical companies, compared with price-only baseline models.

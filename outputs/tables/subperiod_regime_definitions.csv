@@ -1,0 +1,7 @@
+regime,regime_label,start,end,note
+pre_covid_2019,Pre-COVID 2019,2019-01-01,2019-12-31,Pre-shock comparison period.
+covid_crash_2020,COVID crash,2020-02-15,2020-04-30,Market crash and immediate pandemic repricing window.
+acute_covid_2020,Acute COVID 2020,2020-01-01,2020-12-31,Full first pandemic year.
+vaccine_rollout_2020_2021,Vaccine/reopening,2020-11-01,2021-12-31,"Vaccine results, emergency authorizations, rollout, and reopening."
+omicron_wave_2021_2022,Omicron wave,2021-11-01,2022-03-31,Omicron classification and early post-Omicron window.
+post_acute_2022_2023,Post-acute 2022-2023,2022-01-01,2023-12-31,Original final test period and post-acute COVID market regime.
