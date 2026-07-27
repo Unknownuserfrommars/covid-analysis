@@ -68,7 +68,15 @@ def _prediction_frame(
     feature_group: str,
     y_pred: np.ndarray,
 ) -> pd.DataFrame:
-    base = data[data["split"].eq(split)][["Date", "Ticker", TARGET]].copy()
+    # Must use the same row order as `_split_xy`, which sorts by (Date, Ticker).
+    # `data` arrives sorted by (Ticker, Date), so without this sort `y_pred` is
+    # assigned positionally to the wrong rows and the saved predictions file
+    # pairs each actual with another row's forecast.
+    base = (
+        data[data["split"].eq(split)][["Date", "Ticker", TARGET]]
+        .sort_values(["Date", "Ticker"])
+        .reset_index(drop=True)
+    )
     base = base.rename(columns={TARGET: "actual"})
     base["prediction"] = y_pred
     base["model"] = model_name

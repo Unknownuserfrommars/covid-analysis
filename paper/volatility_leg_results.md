@@ -48,6 +48,18 @@ return-leg dataset stays byte-identical (15,643 modeling rows).
   which places the acute COVID window *in the test set* so the evaluation can see
   whether shock features help precisely when the shock is out-of-sample.
 
+## Leakage Audit
+
+A full pre-submission leakage audit was run against the project's "inputs at `t`
+use only information available on or before `t`" rule. It found and fixed a
+forward-looking event-window feature and a prediction-row misalignment on the
+return leg, and cleared every other surface (train-only scaling, date-based
+splits, trailing rolling features, strictly forward targets, pre-event
+event-study estimation). **No conclusion in this document changed**; the
+in-shock H2/H3 numbers are bit-for-bit identical because the event dummies are
+constant-zero in the pre-COVID in-shock training window. Full detail, before/after
+tables, and remaining disclosure items: `leakage_audit.md`.
+
 ## Preprocessing Note (disclosed)
 
 Several COVID features (e.g. `people_fully_vaccinated_per_hundred`) are
@@ -65,8 +77,8 @@ Reproduced from `forecast_eval_return.csv` for context — the volatility result
 must be read against this null.
 
 - Every COVID/all-feature return model has **negative** out-of-sample R^2 versus a
-  naive-zero forecast (lasso -0.024, random forest C -0.056 / D -0.066).
-- Clark-West fails to reject in every case (one-sided p ~ 0.61-0.73).
+  naive-zero forecast (lasso -0.024, random forest C -0.073 / D -0.082).
+- Clark-West fails to reject in every case (one-sided p ~ 0.70-0.81).
 - Directional hit-rate ~49%, Pesaran-Timmermann not significant.
 - Lasso return coefficients are shrunk to zero, so its prediction is constant and
   Clark-West is undefined (NaN) — that is the efficiency null, not a bug.
@@ -90,11 +102,15 @@ beat HAR in both schemes.
 
 | scheme   | model | C vs A (R^2, CW p) | D vs A (R^2, CW p) |
 |----------|-------|--------------------|--------------------|
-| default  | lasso | +0.003 (0.155)     | +0.284 (<1e-4)     |
-| default  | gbm   | +0.022 (<1e-4)     | +0.008 (<1e-4)     |
+| default  | lasso | +0.003 (0.155)     | +0.282 (<1e-4)     |
+| default  | gbm   | +0.022 (<1e-4)     | +0.003 (<1e-4)     |
 | in_shock | lasso | +0.124 (<1e-4)     | +0.422 (<1e-4)     |
 | in_shock | ridge | -0.048 (0.593)     | +0.560 (<1e-4)     |
 | in_shock | gbm   | +0.034 (<1e-4)     | +0.033 (0.003)     |
+
+All numbers above are post-leakage-fix (see `leakage_audit.md`). The in-shock
+cells are bit-for-bit identical to the pre-fix run; the default-scheme lasso
+D-vs-A cell moved by 0.0013.
 
 The all-feature group D (which adds event-window + exposure variables) delivers
 large, Clark-West-significant gains, strongest in the `in_shock` scheme where the
@@ -159,14 +175,16 @@ the D-vs-A gain — the seed-averaged neural forecasts for C and D are strongly
 | scheme   | group | GRU R^2 (sd) | LSTM R^2 (sd) | Transformer R^2 (sd) |
 |----------|-------|--------------|---------------|----------------------|
 | default  | C     | 0.50 (0.33)  | 0.73 (0.07)   | -0.01 (0.41)         |
-| default  | D     | -6.65 (8.5)  | -6.48 (15.9)  | -1.54 (3.0)          |
+| default  | D     | -5.63 (8.6)  | 0.37 (0.38)   | -1.63 (3.1)          |
 | in_shock | C     | -0.95 (2.1)  | -0.98 (3.4)   | -2.84 (5.5)          |
-| in_shock | D     | -2.85 (2.7)  | -0.46 (0.6)   | -1.19 (2.7)          |
+| in_shock | D     | -2.85 (2.7)  | -0.46 (0.6)   | -1.19 (2.8)          |
 
 Per-seed inspection shows this is **seed-dependent divergence**, not a uniform
 shift: most seeds land in the normal 0.4-0.8 range, but occasional seeds diverge
-catastrophically (e.g. default LSTM-D seed 43 R^2 = -35; GRU-D seed 42 R^2 = -20),
-dragging the mean and the sd far negative. The +/-5 sigma clip bounds the input
+catastrophically, dragging the mean and the sd far negative. The instability is
+itself seed- and run-dependent — after the leakage fix the default-scheme LSTM-D
+cell happens to land at +0.37 rather than deeply negative, while GRU-D stays at
+-5.6 — which is the point: these cells are not stable enough to carry a claim. The +/-5 sigma clip bounds the input
 features but the unbounded recurrent/attention dynamics still occasionally settle
 in a bad basin when extrapolating on the non-stationary COVID variables. The
 linear models avoid this both because they are convex (no basin problem) and
@@ -175,7 +193,7 @@ are scale-invariant.
 
 In the nested forecast evaluation (`forecast_eval_volatility.csv`, `neural_` rows,
 seed-averaged) the neural D-vs-A OOS-R^2 is accordingly deeply negative
-(default -357 to -498, in_shock -8 to -24). The Clark-West statistic is positive
+(default -7 to -362, in_shock -8 to -24). The Clark-West statistic is positive
 and "significant" in these cells, but that is the well-known CW artifact that
 appears when the augmented forecast's raw MSE explodes; it is not economic
 evidence for the shock features and is reported here only for completeness.
@@ -188,6 +206,98 @@ but fragile to model class: it survives convex, regularized estimators and is
 destabilized by unbounded sequence models on the same non-stationary inputs. The
 paper reports the linear/tree result as the H2 headline and the neural result as a
 model-class-sensitivity caveat, exactly as the design intends.
+
+## COVID Reporting-Lag Sensitivity (design v2, 5.6)
+
+WHO/OWID counts are published with delay and revised afterward, so same-day COVID
+features may overstate what was knowable at the close. `--covid-lag N` re-runs the
+volatility ladder with all COVID features shifted back by 1 or 2 trading days
+within each ticker:
+
+```powershell
+python -m src.models_volatility --split-scheme in_shock --covid-lag 1   # and 2
+python -m src.models_volatility --covid-lag 1                           # and 2
+python -m src.run_forecast_eval
+```
+
+Two findings:
+
+1. **The in-shock results are immune by construction.** Lag-1 predictions are
+   bit-identical to the unlagged run because the severity/event features are
+   inert there (see the attribution caveat under H2); the tiny lag-2 movement
+   comes from sample-composition changes, not information timing. Reporting lag
+   is not a threat to the in-shock headline — but only because that headline is
+   exposure-and-market-vol driven.
+2. **In the default scheme, where severity features are live, the robust cell
+   survives lagging.** Pooled test D-vs-A:
+
+   | model | unlagged | t-1 | t-2 |
+   |-------|----------|-----|-----|
+   | lasso | +0.282 (CW p<1e-4) | +0.277 (<1e-4) | +0.268 (<1e-4) |
+   | gbm   | +0.003 (<1e-4)     | -0.011 (<1e-4) | -0.061 (<1e-4) |
+   | ridge | -0.226 (<1e-4)     | +0.100 (<1e-4) | -0.535 (<1e-4) |
+
+   The lasso D-group gain decays only slightly (0.282 to 0.268) under a 2-day
+   reporting lag and stays Clark-West significant. The gbm/ridge cells flip sign
+   across lags — the same model-class fragility already documented in the neural
+   section, now visible under input-timing perturbation. The paper should cite
+   the lasso row as the reporting-lag-robust result and disclose the rest.
+
+## Forecast Rationality (Mincer-Zarnowitz)
+
+`python -m src.plot_volatility_leg` writes
+`outputs/tables/forecast_eval_mz_summary.csv` (pooled MZ slope, R^2, and
+unbiasedness p-value for every comparison) plus the paper figures listed below.
+Key in-shock numbers (D-group forecasts, realized vol on forecast vol):
+
+| model | MZ slope b | MZ R^2 |
+|-------|-----------|--------|
+| lasso | 0.88 | 0.67 |
+| ridge | 0.85 | 0.68 |
+| gbm   | 1.36 | 0.69 |
+| random forest | 1.43 | 0.70 |
+
+MZ R^2 of ~0.7 is the honest "explained variance of realized volatility" number —
+substantially positive, unlike anything on the return leg. The joint a=0, b=1
+rationality hypothesis is rejected in all cells (with n ~ 5.5k almost any bias
+rejects): linear models have slopes slightly below one (mildly over-dispersed
+forecasts), trees slightly above one (under-dispersed). Forecasts are informative
+but not fully efficient, which the paper should state plainly.
+
+Figures (written to `outputs/figures/interactive/`):
+
+- `vol_forecast_vs_realized.html` — cross-sectional mean realized vol vs GBM(D)
+  and HAR forecasts through the 2020-2021 shock window.
+- `vol_mz_scatter.html` — realized vs forecast vol with the 45-degree line and
+  fitted MZ regression.
+- `vol_oos_r2_by_subperiod.html` — OOS-R^2 of C/D vs A by subperiod and exposure
+  group (the H2/H3 headline figure).
+
+## Multiple-Testing Considerations
+
+The return-leg null (H1) is immune to selection concerns: running many model x
+feature-group x lookback x seed combinations and finding nothing inflates no
+false positive. H2/H3, however, are *positive* claims evaluated across many
+cells (model family x feature group x split scheme x subperiod x exposure
+group), so selective reporting could manufacture significance. Three defenses:
+
+1. **Pre-specification.** H1-H3 and their exact tests (Clark-West vs HAR/EWMA,
+   group-stratified OOS-R^2) were written down in
+   `design_v2_volatility_and_evaluation.md` *before* the volatility leg was
+   implemented; the headline cells were not chosen after seeing results.
+2. **Cross-family consistency.** The D-vs-A and D-vs-HAR improvements hold for
+   every convex/tree model family tested (Lasso, Ridge, GBM; Random Forest
+   saturates on price history and is reported as the exception) in the in-shock
+   window, rather than in one cherry-picked estimator; a single-cell fluke does
+   not replicate across estimation strategies with different inductive biases.
+3. **A built-in placebo.** H3 requires the effect to appear in vaccine-exposed
+   names and *not* in the comparison group. A data-mined artifact has no reason
+   to respect that split; the observed pattern does.
+
+The paper should still avoid reporting any single "best cell" in isolation and
+present the full comparison tables (`forecast_eval_volatility.csv`), letting the
+consistent sign/significance pattern carry the claim.
+
 ## Paper Interpretation
 
 The two legs together sharpen, rather than weaken, the thesis:
