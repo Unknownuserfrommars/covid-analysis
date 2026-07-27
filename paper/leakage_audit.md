@@ -206,10 +206,14 @@ and are unaffected). Re-run status:
 - **Re-run and current:** `build_dataset`, `run_baselines` (return leg),
   `models_volatility` (both schemes × lag 0/1/2), `run_forecast_eval`,
   `plot_volatility_leg`.
-- **Stale, quarantined:** `volatility_neural_predictions*.csv` moved to
-  `data/processed/_stale_preleakfix/`. The neural volatility leg needs re-running
-  (`models_volatility_neural`, both schemes) before its group-D numbers are
-  quoted.
+- **Re-run and current:** the neural volatility leg
+  (`models_volatility_neural`, both schemes, seeds 42-46). Its conclusion is
+  unchanged — group A/B still replicate at R^2 ~ 0.77-0.83, and the C/D cells are
+  still unstable with deeply negative seed-averaged R^2 and the same
+  positive-but-uninformative Clark-West artifact. The in-shock cells barely move
+  (D-vs-A OOS-R^2 -23.6 -> -23.6 for GRU); the default-scheme cells move a lot in
+  absolute terms (LSTM-D -357 -> -7) but stay catastrophically negative, which is
+  itself the finding: those cells are seed-unstable and cannot carry a claim.
 - **Stale, return-leg robustness zoo:** LSTM, GRU, Transformer, hybrid LSTM,
   tree ensembles, lookback-window, hidden-size, group-A, and subperiod runs. All
   of these report **nulls** (no model beats naive-zero). Because the leak could

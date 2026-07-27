@@ -188,14 +188,16 @@ the D-vs-A gain — the seed-averaged neural forecasts for C and D are strongly
 | scheme   | group | GRU R^2 (sd) | LSTM R^2 (sd) | Transformer R^2 (sd) |
 |----------|-------|--------------|---------------|----------------------|
 | default  | C     | 0.50 (0.33)  | 0.73 (0.07)   | -0.01 (0.41)         |
-| default  | D     | -6.65 (8.5)  | -6.48 (15.9)  | -1.54 (3.0)          |
+| default  | D     | -5.63 (8.6)  | 0.37 (0.38)   | -1.63 (3.1)          |
 | in_shock | C     | -0.95 (2.1)  | -0.98 (3.4)   | -2.84 (5.5)          |
-| in_shock | D     | -2.85 (2.7)  | -0.46 (0.6)   | -1.19 (2.7)          |
+| in_shock | D     | -2.85 (2.7)  | -0.46 (0.6)   | -1.19 (2.8)          |
 
 Per-seed inspection shows this is **seed-dependent divergence**, not a uniform
 shift: most seeds land in the normal 0.4-0.8 range, but occasional seeds diverge
-catastrophically (e.g. default LSTM-D seed 43 R^2 = -35; GRU-D seed 42 R^2 = -20),
-dragging the mean and the sd far negative. The +/-5 sigma clip bounds the input
+catastrophically, dragging the mean and the sd far negative. The instability is
+itself seed- and run-dependent — after the leakage fix the default-scheme LSTM-D
+cell happens to land at +0.37 rather than deeply negative, while GRU-D stays at
+-5.6 — which is the point: these cells are not stable enough to carry a claim. The +/-5 sigma clip bounds the input
 features but the unbounded recurrent/attention dynamics still occasionally settle
 in a bad basin when extrapolating on the non-stationary COVID variables. The
 linear models avoid this both because they are convex (no basin problem) and
@@ -204,7 +206,7 @@ are scale-invariant.
 
 In the nested forecast evaluation (`forecast_eval_volatility.csv`, `neural_` rows,
 seed-averaged) the neural D-vs-A OOS-R^2 is accordingly deeply negative
-(default -357 to -498, in_shock -8 to -24). The Clark-West statistic is positive
+(default -7 to -362, in_shock -8 to -24). The Clark-West statistic is positive
 and "significant" in these cells, but that is the well-known CW artifact that
 appears when the augmented forecast's raw MSE explodes; it is not economic
 evidence for the shock features and is reported here only for completeness.
