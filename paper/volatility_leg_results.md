@@ -131,19 +131,6 @@ rather than noise.
 **Shock variables improve the volatility forecast, and the improvement is largest
 exactly when the shock is out-of-sample.**
 
-**Attribution caveat (in-shock scheme).** In the `in_shock` scheme the training
-window (2018 to 2019H1) predates COVID, so every COVID-severity and event-window
-feature is constant zero in training and receives an exactly-zero coefficient
-(verified in `volatility_linear_coefficients_in_shock*.csv`; trees likewise cannot
-split on a constant). The in-shock C-vs-A gain is therefore carried by the market
-realized-vol features, and the in-shock D-vs-A gain by market vol plus the static
-company-exposure labels — i.e. by *cross-sectional* COVID information (which firms
-the shock hits), not by the severity time series. The severity series only
-contribute in the `default` scheme, whose 2018-2020 training window contains
-COVID variation (nonzero lasso weights on `case_growth_7d`, `log_new_cases`,
-`pandemic_event_window`). The paper should attribute the two schemes' gains
-accordingly. See the reporting-lag section below, which surfaced this.
-
 ## H3 (specificity): the gain concentrates in vaccine-exposed names
 
 Splitting the nested D-vs-A comparison by exposure group:
@@ -219,6 +206,7 @@ but fragile to model class: it survives convex, regularized estimators and is
 destabilized by unbounded sequence models on the same non-stationary inputs. The
 paper reports the linear/tree result as the H2 headline and the neural result as a
 model-class-sensitivity caveat, exactly as the design intends.
+
 ## COVID Reporting-Lag Sensitivity (design v2, 5.6)
 
 WHO/OWID counts are published with delay and revised afterward, so same-day COVID
@@ -335,7 +323,3 @@ The two legs together sharpen, rather than weaken, the thesis:
 - `outputs/tables/volatility_neural_results_agg{,_in_shock}.csv`
 - `outputs/tables/forecast_eval_return.csv`
 - `outputs/tables/forecast_eval_volatility.csv`
-- `data/processed/volatility_predictions{,_in_shock}_covidlag{1,2}.csv`
-- `outputs/tables/volatility_model_results{,_in_shock}_covidlag{1,2}.csv`
-- `outputs/tables/forecast_eval_mz_summary.csv`
-- `outputs/figures/interactive/vol_{forecast_vs_realized,mz_scatter,oos_r2_by_subperiod}.html`

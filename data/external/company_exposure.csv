@@ -1,0 +1,12 @@
+Ticker,Company_Name,Company_Group,Vaccine_Exposure,Treatment_Exposure,Diversification_Level,Market_Region,diversification_level_encoded,market_region_encoded
+MRNA,Moderna,vaccine-focused biotech,3,0,low,US,0,0
+BNTX,BioNTech,vaccine-focused biotech,3,0,low,Europe/US-listed,0,1
+PFE,Pfizer,large pharma vaccine,2,1,high,US,2,0
+JNJ,Johnson & Johnson,large diversified pharma,1,0,high,US,2,0
+AZN,AstraZeneca,large pharma vaccine,2,0,high,Europe/US-listed,2,1
+NVAX,Novavax,vaccine-focused biotech,3,0,low,US,0,0
+GILD,Gilead Sciences,treatment-related pharma,0,2,medium,US,1,0
+MRK,Merck,non-vaccine comparison pharma,0,0,high,US,2,0
+ABBV,AbbVie,non-vaccine comparison pharma,0,0,high,US,2,0
+BMY,Bristol Myers Squibb,non-vaccine comparison pharma,0,0,high,US,2,0
+LLY,Eli Lilly,non-vaccine comparison pharma,0,0,high,US,2,0

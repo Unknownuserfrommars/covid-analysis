@@ -1,0 +1,31 @@
+event_date,actual_event_trading_date,event_name,event_type,event_direction,affected_company,ticker,alpha,beta,estimation_n_obs,estimation_r_squared
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,ABBV,0.0018581253247656364,0.9333256930917461,111,0.24252538393619527
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,AZN,0.0006684877667872585,0.7079779894610112,111,0.164475394806871
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,BMY,0.0018388997276584714,0.8493977378234937,111,0.29987377416271
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,BNTX,0.010831515604690726,0.8047429298243864,75,0.008983835389779427
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,GILD,0.0011639259877452685,0.31780947490173767,111,0.02339223102566168
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,JNJ,0.0009111911573148065,0.4416556471773321,111,0.10246321534423852
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,LLY,0.0015112401194223894,0.7303442880384391,111,0.22604830622574434
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,MRK,-0.00037514075432537944,0.5112361779044278,111,0.11325334219088212
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,MRNA,0.006427712060867812,-1.7042745527854128,111,0.0659322406438454
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,NVAX,0.006608119950308501,-0.7519865219303935,111,0.0038978189968758015
+2020-03-11,2020-03-11,WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,all,PFE,-0.00043990873246492446,0.5421768353347654,111,0.1336982940062248
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,"PFE,BNTX",PFE,-0.0006008164395155042,0.5829384237691244,111,0.1924408315940458
+2020-11-09,2020-11-09,Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,"PFE,BNTX",BNTX,0.004717904007008958,0.5688256356894079,111,0.021552966447731414
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,"PFE,BNTX",PFE,0.0009758722624113027,0.5730811019813964,111,0.15532224489261637
+2020-12-11,2020-12-11,FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,"PFE,BNTX",BNTX,0.0056932865123796314,1.0100305127189104,111,0.049042173100450115
+2020-12-18,2020-12-18,FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,MRNA,0.007408307240105764,1.132648985358013,111,0.053713367882008645
+2021-02-27,2021-03-01,FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,JNJ,0.00035098678814698145,0.5828916906337744,111,0.2891998635861728
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,"PFE,BNTX",PFE,0.002593732483163986,0.377463076541429,111,0.06374605563207347
+2021-08-23,2021-08-23,FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,"PFE,BNTX",BNTX,0.012357078515436883,1.5069600248544563,111,0.05088434688767174
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,ABBV,-9.44955057429948e-05,0.715167275028342,111,0.1491271389378901
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,AZN,0.0009778682717394857,0.17608997765232498,111,0.00812317308931021
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,BMY,-0.0012372296938433537,0.6672317410677803,111,0.18277272462822858
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,BNTX,0.000648699626110497,0.8567231720122469,111,0.01056522207876931
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,GILD,-0.00019612740980971675,0.4684470125762796,111,0.09074689681208437
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,JNJ,-0.0005288371357305115,0.555256806555773,111,0.222716683731352
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,LLY,0.0009498543527684385,0.7702410407132362,111,0.09152230573354847
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,MRK,0.0011575425991374125,0.46957741355774085,111,0.03378308064635782
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,MRNA,0.0016078038531697734,0.0003056920461983064,111,1.5321859336836496e-09
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,NVAX,6.173467490844992e-05,0.5388580604320942,111,0.003481510982397018
+2021-11-26,2021-11-26,WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,all,PFE,0.002051215317390059,0.5843502272730539,111,0.046215268095054496

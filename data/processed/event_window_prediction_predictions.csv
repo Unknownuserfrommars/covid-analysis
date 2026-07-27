@@ -1,0 +1,271 @@
+event_name,event_type,event_direction,ticker,window,vaccine_group,actual,prediction,model,fold
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-1,1]",vaccine_exposed,-0.0305054400009871,-0.009969013419062608,event_mean,1
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-2,2]",vaccine_exposed,-0.0260034792922034,-0.009969013419062608,event_mean,1
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-5,5]",vaccine_exposed,-0.0194573791103646,-0.009969013419062608,event_mean,1
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-1,1]",vaccine_exposed,-0.0090652265681768,-0.003799671783768052,event_mean,2
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-2,2]",vaccine_exposed,-0.1827712166189024,-0.003799671783768052,event_mean,2
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-5,5]",vaccine_exposed,-0.4208625774871022,-0.003799671783768052,event_mean,2
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-1,1]",vaccine_exposed,-0.0634369691994087,-0.0029021383675565,event_mean,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-2,2]",vaccine_exposed,-0.097430707857808,-0.0029021383675565,event_mean,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-5,5]",vaccine_exposed,-0.0766447701619369,-0.0029021383675565,event_mean,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-1,1]",vaccine_exposed,-0.1230246669394829,-0.0029021383675565,event_mean,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-2,2]",vaccine_exposed,-0.1533159479621016,-0.0029021383675565,event_mean,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-5,5]",vaccine_exposed,-0.185637780866518,-0.0029021383675565,event_mean,3
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-1,1]",vaccine_exposed,-0.0225510517881653,-0.00667334497260533,event_mean,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-2,2]",vaccine_exposed,-0.0574408178253328,-0.00667334497260533,event_mean,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-5,5]",vaccine_exposed,-0.0681308008594789,-0.00667334497260533,event_mean,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-1,1]",vaccine_exposed,0.0456014199386854,-0.00667334497260533,event_mean,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-2,2]",vaccine_exposed,-0.0517520633521011,-0.00667334497260533,event_mean,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-5,5]",vaccine_exposed,-0.2284361742767611,-0.00667334497260533,event_mean,4
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-1,1]",vaccine_exposed,0.0593983938290934,-0.016349671290339995,event_mean,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-2,2]",vaccine_exposed,0.0250913305536894,-0.016349671290339995,event_mean,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-5,5]",vaccine_exposed,0.0111021407333409,-0.016349671290339995,event_mean,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-1,1]",vaccine_exposed,0.1947473589354244,-0.016349671290339995,event_mean,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-2,2]",vaccine_exposed,0.155082857259577,-0.016349671290339995,event_mean,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-5,5]",vaccine_exposed,-0.0153201587845675,-0.016349671290339995,event_mean,5
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-1,1]",comparison_or_treatment,-0.0111561346880157,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-2,2]",comparison_or_treatment,0.0161553721223997,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-5,5]",comparison_or_treatment,0.0369360475471387,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-1,1]",vaccine_exposed,-0.0228090127878975,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-2,2]",vaccine_exposed,-0.030994682037648,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-5,5]",vaccine_exposed,-0.067298705182901,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-1,1]",comparison_or_treatment,-0.0408752479232383,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-2,2]",comparison_or_treatment,-0.0375995141381571,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-5,5]",comparison_or_treatment,-0.0178506735319352,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-1,1]",vaccine_exposed,0.1747607246570774,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-2,2]",vaccine_exposed,0.1192557535814912,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-5,5]",vaccine_exposed,0.2750370051098588,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-1,1]",comparison_or_treatment,0.0043727073871803,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-2,2]",comparison_or_treatment,-0.001654203545957,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-5,5]",comparison_or_treatment,0.0481514130125595,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-1,1]",vaccine_exposed,-0.0001591493120278,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-2,2]",vaccine_exposed,-0.0067470484842625,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-5,5]",vaccine_exposed,0.0061596880673377,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-1,1]",comparison_or_treatment,-0.0245214811358741,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-2,2]",comparison_or_treatment,-0.0332643052020042,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-5,5]",comparison_or_treatment,-0.0473090444329053,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-1,1]",comparison_or_treatment,-0.0981540864840701,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-2,2]",comparison_or_treatment,-0.0774791588966936,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-5,5]",comparison_or_treatment,-0.1140548722330919,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-1,1]",vaccine_exposed,0.3080242827798302,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-2,2]",vaccine_exposed,0.2388577312246159,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-5,5]",vaccine_exposed,0.2573253327236039,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-1,1]",vaccine_exposed,-0.020088350270087,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-2,2]",vaccine_exposed,0.0301910232786272,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-5,5]",vaccine_exposed,-0.0856649372117169,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-1,1]",vaccine_exposed,0.0259140533010075,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-2,2]",vaccine_exposed,0.055444913624844,-0.0327394063781923,event_mean,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-5,5]",vaccine_exposed,0.0639702567758703,-0.0327394063781923,event_mean,6
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-1,1]",comparison_or_treatment,0.0032714787229711,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-2,2]",comparison_or_treatment,0.0386817398378341,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-5,5]",comparison_or_treatment,-0.0248029924839089,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-1,1]",vaccine_exposed,-0.0346229771532062,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-2,2]",vaccine_exposed,-0.0520917228849772,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-5,5]",vaccine_exposed,0.0083638136309522,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-1,1]",comparison_or_treatment,-0.013160435012695,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-2,2]",comparison_or_treatment,-0.0245921416161922,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-5,5]",comparison_or_treatment,-0.0029579935357919,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-1,1]",vaccine_exposed,-0.1088096852479025,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-2,2]",vaccine_exposed,-0.1740880081158642,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-5,5]",vaccine_exposed,1.18389341664078,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-1,1]",comparison_or_treatment,-0.0320921003313473,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-2,2]",comparison_or_treatment,-0.0886477280961448,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-5,5]",comparison_or_treatment,0.1412685749010324,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-1,1]",vaccine_exposed,-0.0416430221596307,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-2,2]",vaccine_exposed,-0.0152804041158061,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-5,5]",vaccine_exposed,0.0867619008193762,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-1,1]",comparison_or_treatment,-0.0048136401045831,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-2,2]",comparison_or_treatment,0.0521237457588601,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-5,5]",comparison_or_treatment,0.2455281741636031,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-1,1]",comparison_or_treatment,-0.0070791075445473,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-2,2]",comparison_or_treatment,-0.0101146806367293,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-5,5]",comparison_or_treatment,0.0276539130180826,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-1,1]",vaccine_exposed,-0.256152799533499,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-2,2]",vaccine_exposed,-0.4809223877350373,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-5,5]",vaccine_exposed,-0.2243399181298669,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-1,1]",vaccine_exposed,-0.1558702740015032,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-2,2]",vaccine_exposed,-0.4553687134997016,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-5,5]",vaccine_exposed,-0.1063686691516777,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-1,1]",vaccine_exposed,-0.0606404233300751,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-2,2]",vaccine_exposed,-0.0101407862223731,-0.007331368947484733,event_mean,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-5,5]",vaccine_exposed,0.0716714172941967,-0.007331368947484733,event_mean,7
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-1,1]",vaccine_exposed,-0.0305054400009871,-0.09078010640961313,ridge_event_metadata,1
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-2,2]",vaccine_exposed,-0.0260034792922034,-0.11310398763187653,ridge_event_metadata,1
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-5,5]",vaccine_exposed,-0.0194573791103646,-0.05142219933398706,ridge_event_metadata,1
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-1,1]",vaccine_exposed,-0.0090652265681768,-0.06446946022106077,ridge_event_metadata,2
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-2,2]",vaccine_exposed,-0.1827712166189024,-0.0815006515424295,ridge_event_metadata,2
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-5,5]",vaccine_exposed,-0.4208625774871022,-0.011376342034894196,ridge_event_metadata,2
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-1,1]",vaccine_exposed,-0.0634369691994087,-0.0748535945156368,ridge_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-2,2]",vaccine_exposed,-0.097430707857808,-0.09572167566105243,ridge_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-5,5]",vaccine_exposed,-0.0766447701619369,-0.031241579601418077,ridge_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-1,1]",vaccine_exposed,-0.1230246669394829,-0.07321682739546992,ridge_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-2,2]",vaccine_exposed,-0.1533159479621016,-0.09408490854088554,ridge_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-5,5]",vaccine_exposed,-0.185637780866518,-0.029604812481251203,ridge_event_metadata,3
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-1,1]",vaccine_exposed,-0.0225510517881653,0.0010923304281995026,ridge_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-2,2]",vaccine_exposed,-0.0574408178253328,-0.01752434653519606,ridge_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-5,5]",vaccine_exposed,-0.0681308008594789,0.05297215969706301,ridge_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-1,1]",vaccine_exposed,0.0456014199386854,-0.0012439434411822652,ridge_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-2,2]",vaccine_exposed,-0.0517520633521011,-0.019860620404577825,ridge_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-5,5]",vaccine_exposed,-0.2284361742767611,0.05063588582768125,ridge_event_metadata,4
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-1,1]",vaccine_exposed,0.0593983938290934,-0.09593123565105624,ridge_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-2,2]",vaccine_exposed,0.0250913305536894,-0.11617342379637391,ridge_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-5,5]",vaccine_exposed,0.0111021407333409,-0.046031525714202326,ridge_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-1,1]",vaccine_exposed,0.1947473589354244,-0.10524375083184637,ridge_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-2,2]",vaccine_exposed,0.155082857259577,-0.12548593897716404,ridge_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-5,5]",vaccine_exposed,-0.0153201587845675,-0.055344040894992466,ridge_event_metadata,5
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-1,1]",comparison_or_treatment,-0.0111561346880157,0.008747245915294709,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-2,2]",comparison_or_treatment,0.0161553721223997,-0.018761518735820285,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-5,5]",comparison_or_treatment,0.0369360475471387,0.06622464122709475,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-1,1]",vaccine_exposed,-0.0228090127878975,-0.03841754505213489,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-2,2]",vaccine_exposed,-0.030994682037648,-0.06592630970324989,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-5,5]",vaccine_exposed,-0.067298705182901,0.019059850259665147,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-1,1]",comparison_or_treatment,-0.0408752479232383,0.008747245915294709,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-2,2]",comparison_or_treatment,-0.0375995141381571,-0.018761518735820285,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-5,5]",comparison_or_treatment,-0.0178506735319352,0.06622464122709475,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-1,1]",vaccine_exposed,0.1747607246570774,-0.08046437007075932,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-2,2]",vaccine_exposed,0.1192557535814912,-0.10797313472187431,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-5,5]",vaccine_exposed,0.2750370051098588,-0.022986974758959278,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-1,1]",comparison_or_treatment,0.0043727073871803,0.002949948068801129,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-2,2]",comparison_or_treatment,-0.001654203545957,-0.024558816582313864,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-5,5]",comparison_or_treatment,0.0481514130125595,0.06042734338060117,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-1,1]",vaccine_exposed,-0.0001591493120278,-0.013095266899857724,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-2,2]",vaccine_exposed,-0.0067470484842625,-0.040604031550972725,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-5,5]",vaccine_exposed,0.0061596880673377,0.04438212841194232,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-1,1]",comparison_or_treatment,-0.0245214811358741,0.008747245915294709,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-2,2]",comparison_or_treatment,-0.0332643052020042,-0.018761518735820285,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-5,5]",comparison_or_treatment,-0.0473090444329053,0.06622464122709475,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-1,1]",comparison_or_treatment,-0.0981540864840701,0.008747245915294709,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-2,2]",comparison_or_treatment,-0.0774791588966936,-0.018761518735820285,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-5,5]",comparison_or_treatment,-0.1140548722330919,0.06622464122709475,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-1,1]",vaccine_exposed,0.3080242827798302,-0.08046437007075932,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-2,2]",vaccine_exposed,0.2388577312246159,-0.10797313472187431,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-5,5]",vaccine_exposed,0.2573253327236039,-0.022986974758959278,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-1,1]",vaccine_exposed,-0.020088350270087,-0.08046437007075932,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-2,2]",vaccine_exposed,0.0301910232786272,-0.10797313472187431,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-5,5]",vaccine_exposed,-0.0856649372117169,-0.022986974758959278,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-1,1]",vaccine_exposed,0.0259140533010075,-0.037971673339720444,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-2,2]",vaccine_exposed,0.055444913624844,-0.06548043799083544,ridge_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-5,5]",vaccine_exposed,0.0639702567758703,0.019505721972079587,ridge_event_metadata,6
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-1,1]",comparison_or_treatment,0.0032714787229711,-0.07952956176745123,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-2,2]",comparison_or_treatment,0.0386817398378341,-0.09884837749651623,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-5,5]",comparison_or_treatment,-0.0248029924839089,-0.12725561657009946,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-1,1]",vaccine_exposed,-0.0346229771532062,-0.01842536991883956,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-2,2]",vaccine_exposed,-0.0520917228849772,-0.037744185647904556,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-5,5]",vaccine_exposed,0.0083638136309522,-0.0661514247214878,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-1,1]",comparison_or_treatment,-0.013160435012695,-0.07952956176745123,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-2,2]",comparison_or_treatment,-0.0245921416161922,-0.09884837749651623,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-5,5]",comparison_or_treatment,-0.0029579935357919,-0.12725561657009946,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-1,1]",vaccine_exposed,-0.1088096852479025,0.02500289923711221,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-2,2]",vaccine_exposed,-0.1740880081158642,0.0056840835080472114,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-5,5]",vaccine_exposed,1.18389341664078,-0.022723155565536033,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-1,1]",comparison_or_treatment,-0.0320921003313473,-0.02536546161317955,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-2,2]",comparison_or_treatment,-0.0886477280961448,-0.04468427734224455,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-5,5]",comparison_or_treatment,0.1412685749010324,-0.07309151641582778,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-1,1]",vaccine_exposed,-0.0416430221596307,-0.02239486083338795,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-2,2]",vaccine_exposed,-0.0152804041158061,-0.04171367656245295,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-5,5]",vaccine_exposed,0.0867619008193762,-0.0701209156360362,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-1,1]",comparison_or_treatment,-0.0048136401045831,-0.07952956176745123,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-2,2]",comparison_or_treatment,0.0521237457588601,-0.09884837749651623,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-5,5]",comparison_or_treatment,0.2455281741636031,-0.12725561657009946,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-1,1]",comparison_or_treatment,-0.0070791075445473,-0.07952956176745123,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-2,2]",comparison_or_treatment,-0.0101146806367293,-0.09884837749651623,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-5,5]",comparison_or_treatment,0.0276539130180826,-0.12725561657009946,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-1,1]",vaccine_exposed,-0.256152799533499,0.02500289923711221,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-2,2]",vaccine_exposed,-0.4809223877350373,0.0056840835080472114,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-5,5]",vaccine_exposed,-0.2243399181298669,-0.022723155565536033,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-1,1]",vaccine_exposed,-0.1558702740015032,0.02500289923711221,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-2,2]",vaccine_exposed,-0.4553687134997016,0.0056840835080472114,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-5,5]",vaccine_exposed,-0.1063686691516777,-0.022723155565536033,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-1,1]",vaccine_exposed,-0.0606404233300751,0.005331789759449576,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-2,2]",vaccine_exposed,-0.0101407862223731,-0.013987025969615421,ridge_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-5,5]",vaccine_exposed,0.0716714172941967,-0.04239426504319867,ridge_event_metadata,7
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-1,1]",vaccine_exposed,-0.0305054400009871,-0.08310995348631027,rf_event_metadata,1
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-2,2]",vaccine_exposed,-0.0260034792922034,-0.09333803237830579,rf_event_metadata,1
+FDA authorizes Johnson & Johnson COVID vaccine for emergency use,vaccine_authorization,positive,JNJ,"[-5,5]",vaccine_exposed,-0.0194573791103646,-0.11409981650978977,rf_event_metadata,1
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-1,1]",vaccine_exposed,-0.0090652265681768,-0.06964718047477265,rf_event_metadata,2
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-2,2]",vaccine_exposed,-0.1827712166189024,-0.09567907878843823,rf_event_metadata,2
+FDA authorizes Moderna COVID vaccine for emergency use,vaccine_authorization,positive,MRNA,"[-5,5]",vaccine_exposed,-0.4208625774871022,-0.018326780724575165,rf_event_metadata,2
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-1,1]",vaccine_exposed,-0.0634369691994087,-0.0497298407073331,rf_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-2,2]",vaccine_exposed,-0.097430707857808,-0.051539515531177686,rf_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,PFE,"[-5,5]",vaccine_exposed,-0.0766447701619369,-0.05258371286386024,rf_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-1,1]",vaccine_exposed,-0.1230246669394829,-0.0672167762903694,rf_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-2,2]",vaccine_exposed,-0.1533159479621016,-0.10584926466125805,rf_event_metadata,3
+FDA authorizes Pfizer-BioNTech COVID vaccine for emergency use,vaccine_authorization,positive,BNTX,"[-5,5]",vaccine_exposed,-0.185637780866518,-0.07803202873333054,rf_event_metadata,3
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-1,1]",vaccine_exposed,-0.0225510517881653,0.0040315108752911975,rf_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-2,2]",vaccine_exposed,-0.0574408178253328,0.0038099727714066786,rf_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,PFE,"[-5,5]",vaccine_exposed,-0.0681308008594789,0.01658119520269585,rf_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-1,1]",vaccine_exposed,0.0456014199386854,0.0723174785760843,rf_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-2,2]",vaccine_exposed,-0.0517520633521011,0.03757921350338515,rf_event_metadata,4
+FDA fully approves Pfizer-BioNTech COVID vaccine,vaccine_approval,positive,BNTX,"[-5,5]",vaccine_exposed,-0.2284361742767611,0.10419661258591956,rf_event_metadata,4
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-1,1]",vaccine_exposed,0.0593983938290934,-0.05120257626511145,rf_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-2,2]",vaccine_exposed,0.0250913305536894,-0.05589233738789467,rf_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,PFE,"[-5,5]",vaccine_exposed,0.0111021407333409,-0.04696301234369991,rf_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-1,1]",vaccine_exposed,0.1947473589354244,-0.11163254409345116,rf_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-2,2]",vaccine_exposed,0.155082857259577,-0.1834475224902801,rf_event_metadata,5
+Pfizer/BioNTech announce strong vaccine efficacy result,vaccine_result,positive,BNTX,"[-5,5]",vaccine_exposed,-0.0153201587845675,-0.08805469714099035,rf_event_metadata,5
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-1,1]",comparison_or_treatment,-0.0111561346880157,-0.005298122295275091,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-2,2]",comparison_or_treatment,0.0161553721223997,-0.0026330775119145335,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,ABBV,"[-5,5]",comparison_or_treatment,0.0369360475471387,0.05492545302997429,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-1,1]",vaccine_exposed,-0.0228090127878975,-0.03031508057145802,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-2,2]",vaccine_exposed,-0.030994682037648,-0.032846153528499636,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,AZN,"[-5,5]",vaccine_exposed,-0.067298705182901,0.054728617929347426,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-1,1]",comparison_or_treatment,-0.0408752479232383,-0.005298122295275091,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-2,2]",comparison_or_treatment,-0.0375995141381571,-0.0026330775119145335,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BMY,"[-5,5]",comparison_or_treatment,-0.0178506735319352,0.05492545302997429,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-1,1]",vaccine_exposed,0.1747607246570774,-0.12120660978078171,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-2,2]",vaccine_exposed,0.1192557535814912,-0.20352850303489048,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,BNTX,"[-5,5]",vaccine_exposed,0.2750370051098588,0.045813288116670604,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-1,1]",comparison_or_treatment,0.0043727073871803,-0.026541774919451765,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-2,2]",comparison_or_treatment,-0.001654203545957,-0.03065354075502325,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,GILD,"[-5,5]",comparison_or_treatment,0.0481514130125595,0.052051713514897235,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-1,1]",vaccine_exposed,-0.0001591493120278,-0.026890020420599684,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-2,2]",vaccine_exposed,-0.0067470484842625,-0.029591518342689832,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,JNJ,"[-5,5]",vaccine_exposed,0.0061596880673377,0.05348619546660788,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-1,1]",comparison_or_treatment,-0.0245214811358741,-0.005298122295275091,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-2,2]",comparison_or_treatment,-0.0332643052020042,-0.0026330775119145335,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,LLY,"[-5,5]",comparison_or_treatment,-0.0473090444329053,0.05492545302997429,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-1,1]",comparison_or_treatment,-0.0981540864840701,-0.005298122295275091,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-2,2]",comparison_or_treatment,-0.0774791588966936,-0.0026330775119145335,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRK,"[-5,5]",comparison_or_treatment,-0.1140548722330919,0.05492545302997429,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-1,1]",vaccine_exposed,0.3080242827798302,-0.12120660978078171,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-2,2]",vaccine_exposed,0.2388577312246159,-0.20352850303489048,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,MRNA,"[-5,5]",vaccine_exposed,0.2573253327236039,0.045813288116670604,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-1,1]",vaccine_exposed,-0.020088350270087,-0.12120660978078171,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-2,2]",vaccine_exposed,0.0301910232786272,-0.20352850303489048,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,NVAX,"[-5,5]",vaccine_exposed,-0.0856649372117169,0.045813288116670604,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-1,1]",vaccine_exposed,0.0259140533010075,-0.032906171163622946,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-2,2]",vaccine_exposed,0.055444913624844,-0.037382293096692304,rf_event_metadata,6
+WHO classifies Omicron as a variant of concern,variant,negative_or_uncertain,PFE,"[-5,5]",vaccine_exposed,0.0639702567758703,0.05220946882864044,rf_event_metadata,6
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-1,1]",comparison_or_treatment,0.0032714787229711,-0.035129621605938986,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-2,2]",comparison_or_treatment,0.0386817398378341,-0.0324870256939623,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,ABBV,"[-5,5]",comparison_or_treatment,-0.0248029924839089,-0.03601487739559457,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-1,1]",vaccine_exposed,-0.0346229771532062,-0.021461721757685792,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-2,2]",vaccine_exposed,-0.0520917228849772,-0.020586057827254117,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,AZN,"[-5,5]",vaccine_exposed,0.0083638136309522,-0.023529509905257658,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-1,1]",comparison_or_treatment,-0.013160435012695,-0.035129621605938986,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-2,2]",comparison_or_treatment,-0.0245921416161922,-0.0324870256939623,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BMY,"[-5,5]",comparison_or_treatment,-0.0029579935357919,-0.03601487739559457,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-1,1]",vaccine_exposed,-0.1088096852479025,0.12348619582414609,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-2,2]",vaccine_exposed,-0.1740880081158642,0.1062596398666903,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,BNTX,"[-5,5]",vaccine_exposed,1.18389341664078,0.08773549652202037,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-1,1]",comparison_or_treatment,-0.0320921003313473,0.01822700231029211,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-2,2]",comparison_or_treatment,-0.0886477280961448,0.016695399531911046,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,GILD,"[-5,5]",comparison_or_treatment,0.1412685749010324,0.016109694467606978,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-1,1]",vaccine_exposed,-0.0416430221596307,-0.01772848247176448,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-2,2]",vaccine_exposed,-0.0152804041158061,-0.01704826198410076,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,JNJ,"[-5,5]",vaccine_exposed,0.0867619008193762,-0.019553557685376807,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-1,1]",comparison_or_treatment,-0.0048136401045831,-0.035129621605938986,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-2,2]",comparison_or_treatment,0.0521237457588601,-0.0324870256939623,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,LLY,"[-5,5]",comparison_or_treatment,0.2455281741636031,-0.03601487739559457,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-1,1]",comparison_or_treatment,-0.0070791075445473,-0.035129621605938986,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-2,2]",comparison_or_treatment,-0.0101146806367293,-0.0324870256939623,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRK,"[-5,5]",comparison_or_treatment,0.0276539130180826,-0.03601487739559457,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-1,1]",vaccine_exposed,-0.256152799533499,0.12348619582414609,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-2,2]",vaccine_exposed,-0.4809223877350373,0.1062596398666903,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,MRNA,"[-5,5]",vaccine_exposed,-0.2243399181298669,0.08773549652202037,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-1,1]",vaccine_exposed,-0.1558702740015032,0.12348619582414609,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-2,2]",vaccine_exposed,-0.4553687134997016,0.1062596398666903,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,NVAX,"[-5,5]",vaccine_exposed,-0.1063686691516777,0.08773549652202037,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-1,1]",vaccine_exposed,-0.0606404233300751,0.019460778591223665,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-2,2]",vaccine_exposed,-0.0101407862223731,0.01801248473923487,rf_event_metadata,7
+WHO declares COVID-19 a global pandemic,pandemic,negative_or_uncertain,PFE,"[-5,5]",vaccine_exposed,0.0716714172941967,0.017040413964202673,rf_event_metadata,7
