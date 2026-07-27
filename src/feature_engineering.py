@@ -200,7 +200,22 @@ def _build_market_features(prices: pd.DataFrame) -> pd.DataFrame:
     return market.sort_values("Date").reset_index(drop=True)
 
 
-def add_event_features(panel: pd.DataFrame, events: pd.DataFrame, window: int = 2) -> pd.DataFrame:
+def add_event_features(
+    panel: pd.DataFrame, events: pd.DataFrame, window: int = 2, causal: bool = True
+) -> pd.DataFrame:
+    """Flag trading days inside an event window.
+
+    With ``causal=True`` (the default, and the only setting valid for predictive
+    features) a day is flagged only on the event day and the ``window`` trading
+    days *after* it. A symmetric window would set the dummy to 1 before the event
+    had happened, letting a model at date t know that an announcement arrives at
+    t+1 or t+2 — look-ahead bias, and a violation of the project rule that inputs
+    at date t use only information available on or before t.
+
+    ``causal=False`` restores the symmetric [-window, +window] window. It is kept
+    only to reproduce the pre-fix results for comparison; do not use it to build
+    model inputs.
+    """
     out = panel.copy()
     for col in EVENT_FEATURES:
         out[col] = 0
@@ -216,7 +231,8 @@ def add_event_features(panel: pd.DataFrame, events: pd.DataFrame, window: int = 
         if event_day.empty:
             continue
         event_idx = int(event_day["trading_index"].iloc[0])
-        in_window = indexed["trading_index"].between(event_idx - window, event_idx + window)
+        start_idx = event_idx if causal else event_idx - window
+        in_window = indexed["trading_index"].between(start_idx, event_idx + window)
 
         affected = str(event["affected_company"])
         if affected.lower() == "all":

@@ -48,6 +48,18 @@ return-leg dataset stays byte-identical (15,643 modeling rows).
   which places the acute COVID window *in the test set* so the evaluation can see
   whether shock features help precisely when the shock is out-of-sample.
 
+## Leakage Audit
+
+A full pre-submission leakage audit was run against the project's "inputs at `t`
+use only information available on or before `t`" rule. It found and fixed a
+forward-looking event-window feature and a prediction-row misalignment on the
+return leg, and cleared every other surface (train-only scaling, date-based
+splits, trailing rolling features, strictly forward targets, pre-event
+event-study estimation). **No conclusion in this document changed**; the
+in-shock H2/H3 numbers are bit-for-bit identical because the event dummies are
+constant-zero in the pre-COVID in-shock training window. Full detail, before/after
+tables, and remaining disclosure items: `leakage_audit.md`.
+
 ## Preprocessing Note (disclosed)
 
 Several COVID features (e.g. `people_fully_vaccinated_per_hundred`) are
@@ -65,8 +77,8 @@ Reproduced from `forecast_eval_return.csv` for context — the volatility result
 must be read against this null.
 
 - Every COVID/all-feature return model has **negative** out-of-sample R^2 versus a
-  naive-zero forecast (lasso -0.024, random forest C -0.056 / D -0.066).
-- Clark-West fails to reject in every case (one-sided p ~ 0.61-0.73).
+  naive-zero forecast (lasso -0.024, random forest C -0.073 / D -0.082).
+- Clark-West fails to reject in every case (one-sided p ~ 0.70-0.81).
 - Directional hit-rate ~49%, Pesaran-Timmermann not significant.
 - Lasso return coefficients are shrunk to zero, so its prediction is constant and
   Clark-West is undefined (NaN) — that is the efficiency null, not a bug.
@@ -90,11 +102,15 @@ beat HAR in both schemes.
 
 | scheme   | model | C vs A (R^2, CW p) | D vs A (R^2, CW p) |
 |----------|-------|--------------------|--------------------|
-| default  | lasso | +0.003 (0.155)     | +0.284 (<1e-4)     |
-| default  | gbm   | +0.022 (<1e-4)     | +0.008 (<1e-4)     |
+| default  | lasso | +0.003 (0.155)     | +0.282 (<1e-4)     |
+| default  | gbm   | +0.022 (<1e-4)     | +0.003 (<1e-4)     |
 | in_shock | lasso | +0.124 (<1e-4)     | +0.422 (<1e-4)     |
 | in_shock | ridge | -0.048 (0.593)     | +0.560 (<1e-4)     |
 | in_shock | gbm   | +0.034 (<1e-4)     | +0.033 (0.003)     |
+
+All numbers above are post-leakage-fix (see `leakage_audit.md`). The in-shock
+cells are bit-for-bit identical to the pre-fix run; the default-scheme lasso
+D-vs-A cell moved by 0.0013.
 
 The all-feature group D (which adds event-window + exposure variables) delivers
 large, Clark-West-significant gains, strongest in the `in_shock` scheme where the
@@ -227,11 +243,11 @@ Two findings:
 
    | model | unlagged | t-1 | t-2 |
    |-------|----------|-----|-----|
-   | lasso | +0.284 (CW p<1e-4) | +0.279 (<1e-4) | +0.271 (<1e-4) |
-   | gbm   | +0.008 (<1e-4)     | -0.027 (<1e-4) | -0.088 (0.0006) |
-   | ridge | -0.026 (<1e-4)     | +0.185 (<1e-4) | -0.467 (<1e-4) |
+   | lasso | +0.282 (CW p<1e-4) | +0.277 (<1e-4) | +0.268 (<1e-4) |
+   | gbm   | +0.003 (<1e-4)     | -0.011 (<1e-4) | -0.061 (<1e-4) |
+   | ridge | -0.226 (<1e-4)     | +0.100 (<1e-4) | -0.535 (<1e-4) |
 
-   The lasso D-group gain decays only slightly (0.284 to 0.271) under a 2-day
+   The lasso D-group gain decays only slightly (0.282 to 0.268) under a 2-day
    reporting lag and stays Clark-West significant. The gbm/ridge cells flip sign
    across lags — the same model-class fragility already documented in the neural
    section, now visible under input-timing perturbation. The paper should cite
